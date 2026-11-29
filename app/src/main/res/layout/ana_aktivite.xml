@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kök: Yan menü (4. ekran) soldan kayarak açılır, arkadaki ekran kararır -->
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AnaAktivite">
+
+    <!-- ANA İÇERİK: üst bar + ekranların değiştiği alan -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#1C1C1E"
+        android:padding="20dp">
+
+        <!-- Sol Üst: Menü İkonu -->
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menü"
+            android:src="@drawable/menu"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Sağ Üst: Logo ve GearNote Yazısı -->
+        <LinearLayout
+            android:id="@+id/layoutLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="55dp"
+                android:layout_height="55dp"
+                android:contentDescription="GearNote Logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_gearnote" />
+
+            <TextView
+                android:id="@+id/tvAppName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="GearNote"
+                android:textColor="#D1D5DB"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Ekranların değiştiği alan (Fragment'lar buraya yüklenir) -->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragmentContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutLogo" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- YAN MENÜ (4. ekran) -->
+    <LinearLayout
+        android:id="@+id/menuPanel"
+        android:layout_width="260dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/gn_menu_arkaplan"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
+
+        <!-- Menüyü kapatan 3 çizgi (ana ekrandakiyle aynı yerde) -->
+        <ImageButton
+            android:id="@+id/btnMenuKapat"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menüyü kapat"
+            android:src="@drawable/menu" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="64dp" />
+
+        <TextView
+            android:id="@+id/menuGarajim"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Garajım" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+        <TextView
+            android:id="@+id/menuYaklasanBakimlar"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Yaklaşan Bakımlarım" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+        <TextView
+            android:id="@+id/menuKitapciklar"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Kitapçıklar" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+        <TextView
+            android:id="@+id/menuAyarlar"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Ayarlar" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+        <TextView
+            android:id="@+id/menuAracEkle"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Araç Ekle" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+    </LinearLayout>
+
+</androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2. ekran: Araç Bilgileri formu -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".AracEkleEkrani">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <!-- Başlık -->
+        <TextView
+            android:id="@+id/tvBaslik"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Araç Bilgileri"
+            android:textColor="@color/gn_yazi"
+            android:textSize="24sp" />
+
+        <!-- Marka -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMarka"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMarka"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Marka"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Model -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilModel"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etModel"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Model"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Üretim Yılı -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilYil"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etYil"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Üretim Yılı"
+                android:inputType="number"
+                android:maxLength="4" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Km -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilKm"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etKm"
+                style="@style/GearNote.YaziAlani"
+                android:digits="0123456789."
+                android:hint="Km"
+                android:inputType="number"
+                android:maxLength="9" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Motor Hacmi -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMotorHacmi"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMotorHacmi"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Motor Hacmi"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Çekiş (açılır liste) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCekis"
+            style="@style/GearNote.AcilirListe">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actCekis"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Çekiş"
+                android:inputType="none"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Kaydet -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKaydet"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="36dp"
+            android:backgroundTint="@color/gn_kirmizi"
+            android:text="Kaydet"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi"
+            android:textSize="18sp"
+            app:cornerRadius="30dp" />
+
+    </LinearLayout>
+</ScrollView>

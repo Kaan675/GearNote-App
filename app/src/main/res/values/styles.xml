@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Form kutusu (Marka, Model, Km ...) -->
+    <style name="GearNote.YaziKutusu" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/gn_kutu_arkaplan</item>
+        <item name="boxStrokeColor">@color/gn_kutu_cerceve_durumu</item>
+        <item name="boxCornerRadiusTopStart">6dp</item>
+        <item name="boxCornerRadiusTopEnd">6dp</item>
+        <item name="boxCornerRadiusBottomStart">6dp</item>
+        <item name="boxCornerRadiusBottomEnd">6dp</item>
+        <item name="errorTextColor">@color/gn_kirmizi</item>
+        <item name="endIconTint">@color/gn_yazi_soluk</item>
+    </style>
+
+    <!-- Çekiş açılır listesi -->
+    <style name="GearNote.AcilirListe" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/gn_kutu_arkaplan</item>
+        <item name="boxStrokeColor">@color/gn_kutu_cerceve_durumu</item>
+        <item name="boxCornerRadiusTopStart">6dp</item>
+        <item name="boxCornerRadiusTopEnd">6dp</item>
+        <item name="boxCornerRadiusBottomStart">6dp</item>
+        <item name="boxCornerRadiusBottomEnd">6dp</item>
+        <item name="errorTextColor">@color/gn_kirmizi</item>
+        <item name="endIconTint">@color/gn_yazi_soluk</item>
+    </style>
+
+    <!-- Kutunun içindeki yazı -->
+    <style name="GearNote.YaziAlani" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/gn_yazi</item>
+        <item name="android:textColorHint">@color/gn_ipucu</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Yan menüdeki tek madde (Garajım, Kitapçıklar ...) -->
+    <style name="GearNote.MenuMaddesi" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:textColor">@color/gn_yazi</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Açılır pencereler (Bakım tamamlandı, Parça söküldü ...) uygulamanın koyu renklerinde -->
+    <style name="GearNote.Pencere" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/gn_menu_arkaplan</item>
+        <item name="colorOnSurface">@color/gn_yazi</item>
+        <item name="colorOnSurfaceVariant">@color/gn_yazi_soluk</item>
+        <item name="colorPrimary">@color/gn_menu_secili_yazi</item>
+    </style>
+
+    <!-- Araç detayındaki bölüm başlıkları (Teknik Bilgiler, Bakım Geçmişi ...) -->
+    <style name="GearNote.BolumBasligi" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">28dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:textColor">@color/gn_yazi</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- Bir bölümde gösterilecek bir şey yoksa çıkan gri yazı -->
+    <style name="GearNote.BosYazi" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/gn_ipucu</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Menü maddeleri arasındaki ince çizgi -->
+    <style name="GearNote.MenuCizgisi" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/gn_menu_cizgi</item>
+    </style>
+
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tek parça kartı: solda türüne göre renkli şerit, parça adı, markası ve tür/km bilgisi -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Tür şeridi: Orijinal gri, OEM mavi, Yan sanayi sarı, Performans kırmızı -->
+        <View
+            android:id="@+id/vParcaSerit"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            tools:background="@color/gn_parca_oem" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvParcaAdi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/gn_yazi"
+                android:textSize="18sp"
+                tools:text="Amortisör (ön)" />
+
+            <TextView
+                android:id="@+id/tvParcaMarka"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/gn_yazi_soluk"
+                android:textSize="14sp"
+                tools:text="Bilstein B6" />
+
+            <TextView
+                android:id="@+id/tvParcaBilgi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/gn_ipucu"
+                android:textSize="14sp"
+                tools:text="OEM • 120.000 km'de takıldı" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

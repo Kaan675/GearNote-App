@@ -1,0 +1,49 @@
+package com.Lumos.gearnote
+
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import androidx.core.os.bundleOf
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
+
+// Parçalar ekranı: araç detayındaki "Tümünü Gör" ile açılır.
+class ParcalarEkrani : Fragment(R.layout.ekran_parcalar) {
+
+    companion object {
+        private const val ARG_ARAC_ID = "aracId"
+
+        fun yeni(aracId: Long) = ParcalarEkrani().apply {
+            arguments = bundleOf(ARG_ARAC_ID to aracId)
+        }
+    }
+
+    private val aracId: Long get() = requireArguments().getLong(ARG_ARAC_ID)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        view.findViewById<RecyclerView>(R.id.rvParcalar).layoutManager = LinearLayoutManager(requireContext())
+        view.findViewById<MaterialButton>(R.id.btnParcaEkle).setOnClickListener {
+            (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.yeni(aracId))
+        }
+    }
+
+    // onResume'da dolduruyoruz: parça ekleyip/güncelleyip dönünce liste yenilensin diye.
+    override fun onResume() {
+        super.onResume()
+        val view = requireView()
+        val arac = AracDeposu.bul(aracId)
+        view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.model ?: ""} – Parçalar"
+
+        val parcalar = ParcaDeposu.aracinParcalari(aracId)
+        val liste = view.findViewById<RecyclerView>(R.id.rvParcalar)
+        liste.adapter = ParcaKartlari(parcalar, kategoriBasliklari = true) { parca ->
+            (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.guncelle(parca.id))
+        }
+        liste.visibility = if (parcalar.isEmpty()) View.GONE else View.VISIBLE
+        view.findViewById<TextView>(R.id.tvParcaYok).visibility =
+            if (parcalar.isEmpty()) View.VISIBLE else View.GONE
+    }
+}

@@ -1,0 +1,233 @@
+package com.Lumos.gearnote
+
+import android.content.Context
+import android.os.Bundle
+import android.text.InputType
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import android.widget.ArrayAdapter
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.os.bundleOf
+import androidx.fragment.app.Fragment
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.checkbox.MaterialCheckBox
+import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
+
+// Parça ekleme / güncelleme formu
+class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
+
+    companion object {
+        private const val ARG_ARAC_ID = "aracId"
+        private const val ARG_PARCA_ID = "parcaId"
+
+        // Bu araca yeni parça ekler
+        fun yeni(aracId: Long) = ParcaEkleEkrani().apply {
+            arguments = bundleOf(ARG_ARAC_ID to aracId)
+        }
+
+        // Var olan parçayı dolu açar; Kaydet günceller, "Söküldü" butonu görünür
+        fun guncelle(parcaId: Long) = ParcaEkleEkrani().apply {
+            arguments = bundleOf(ARG_PARCA_ID to parcaId)
+        }
+    }
+
+    private val tarihBicimi = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+
+    // Güncelleme modundaysa güncellenen parça, yeni parça ekleniyorsa null
+    private val guncellenen: Parca?
+        get() = arguments?.takeIf { it.containsKey(ARG_PARCA_ID) }
+            ?.let { ParcaDeposu.bul(it.getLong(ARG_PARCA_ID)) }
+
+    private lateinit var kok: View
+    private fun <T : View> bul(id: Int): T = kok.findViewById(id)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        kok = view
+
+        bul<MaterialAutoCompleteTextView>(R.id.actKategori)
+            .setAdapter(ArrayAdapter(requireContext(), R.layout.satir_acilir_liste, PARCA_KATEGORILERI))
+        bul<MaterialAutoCompleteTextView>(R.id.actTur)
+            .setAdapter(ArrayAdapter(requireContext(), R.layout.satir_acilir_liste, ParcaTuru.entries.map { it.etiket }))
+
+        // Binlik nokta: 145000 -> 145.000
+        for (id in listOf(R.id.etTakildigiKm, R.id.etFiyat, R.id.etOmurKm)) {
+            val et = bul<TextInputEditText>(id)
+            et.addTextChangedListener(BinlikNoktaIzleyici(et))
+        }
+
+        // "Araçla birlikte geldi" işaretliyse tarih ve km sorulmaz
+        val cbAraclaGeldi = bul<MaterialCheckBox>(R.id.cbAraclaGeldi)
+        cbAraclaGeldi.setOnCheckedChangeListener { _, isaretli ->
+            bul<LinearLayout>(R.id.llTakilmaBilgisi).visibility = if (isaretli) View.GONE else View.VISIBLE
+        }
+
+        // Tarih alanına dokununca takvim açılır
+        bul<TextInputEditText>(R.id.etTakilmaTarihi).setOnClickListener { takvimiAc() }
+
+        bul<MaterialButton>(R.id.btnParcaKaydet).setOnClickListener { kaydet() }
+
+        // Güncelleme modu
+        val parca = guncellenen
+        if (parca != null) {
+            bul<TextView>(R.id.tvParcaFormBaslik).text = "Parçayı Güncelle"
+            if (savedInstanceState == null) formuDoldur(parca)
+            sokulduButonunuKur(parca)
+        }
+    }
+
+    private fun formuDoldur(parca: Parca) {
+        bul<TextInputEditText>(R.id.etParcaAdi).setText(parca.ad)
+        bul<MaterialAutoCompleteTextView>(R.id.actKategori).setText(parca.kategori, false)
+        bul<MaterialAutoCompleteTextView>(R.id.actTur).setText(parca.tur.etiket, false)
+        bul<TextInputEditText>(R.id.etParcaMarka).setText(parca.markaModel)
+        bul<MaterialCheckBox>(R.id.cbAraclaGeldi).isChecked = parca.araclaGeldi
+        bul<TextInputEditText>(R.id.etTakilmaTarihi).setText(parca.takilmaTarihi?.format(tarihBicimi).orEmpty())
+        bul<TextInputEditText>(R.id.etTakildigiKm).setText(parca.takildigiKm?.toString().orEmpty())
+        bul<TextInputEditText>(R.id.etFiyat).setText(parca.fiyat?.toString().orEmpty())
+        bul<TextInputEditText>(R.id.etServisYeri).setText(parca.servisYeri)
+        bul<TextInputEditText>(R.id.etOmurKm).setText(parca.omurKm?.toString().orEmpty())
+        bul<TextInputEditText>(R.id.etOmurAy).setText(parca.omurAy?.toString().orEmpty())
+        bul<TextInputEditText>(R.id.etParcaNot).setText(parca.not)
+    }
+
+    // ---------------- Kaydet ----------------
+
+    private fun kaydet() {
+        val ad = metin(R.id.etParcaAdi)
+        val kategori = bul<MaterialAutoCompleteTextView>(R.id.actKategori).text.toString().trim()
+        val tur = ParcaTuru.etiketten(bul<MaterialAutoCompleteTextView>(R.id.actTur).text.toString().trim())
+        val araclaGeldi = bul<MaterialCheckBox>(R.id.cbAraclaGeldi).isChecked
+        val tarihMetni = metin(R.id.etTakilmaTarihi)
+        val tarih = tarihiCoz(tarihMetni)
+        val takildigiKm = metin(R.id.etTakildigiKm).noktasizSayi()
+
+        // Zorunlu alanlar
+        var gecerli = true
+        fun kontrol(tilId: Int, dogru: Boolean, hata: String) {
+            bul<TextInputLayout>(tilId).error = if (dogru) null else hata
+            if (!dogru) gecerli = false
+        }
+        kontrol(R.id.tilParcaAdi, ad.isNotEmpty(), "Parça adını yazın")
+        kontrol(R.id.tilKategori, kategori.isNotEmpty(), "Kategori seçin")
+        kontrol(R.id.tilTur, tur != null, "Tür seçin")
+        // Araçla gelmediyse ne zaman ve kaç km'de takıldığı zorunlu
+        kontrol(R.id.tilTakilmaTarihi, araclaGeldi || tarih != null, "Takılma tarihini seçin")
+        kontrol(R.id.tilTakildigiKm, araclaGeldi || takildigiKm != null, "Takıldığı km'yi yazın")
+        if (!gecerli || tur == null) return
+
+        val eski = guncellenen
+        val parca = Parca(
+            id = eski?.id ?: 0,
+            aracId = eski?.aracId ?: requireArguments().getLong(ARG_ARAC_ID),
+            ad = ad,
+            kategori = kategori,
+            tur = tur,
+            markaModel = metin(R.id.etParcaMarka),
+            araclaGeldi = araclaGeldi,
+            takilmaTarihi = if (araclaGeldi) null else tarih,
+            takildigiKm = if (araclaGeldi) null else takildigiKm,
+            fiyat = metin(R.id.etFiyat).noktasizSayi(),
+            servisYeri = metin(R.id.etServisYeri),
+            omurKm = metin(R.id.etOmurKm).noktasizSayi(),
+            omurAy = metin(R.id.etOmurAy).toIntOrNull(),
+            not = metin(R.id.etParcaNot),
+            sokulmeTarihi = eski?.sokulmeTarihi, // Sökülme bilgisi sadece "Söküldü" butonuyla değişir
+            sokulduguKm = eski?.sokulduguKm
+        )
+
+        // GEÇİCİ: Şimdilik bellekteki listeye kaydediliyor. Room aşamasında veritabanına kaydedilecek.
+        if (eski != null) ParcaDeposu.guncelle(parca) else ParcaDeposu.ekle(parca)
+
+        klavyeyiKapat()
+        Toast.makeText(requireContext(), if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
+        parentFragmentManager.popBackStack()
+    }
+
+    // ---------------- Söküldü ----------------
+
+    private fun sokulduButonunuKur(parca: Parca) {
+        val buton = bul<MaterialButton>(R.id.btnSokuldu)
+        buton.visibility = View.VISIBLE
+
+        if (!parca.takili) {
+            // Yanlışlıkla işaretlendiyse geri alınabilsin
+            buton.text = "Sökülmeyi Geri Al"
+            buton.setOnClickListener {
+                ParcaDeposu.guncelle(parca.copy(sokulmeTarihi = null, sokulduguKm = null))
+                Toast.makeText(requireContext(), "Parça tekrar takılı", Toast.LENGTH_SHORT).show()
+                parentFragmentManager.popBackStack()
+            }
+            return
+        }
+
+        buton.setOnClickListener {
+            // Kaç km'de söküldüğünü sor; aracın şu anki km'si hazır yazılı gelir
+            val etKm = TextInputEditText(requireContext()).apply {
+                hint = "Söküldüğü km"
+                inputType = InputType.TYPE_CLASS_NUMBER
+                keyListener = android.text.method.DigitsKeyListener.getInstance("0123456789.")
+                addTextChangedListener(BinlikNoktaIzleyici(this))
+                AracDeposu.bul(parca.aracId)?.let { setText(it.km.toString()) }
+            }
+            val bosluk = (20 * resources.displayMetrics.density).toInt()
+            val kutu = FrameLayout(requireContext()).apply {
+                setPadding(bosluk, bosluk / 2, bosluk, 0)
+                addView(etKm)
+            }
+
+            MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
+                .setBackground(androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
+                .setTitle("${parca.ad} söküldü mü?")
+                .setMessage("Parça silinmez, \"Sökülen Parçalar\" bölümünde geçmiş olarak kalır.")
+                .setView(kutu)
+                .setNegativeButton("Vazgeç", null)
+                .setPositiveButton("Söküldü") { _, _ ->
+                    ParcaDeposu.guncelle(
+                        parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = etKm.text.toString().noktasizSayi())
+                    )
+                    Toast.makeText(requireContext(), "Parça söküldü olarak işaretlendi", Toast.LENGTH_SHORT).show()
+                    parentFragmentManager.popBackStack()
+                }
+                .show()
+        }
+    }
+
+    // ---------------- Yardımcılar ----------------
+
+    private fun takvimiAc() {
+        val secili = tarihiCoz(metin(R.id.etTakilmaTarihi)) ?: LocalDate.now()
+        val takvim = MaterialDatePicker.Builder.datePicker()
+            .setTitleText("Takılma tarihi")
+            .setSelection(secili.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+            .build()
+        takvim.addOnPositiveButtonClickListener { milisaniye ->
+            val tarih = Instant.ofEpochMilli(milisaniye).atZone(ZoneOffset.UTC).toLocalDate()
+            bul<TextInputEditText>(R.id.etTakilmaTarihi).setText(tarih.format(tarihBicimi))
+            bul<TextInputLayout>(R.id.tilTakilmaTarihi).error = null
+        }
+        takvim.show(childFragmentManager, "takvim")
+    }
+
+    private fun tarihiCoz(metin: String): LocalDate? =
+        try { LocalDate.parse(metin, tarihBicimi) } catch (e: DateTimeParseException) { null }
+
+    private fun metin(id: Int): String = bul<TextView>(id).text?.toString()?.trim().orEmpty()
+
+    private fun klavyeyiKapat() {
+        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(kok.windowToken, 0)
+    }
+}

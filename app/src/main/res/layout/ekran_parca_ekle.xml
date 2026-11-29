@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parça ekleme / güncelleme formu -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".ParcaEkleEkrani">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:id="@+id/tvParcaFormBaslik"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Parça Ekle"
+            android:textColor="@color/gn_yazi"
+            android:textSize="24sp" />
+
+        <!-- Parça adı -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilParcaAdi"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etParcaAdi"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Parça adı (örn. Turbo)"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Kategori -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilKategori"
+            style="@style/GearNote.AcilirListe">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actKategori"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Kategori"
+                android:inputType="none"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Tür -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTur"
+            style="@style/GearNote.AcilirListe">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actTur"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Tür (Orijinal, OEM ...)"
+                android:inputType="none"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Parça markası / modeli -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilParcaMarka"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etParcaMarka"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Marka / model (isteğe bağlı)"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Araçla birlikte geldi: işaretlenince tarih ve km gizlenir -->
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbAraclaGeldi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Araçla birlikte geldi"
+            android:textColor="@color/gn_yazi"
+            android:textSize="16sp"
+            app:buttonTint="@color/gn_kirmizi" />
+
+        <LinearLayout
+            android:id="@+id/llTakilmaBilgisi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Takılma tarihi (dokununca takvim açılır) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilTakilmaTarihi"
+                style="@style/GearNote.YaziKutusu">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTakilmaTarihi"
+                    style="@style/GearNote.YaziAlani"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:hint="Takılma tarihi"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Takıldığı km -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilTakildigiKm"
+                style="@style/GearNote.YaziKutusu">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTakildigiKm"
+                    style="@style/GearNote.YaziAlani"
+                    android:digits="0123456789."
+                    android:hint="Takıldığı km"
+                    android:inputType="number"
+                    android:maxLength="9" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- Fiyat -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilFiyat"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etFiyat"
+                style="@style/GearNote.YaziAlani"
+                android:digits="0123456789."
+                android:hint="Fiyat + işçilik ₺ (isteğe bağlı)"
+                android:inputType="number"
+                android:maxLength="11" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Servis yeri -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilServisYeri"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etServisYeri"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Servis yeri (isteğe bağlı)"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Değişim ömrü: km ve/veya ay -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Değişim ömrü (isteğe bağlı)"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilOmurKm"
+                style="@style/GearNote.YaziKutusu"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etOmurKm"
+                    style="@style/GearNote.YaziAlani"
+                    android:digits="0123456789."
+                    android:hint="Her ... km"
+                    android:inputType="number"
+                    android:maxLength="7" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilOmurAy"
+                style="@style/GearNote.YaziKutusu"
+                android:layout_width="0dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="1">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etOmurAy"
+                    style="@style/GearNote.YaziAlani"
+                    android:hint="Her ... ay"
+                    android:inputType="number"
+                    android:maxLength="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- Not -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilParcaNot"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etParcaNot"
+                style="@style/GearNote.YaziAlani"
+                android:gravity="top"
+                android:hint="Not (isteğe bağlı)"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="5"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Kaydet -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnParcaKaydet"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/gn_kirmizi"
+            android:text="Kaydet"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi"
+            android:textSize="18sp"
+            app:cornerRadius="30dp" />
+
+        <!-- Sadece güncellemede: Söküldü olarak işaretle / sökülmeyi geri al -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSokuldu"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Söküldü Olarak İşaretle"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="15sp"
+            android:visibility="gone"
+            app:cornerRadius="30dp"
+            app:strokeColor="@color/gn_kutu_cerceve" />
+
+    </LinearLayout>
+</ScrollView>

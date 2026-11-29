@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Araç detayı: bilgiler, teknik bilgiler, yaklaşan bakımlar, bakım geçmişi, güncelle -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".AracDetayEkrani">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <!-- 1. Araç başlığı: ikon + marka model -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imgAracDetay"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="Araç görseli"
+                android:scaleType="fitCenter"
+                app:tint="@color/gn_yazi_soluk" />
+
+            <TextView
+                android:id="@+id/tvAracBaslik"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:textColor="@color/gn_yazi"
+                android:textSize="24sp"
+                tools:text="Toyota Hilux" />
+        </LinearLayout>
+
+        <!-- Araç bilgileri kartı (satırlar koddan eklenir) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:id="@+id/llAracBilgileri"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 2. Teknik Bilgiler -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Teknik Bilgiler" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:id="@+id/llTeknikBilgiler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp">
+
+                <!-- Kitapçık kataloğu Room aşamasında gelecek; o zamana kadar bu yazı görünür -->
+                <TextView
+                    android:id="@+id/tvTeknikYok"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="Bu araç için kitapçık bilgisi bulunamadı"
+                    android:textColor="@color/gn_ipucu"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Takılı Parçalar: son 3 parça + Parçalar ekranına geçiş -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Takılı Parçalar" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAracParcalari"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="2"
+            tools:listitem="@layout/kart_parca" />
+
+        <TextView
+            android:id="@+id/tvParcaOzetYok"
+            style="@style/GearNote.BosYazi"
+            android:text="Henüz parça eklenmedi" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTumParcalar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="220dp"
+            android:layout_height="52dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Tüm Parçalar"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi"
+            android:textSize="16sp"
+            app:cornerRadius="30dp"
+            app:strokeColor="@color/gn_kirmizi" />
+
+        <!-- 3. Yaklaşan Bakımlar (sadece bu araç) -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Yaklaşan Bakımlar" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAracBakimlari"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="1"
+            tools:listitem="@layout/kart_bakim" />
+
+        <TextView
+            android:id="@+id/tvAracBakimYok"
+            style="@style/GearNote.BosYazi"
+            android:text="Yaklaşan bakım yok" />
+
+        <!-- 4. Bakım Geçmişi -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Bakım Geçmişi" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBakimGecmisi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="2"
+            tools:listitem="@layout/kart_gecmis_bakim" />
+
+        <TextView
+            android:id="@+id/tvGecmisYok"
+            style="@style/GearNote.BosYazi"
+            android:text="Henüz bakım kaydı yok" />
+
+        <!-- 5. Bilgileri Güncelle -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuncelle"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="36dp"
+            android:backgroundTint="@color/gn_kirmizi"
+            android:text="Bilgileri Güncelle"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi"
+            android:textSize="18sp"
+            app:cornerRadius="30dp" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

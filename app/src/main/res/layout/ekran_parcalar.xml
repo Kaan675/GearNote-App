@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parçalar ekranı: bir aracın takılı ve sökülmüş parçaları -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".ParcalarEkrani">
+
+    <TextView
+        android:id="@+id/tvParcalarBaslik"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp"
+        android:textColor="@color/gn_yazi"
+        android:textSize="24sp"
+        tools:text="Hilux – Parçalar" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvParcalar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:itemCount="3"
+        tools:listitem="@layout/kart_parca" />
+
+    <!-- Hiç parça yoksa (liste yerine görünür) -->
+    <TextView
+        android:id="@+id/tvParcaYok"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Henüz parça eklenmedi"
+        android:textColor="@color/gn_ipucu"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnParcaEkle"
+        android:layout_width="220dp"
+        android:layout_height="56dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/gn_kirmizi"
+        android:text="Parça Ekle"
+        android:textAllCaps="false"
+        android:textColor="@color/gn_yazi"
+        android:textSize="18sp"
+        app:cornerRadius="30dp" />
+
+</LinearLayout>

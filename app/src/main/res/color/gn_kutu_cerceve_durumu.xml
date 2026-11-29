@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Form kutularının çerçeve rengi: seçiliyken kırmızı, değilken gri -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/gn_kirmizi" android:state_focused="true" />
+    <item android:color="@color/gn_kutu_cerceve" />
+</selector>

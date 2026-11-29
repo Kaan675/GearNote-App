@@ -2,4 +2,25 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- GearNote renkleri -->
+    <color name="gn_arkaplan">#1C1C1E</color>
+    <color name="gn_kirmizi">#B84A44</color>
+    <color name="gn_yazi">#F3F4F6</color>
+    <color name="gn_yazi_soluk">#D1D5DB</color>
+    <color name="gn_ipucu">#8E8E93</color>
+    <color name="gn_kutu_arkaplan">#2A2A2D</color>
+    <color name="gn_kutu_cerceve">#4A4A4F</color>
+
+    <!-- Parça türleri (kartın solundaki şerit) -->
+    <color name="gn_parca_orijinal">#8E8E93</color>
+    <color name="gn_parca_oem">#4A90D9</color>
+    <color name="gn_parca_yan_sanayi">#D9A441</color>
+    <color name="gn_parca_performans">#B84A44</color>
+
+    <!-- Yan menü -->
+    <color name="gn_menu_arkaplan">#2C2C2E</color>
+    <color name="gn_menu_cizgi">#3C3C3F</color>
+    <color name="gn_menu_secili_arkaplan">#6B2723</color>
+    <color name="gn_menu_secili_yazi">#E5534B</color>
 </resources>

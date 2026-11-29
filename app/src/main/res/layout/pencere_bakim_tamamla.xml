@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Tamamlandı" penceresinin içi: tarih, km, tutar, servis yeri, not -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp">
+
+        <!-- Yapıldığı tarih (dokununca takvim açılır) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTamamTarih"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTamamTarih"
+                style="@style/GearNote.YaziAlani"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:hint="Yapıldığı tarih"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Yapıldığı km -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTamamKm"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTamamKm"
+                style="@style/GearNote.YaziAlani"
+                android:digits="0123456789."
+                android:hint="Yapıldığı km"
+                android:inputType="number"
+                android:maxLength="9" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Tutar -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTamamTutar"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTamamTutar"
+                style="@style/GearNote.YaziAlani"
+                android:digits="0123456789."
+                android:hint="Tutar ₺ (isteğe bağlı)"
+                android:inputType="number"
+                android:maxLength="11" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Servis yeri -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTamamServis"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTamamServis"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Servis yeri (isteğe bağlı)"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Not -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTamamNot"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTamamNot"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Not (isteğe bağlı)"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

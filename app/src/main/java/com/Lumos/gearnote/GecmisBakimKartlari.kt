@@ -1,0 +1,46 @@
+package com.Lumos.gearnote
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import java.time.format.DateTimeFormatter
+
+// Araç detayındaki Bakım Geçmişi listesi
+class GecmisBakimKartlari(private val kayitlar: List<GecmisBakim>) :
+    RecyclerView.Adapter<GecmisBakimKartlari.GecmisKarti>() {
+
+    private val tarihBicimi = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+
+    class GecmisKarti(view: View) : RecyclerView.ViewHolder(view) {
+        val tvIslem: TextView = view.findViewById(R.id.tvGecmisIslem)
+        val tvTarihKm: TextView = view.findViewById(R.id.tvGecmisTarihKm)
+        val tvServisTutar: TextView = view.findViewById(R.id.tvGecmisServisTutar)
+        val tvNot: TextView = view.findViewById(R.id.tvGecmisNot)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GecmisKarti {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.kart_gecmis_bakim, parent, false)
+        return GecmisKarti(view)
+    }
+
+    override fun onBindViewHolder(holder: GecmisKarti, position: Int) {
+        val kayit = kayitlar[position]
+        holder.tvIslem.text = "✓ ${kayit.islem}"
+        holder.tvTarihKm.text = "${kayit.tarih.format(tarihBicimi)} • ${kayit.km.binlikNokta()} km"
+
+        // "Yetkili Servis • 2.500 ₺" — ikisi de boşsa satır gizlenir
+        val servisTutar = listOfNotNull(
+            kayit.servisYeri.ifBlank { null },
+            kayit.tutar?.let { "${it.binlikNokta()} ₺" }
+        ).joinToString(" • ")
+        holder.tvServisTutar.text = servisTutar
+        holder.tvServisTutar.visibility = if (servisTutar.isEmpty()) View.GONE else View.VISIBLE
+
+        holder.tvNot.text = kayit.not
+        holder.tvNot.visibility = if (kayit.not.isBlank()) View.GONE else View.VISIBLE
+    }
+
+    override fun getItemCount() = kayitlar.size
+}
