@@ -1,6 +1,11 @@
 package com.Lumos.gearnote
 
 import androidx.annotation.ColorRes
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
 import java.time.LocalDate
 
 // Parçanın türü. Kartın solundaki şeridin rengi türe göre değişir.
@@ -15,24 +20,29 @@ enum class ParcaTuru(val etiket: String, @ColorRes val renk: Int) {
     }
 }
 
-// Araca takılan bir parça. Room aşamasında veritabanı tablosu (@Entity) olacak.
+// Araca takılan bir parça. Araç silinince parçaları da silinir.
+@Entity(
+    tableName = "parcalar",
+    foreignKeys = [ForeignKey(entity = AracKaydi::class, parentColumns = ["id"], childColumns = ["arac_id"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("arac_id")]
+)
 data class Parca(
-    val id: Long,
-    val aracId: Long,
+    @PrimaryKey(autoGenerate = true) val id: Long,
+    @ColumnInfo(name = "arac_id") val aracId: Long,
     val ad: String,                 // Turbo, Amortisör (ön) ...
     val kategori: String,           // PARCA_KATEGORILERI'nden biri
     val tur: ParcaTuru,
-    val markaModel: String = "",    // Garrett GT2860
-    val araclaGeldi: Boolean = false, // Araç alındığında zaten takılıydı (tarih/km bilinmiyor)
-    val takilmaTarihi: LocalDate? = null,
-    val takildigiKm: Int? = null,
+    @ColumnInfo(name = "marka_model") val markaModel: String = "",    // Garrett GT2860
+    @ColumnInfo(name = "aracla_geldi") val araclaGeldi: Boolean = false, // Araç alındığında zaten takılıydı
+    @ColumnInfo(name = "takilma_tarihi") val takilmaTarihi: LocalDate? = null,
+    @ColumnInfo(name = "takildigi_km") val takildigiKm: Int? = null,
     val fiyat: Int? = null,         // ₺, parça + işçilik
-    val servisYeri: String = "",
-    val omurKm: Int? = null,        // Değişim ömrü: kaç km'de bir
-    val omurAy: Int? = null,        // Değişim ömrü: kaç ayda bir
-    val not: String = "",
-    val sokulmeTarihi: LocalDate? = null, // Doluysa parça söküldü, geçmişte kalır
-    val sokulduguKm: Int? = null
+    @ColumnInfo(name = "servis_yeri") val servisYeri: String = "",
+    @ColumnInfo(name = "omur_km") val omurKm: Int? = null,        // Değişim ömrü: kaç km'de bir
+    @ColumnInfo(name = "omur_ay") val omurAy: Int? = null,        // Değişim ömrü: kaç ayda bir
+    @ColumnInfo(name = "notlar") val not: String = "",
+    @ColumnInfo(name = "sokulme_tarihi") val sokulmeTarihi: LocalDate? = null, // Doluysa parça söküldü
+    @ColumnInfo(name = "sokuldugu_km") val sokulduguKm: Int? = null
 ) {
     val takili: Boolean get() = sokulmeTarihi == null
 }
@@ -48,28 +58,6 @@ val PARCA_KATEGORILERI = listOf(
     "Diğer"
 )
 
-// GEÇİCİ: Parçalar şimdilik bellekte tutulur, uygulama kapanınca silinir.
-// Room aşamasında bu nesnenin yerini veritabanı alacak.
-object ParcaDeposu {
-
-    private val parcalar = mutableListOf<Parca>()
-    private var sonId = 0L
-
-    fun ekle(parca: Parca): Parca {
-        val yeni = parca.copy(id = ++sonId)
-        parcalar.add(yeni)
-        return yeni
-    }
-
-    fun guncelle(parca: Parca) {
-        val sira = parcalar.indexOfFirst { it.id == parca.id }
-        if (sira >= 0) parcalar[sira] = parca
-    }
-
-    fun bul(id: Long): Parca? = parcalar.find { it.id == id }
-
-    // Aracın parçaları: önce takılı olanlar kategori sırasıyla, sonra sökülenler
-    fun aracinParcalari(aracId: Long): List<Parca> =
-        parcalar.filter { it.aracId == aracId }
-            .sortedWith(compareBy({ !it.takili }, { PARCA_KATEGORILERI.indexOf(it.kategori) }, { it.ad }))
-}
+// Parçalar ekranındaki sıra: önce takılı olanlar kategori sırasıyla, sonra sökülenler
+fun List<Parca>.ekranSirasi(): List<Parca> =
+    sortedWith(compareBy({ !it.takili }, { PARCA_KATEGORILERI.indexOf(it.kategori) }, { it.ad }))

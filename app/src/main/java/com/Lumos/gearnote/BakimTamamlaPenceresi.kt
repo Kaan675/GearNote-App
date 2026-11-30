@@ -5,6 +5,9 @@ import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.room.withTransaction
+import kotlinx.coroutines.launch
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
@@ -22,7 +25,7 @@ object BakimTamamlaPenceresi {
 
     private val tarihBicimi = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
-    fun goster(fragment: Fragment, bakim: Bakim, tamamlaninca: () -> Unit) {
+    fun goster(fragment: Fragment, bakim: Bakim, aracAdi: String, aracKm: Int, tamamlaninca: () -> Unit) {
         val context = fragment.requireContext()
         val gorunum = LayoutInflater.from(context).inflate(R.layout.pencere_bakim_tamamla, null)
 
@@ -39,7 +42,7 @@ object BakimTamamlaPenceresi {
 
         // Hazır değerler: bugünün tarihi ve aracın kayıtlı km'si
         etTarih.setText(LocalDate.now().format(tarihBicimi))
-        AracDeposu.bul(bakim.aracId)?.let { etKm.setText(it.km.toString()) }
+        etKm.setText(aracKm.toString())
 
         etTarih.setOnClickListener {
             val secili = tarihiCoz(etTarih.text.toString()) ?: LocalDate.now()
@@ -54,7 +57,6 @@ object BakimTamamlaPenceresi {
             takvim.show(fragment.childFragmentManager, "tamamTakvim")
         }
 
-        val aracAdi = AracDeposu.bul(bakim.aracId)?.model.orEmpty()
         val pencere = MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
             .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
             .setTitle("${bakim.islem} tamamlandı")
@@ -71,8 +73,10 @@ object BakimTamamlaPenceresi {
             tilKm.error = if (km == null) "Km'yi yazın" else null
             if (tarih == null || km == null) return@setOnClickListener
 
-            BakimDeposu.tamamla(
-                bakim = bakim,
+            val kayit = GecmisBakim(
+                id = 0,
+                aracId = bakim.aracId,
+                islem = bakim.islem,
                 tarih = tarih,
                 km = km,
                 tutar = etTutar.text.toString().noktasizSayi(),
@@ -80,8 +84,20 @@ object BakimTamamlaPenceresi {
                 not = etNot.text.toString().trim()
             )
             pencere.dismiss()
-            Toast.makeText(context, "Bakım geçmişine eklendi", Toast.LENGTH_SHORT).show()
-            tamamlaninca()
+
+            // Tek işlem: yaklaşanlardan sil + geçmişe ekle + sonrakini ekle + (yeni km büyükse) aracın km'sini güncelle.
+            // Biri başarısız olursa hiçbiri yapılmaz.
+            val db = Veritabani.getir(context)
+            fragment.viewLifecycleOwner.lifecycleScope.launch {
+                // Kitapçık planından ya da parça ömründen geldiyse bir sonrakini hesapla
+                val sonraki = BakimHesaplayici.sonraki(db, bakim, km, tarih)
+                db.withTransaction {
+                    db.bakimlar().tamamla(bakim, kayit, sonraki)
+                    db.araclar().kmArtir(bakim.aracId, km)
+                }
+                Toast.makeText(context, "Bakım geçmişine eklendi", Toast.LENGTH_SHORT).show()
+                tamamlaninca()
+            }
         }
     }
 

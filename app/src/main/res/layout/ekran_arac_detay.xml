@@ -96,8 +96,32 @@
                     android:text="Bu araç için kitapçık bilgisi bulunamadı"
                     android:textColor="@color/gn_ipucu"
                     android:textSize="16sp" />
+
+                <!-- Motor ya da paket "Bilmiyorum" ise: güncelleme formuna kısayol -->
+                <TextView
+                    android:id="@+id/tvTeknikKisayol"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="6dp"
+                    android:text="Motorumu / paketimi biliyorum →"
+                    android:textColor="@color/gn_menu_secili_yazi"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Kitapçık değerleri için uyarı -->
+        <TextView
+            android:id="@+id/tvTeknikUyari"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Değerler bilgi amaçlıdır, aracınızın kullanım kılavuzunu esas alın."
+            android:textColor="@color/gn_ipucu"
+            android:textSize="12sp"
+            android:visibility="gone" />
 
         <!-- Takılı Parçalar: son 3 parça + Parçalar ekranına geçiş -->
         <TextView

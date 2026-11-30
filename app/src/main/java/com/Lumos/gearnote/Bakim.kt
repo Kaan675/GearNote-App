@@ -1,62 +1,43 @@
 package com.Lumos.gearnote
 
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
 import java.time.LocalDate
 
-// Bir aracın yapılması gereken (yaklaşan) bakımı. Room aşamasında veritabanı tablosu (@Entity) olacak.
+// Bir aracın yapılması gereken (yaklaşan) bakımı. Araç silinince bakımları da silinir.
+// Kitapçıktaki bakım planından (plan_id) ya da parçanın değişim ömründen (parca_id) otomatik oluşur.
+// Son tarih ve son km'den hangisi önce gelirse o geçerlidir; ikisinden biri boş olabilir.
+@Entity(
+    tableName = "yaklasan_bakimlar",
+    foreignKeys = [ForeignKey(entity = AracKaydi::class, parentColumns = ["id"], childColumns = ["arac_id"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("arac_id"), Index("plan_id"), Index("parca_id")]
+)
 data class Bakim(
-    val id: Long,
-    val aracId: Long,
-    val islem: String,       // Yağ değişimi, Termostat değişimi ...
-    val sonTarih: LocalDate
+    @PrimaryKey(autoGenerate = true) val id: Long,
+    @ColumnInfo(name = "arac_id") val aracId: Long,
+    val islem: String,       // Yağ değişimi, Buji değişimi ...
+    @ColumnInfo(name = "son_tarih") val sonTarih: LocalDate?,
+    @ColumnInfo(name = "son_km") val sonKm: Int?,
+    @ColumnInfo(name = "plan_id") val planId: Int? = null,     // Kitapçık planından geldiyse
+    @ColumnInfo(name = "parca_id") val parcaId: Long? = null   // Parça ömründen geldiyse
 )
 
 // Yapılmış bakım: "Tamamlandı" işaretlenince oluşur, aracın Bakım Geçmişi'nde görünür.
+@Entity(
+    tableName = "gecmis_bakimlar",
+    foreignKeys = [ForeignKey(entity = AracKaydi::class, parentColumns = ["id"], childColumns = ["arac_id"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("arac_id")]
+)
 data class GecmisBakim(
-    val id: Long,
-    val aracId: Long,
+    @PrimaryKey(autoGenerate = true) val id: Long,
+    @ColumnInfo(name = "arac_id") val aracId: Long,
     val islem: String,
     val tarih: LocalDate,
     val km: Int,
     val tutar: Int? = null,     // ₺
-    val servisYeri: String = "",
-    val not: String = ""
+    @ColumnInfo(name = "servis_yeri") val servisYeri: String = "",
+    @ColumnInfo(name = "notlar") val not: String = ""
 )
-
-// GEÇİCİ: Bakımlar şimdilik bellekte tutulur, uygulama kapanınca silinir.
-// Room aşamasında bu nesnenin yerini veritabanı alacak, yaklaşan bakımlar kitapçıktan hesaplanacak.
-object BakimDeposu {
-
-    private val yaklasan = mutableListOf<Bakim>()
-    private val gecmis = mutableListOf<GecmisBakim>()
-    private var sonId = 0L
-
-    // GEÇİCİ: Ekranlar denenebilsin diye her yeni araca 2 örnek bakım eklenir.
-    // Room aşamasında silinecek; bakımlar servis kitapçığından gelecek.
-    fun ornekBakimlarEkle(arac: Arac) {
-        val bugun = LocalDate.now()
-        yaklasan.add(Bakim(++sonId, arac.id, "Yağ değişimi", bugun.plusDays(20)))
-        val ikinci = if (arac.tip == AracTipi.MOTOSIKLET) "Zincir bakımı" else "Hava filtresi değişimi"
-        yaklasan.add(Bakim(++sonId, arac.id, ikinci, bugun.plusDays(45)))
-    }
-
-    // Tüm araçların yaklaşan bakımları, en yakın tarihli en üstte
-    fun yaklasanlar(): List<Bakim> = yaklasan.sortedBy { it.sonTarih }
-
-    // Sadece verilen araca ait yaklaşan bakımlar
-    fun yaklasanlar(aracId: Long): List<Bakim> = yaklasanlar().filter { it.aracId == aracId }
-
-    // Aracın bakım geçmişi, en yeni en üstte
-    fun gecmis(aracId: Long): List<GecmisBakim> =
-        gecmis.filter { it.aracId == aracId }.sortedByDescending { it.tarih }
-
-    // Bakımı yaklaşanlardan çıkarır, aracın geçmişine ekler.
-    // Girilen km aracın kayıtlı km'sinden büyükse aracın km'si de güncellenir.
-    fun tamamla(bakim: Bakim, tarih: LocalDate, km: Int, tutar: Int?, servisYeri: String, not: String) {
-        yaklasan.removeAll { it.id == bakim.id }
-        gecmis.add(GecmisBakim(++sonId, bakim.aracId, bakim.islem, tarih, km, tutar, servisYeri, not))
-
-        AracDeposu.bul(bakim.aracId)?.let { arac ->
-            if (km > arac.km) AracDeposu.guncelle(arac.copy(km = km))
-        }
-    }
-}

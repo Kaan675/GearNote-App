@@ -12,6 +12,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -45,10 +47,15 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
 
     private val tarihBicimi = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
-    // Güncelleme modundaysa güncellenen parça, yeni parça ekleniyorsa null
-    private val guncellenen: Parca?
-        get() = arguments?.takeIf { it.containsKey(ARG_PARCA_ID) }
-            ?.let { ParcaDeposu.bul(it.getLong(ARG_PARCA_ID)) }
+    private val db by lazy { Veritabani.getir(requireContext()) }
+
+    // Güncelleme modundaysa parçanın id'si, yeni parça ekleniyorsa null
+    private val parcaId: Long?
+        get() = arguments?.takeIf { it.containsKey(ARG_PARCA_ID) }?.getLong(ARG_PARCA_ID)
+
+    // Güncelleme modunda veritabanından yüklenen parça ve aracının km'si
+    private var guncellenen: Parca? = null
+    private var aracKm: Int? = null
 
     private lateinit var kok: View
     private fun <T : View> bul(id: Int): T = kok.findViewById(id)
@@ -79,12 +86,17 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
 
         bul<MaterialButton>(R.id.btnParcaKaydet).setOnClickListener { kaydet() }
 
-        // Güncelleme modu
-        val parca = guncellenen
-        if (parca != null) {
+        // Güncelleme modu: parçayı veritabanından yükle
+        val id = parcaId
+        if (id != null) {
             bul<TextView>(R.id.tvParcaFormBaslik).text = "Parçayı Güncelle"
-            if (savedInstanceState == null) formuDoldur(parca)
-            sokulduButonunuKur(parca)
+            viewLifecycleOwner.lifecycleScope.launch {
+                val parca = db.parcalar().parca(id) ?: run { parentFragmentManager.popBackStack(); return@launch }
+                guncellenen = parca
+                aracKm = db.araclar().kayit(parca.aracId)?.km
+                if (savedInstanceState == null) formuDoldur(parca)
+                sokulduButonunuKur(parca)
+            }
         }
     }
 
@@ -129,6 +141,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         if (!gecerli || tur == null) return
 
         val eski = guncellenen
+        if (parcaId != null && eski == null) return // Güncellenecek parça henüz yüklenmedi
         val parca = Parca(
             id = eski?.id ?: 0,
             aracId = eski?.aracId ?: requireArguments().getLong(ARG_ARAC_ID),
@@ -148,12 +161,30 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             sokulduguKm = eski?.sokulduguKm
         )
 
-        // GEÇİCİ: Şimdilik bellekteki listeye kaydediliyor. Room aşamasında veritabanına kaydedilecek.
-        if (eski != null) ParcaDeposu.guncelle(parca) else ParcaDeposu.ekle(parca)
-
         klavyeyiKapat()
-        Toast.makeText(requireContext(), if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
-        parentFragmentManager.popBackStack()
+        val context = requireContext()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val kaydedilen = if (eski != null) {
+                db.parcalar().guncelle(parca); parca
+            } else {
+                parca.copy(id = db.parcalar().ekle(parca))
+            }
+            // Ömür girildiyse bir sonraki değişim Yaklaşan Bakımlar'a düşer
+            BakimHesaplayici.parcaninBakiminiKur(db, kaydedilen)
+            Toast.makeText(context, if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
+            parentFragmentManager.popBackStack()
+        }
+    }
+
+    // Parçayı kaydedip bir önceki ekrana döner (Söküldü / Geri Al için)
+    private fun parcayiKaydetVeDon(parca: Parca, mesaj: String) {
+        val context = requireContext()
+        viewLifecycleOwner.lifecycleScope.launch {
+            db.parcalar().guncelle(parca)
+            BakimHesaplayici.parcaninBakiminiKur(db, parca) // Sökülünce yaklaşan değişimi kalkar
+            Toast.makeText(context, mesaj, Toast.LENGTH_SHORT).show()
+            parentFragmentManager.popBackStack()
+        }
     }
 
     // ---------------- Söküldü ----------------
@@ -166,9 +197,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             // Yanlışlıkla işaretlendiyse geri alınabilsin
             buton.text = "Sökülmeyi Geri Al"
             buton.setOnClickListener {
-                ParcaDeposu.guncelle(parca.copy(sokulmeTarihi = null, sokulduguKm = null))
-                Toast.makeText(requireContext(), "Parça tekrar takılı", Toast.LENGTH_SHORT).show()
-                parentFragmentManager.popBackStack()
+                parcayiKaydetVeDon(parca.copy(sokulmeTarihi = null, sokulduguKm = null), "Parça tekrar takılı")
             }
             return
         }
@@ -180,7 +209,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                 inputType = InputType.TYPE_CLASS_NUMBER
                 keyListener = android.text.method.DigitsKeyListener.getInstance("0123456789.")
                 addTextChangedListener(BinlikNoktaIzleyici(this))
-                AracDeposu.bul(parca.aracId)?.let { setText(it.km.toString()) }
+                aracKm?.let { setText(it.toString()) }
             }
             val bosluk = (20 * resources.displayMetrics.density).toInt()
             val kutu = FrameLayout(requireContext()).apply {
@@ -195,11 +224,10 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                 .setView(kutu)
                 .setNegativeButton("Vazgeç", null)
                 .setPositiveButton("Söküldü") { _, _ ->
-                    ParcaDeposu.guncelle(
-                        parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = etKm.text.toString().noktasizSayi())
+                    parcayiKaydetVeDon(
+                        parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = etKm.text.toString().noktasizSayi()),
+                        "Parça söküldü olarak işaretlendi"
                     )
-                    Toast.makeText(requireContext(), "Parça söküldü olarak işaretlendi", Toast.LENGTH_SHORT).show()
-                    parentFragmentManager.popBackStack()
                 }
                 .show()
         }

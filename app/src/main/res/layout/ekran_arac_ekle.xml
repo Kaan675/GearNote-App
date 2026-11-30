@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 2. ekran: Araç Bilgileri formu -->
+<!-- 2. ekran: Araç Bilgileri formu. Marka -> Model -> Yıl -> Motor -> Çekiş birbirini daraltır. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -25,41 +25,136 @@
             android:textColor="@color/gn_yazi"
             android:textSize="24sp" />
 
-        <!-- Marka -->
+        <!-- Araç katalogda yoksa: marka/model elle yazılır -->
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbListedeYok"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Aracım listede yok"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="15sp"
+            app:buttonTint="@color/gn_kirmizi" />
+
+        <!-- Marka (yazdıkça daralan liste) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilMarka"
-            style="@style/GearNote.YaziKutusu">
+            style="@style/GearNote.AcilirListe"
+            android:layout_marginTop="6dp">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etMarka"
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actMarka"
                 style="@style/GearNote.YaziAlani"
-                android:hint="Marka"
-                android:inputType="textCapWords" />
+                android:completionThreshold="1"
+                android:hint="Marka (yazarak arayın)"
+                android:inputType="textCapWords|textNoSuggestions"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Model -->
+        <!-- Model (sadece seçilen markanın modelleri) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilModel"
-            style="@style/GearNote.YaziKutusu">
+            style="@style/GearNote.AcilirListe">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etModel"
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actModel"
                 style="@style/GearNote.YaziAlani"
-                android:hint="Model"
-                android:inputType="textCapWords" />
+                android:completionThreshold="1"
+                android:hint="Model (yazarak arayın)"
+                android:inputType="textCapWords|textNoSuggestions"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Üretim Yılı -->
+        <!-- Sadece "Aracım listede yok" işaretliyken: araç tipi -->
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/tgElleTip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:visibility="gone"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTipOtomobil"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Otomobil"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTipMotosiklet"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Motosiklet"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Üretim yılı: katalogda kasa varsa liste, yoksa elle -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilYil"
-            style="@style/GearNote.YaziKutusu">
+            style="@style/GearNote.AcilirListe">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etYil"
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actYil"
                 style="@style/GearNote.YaziAlani"
+                android:completionThreshold="1"
                 android:hint="Üretim Yılı"
                 android:inputType="number"
-                android:maxLength="4" />
+                android:maxLength="4"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Motor: katalogda varsa liste, yoksa elle -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMotor"
+            style="@style/GearNote.AcilirListe"
+            app:helperTextTextColor="@color/gn_ipucu">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actMotor"
+                style="@style/GearNote.YaziAlani"
+                android:completionThreshold="1"
+                android:hint="Motor (örn. 1.6 Dizel)"
+                android:inputType="textCapWords|textNoSuggestions"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Paket: sadece kasanın paket bilgisi varsa görünür; "Bilmiyorum" seçilebilir -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPaket"
+            style="@style/GearNote.AcilirListe"
+            android:visibility="gone"
+            app:helperText="Paket jant ve lastik ölçüsünü belirler. Bilmiyorsanız sonra seçebilirsiniz."
+            app:helperTextTextColor="@color/gn_ipucu">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actPaket"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Paket (M Sport, AMG Line ...)"
+                android:inputType="none"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Çekiş: her zaman listeden seçilir -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCekis"
+            style="@style/GearNote.AcilirListe">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actCekis"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Çekiş"
+                android:inputType="none"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Km -->
@@ -74,31 +169,6 @@
                 android:hint="Km"
                 android:inputType="number"
                 android:maxLength="9" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Motor Hacmi -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilMotorHacmi"
-            style="@style/GearNote.YaziKutusu">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etMotorHacmi"
-                style="@style/GearNote.YaziAlani"
-                android:hint="Motor Hacmi"
-                android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Çekiş (açılır liste) -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilCekis"
-            style="@style/GearNote.AcilirListe">
-
-            <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                android:id="@+id/actCekis"
-                style="@style/GearNote.YaziAlani"
-                android:hint="Çekiş"
-                android:inputType="none"
-                android:popupBackground="@color/gn_kutu_arkaplan" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Kaydet -->

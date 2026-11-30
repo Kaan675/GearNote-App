@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.RecyclerView
 
 // 3. ekrandaki araç kartlarını listeler.
 class AracKartlari(
-    private val araclar: List<Arac>,
-    private val tiklaninca: (Arac) -> Unit = {}
+    private val araclar: List<AracBilgisi>,
+    private val tiklaninca: (AracBilgisi) -> Unit = {}
 ) : RecyclerView.Adapter<AracKartlari.AracKarti>() {
 
     class AracKarti(view: View) : RecyclerView.ViewHolder(view) {
@@ -27,10 +27,10 @@ class AracKartlari(
 
     override fun onBindViewHolder(holder: AracKarti, position: Int) {
         val arac = araclar[position]
-        holder.tvAracAdi.text = arac.model
+        holder.tvAracAdi.text = arac.modelAdi
 
-        // Şimdilik tipine göre ikon. Room aşamasında kasa kataloğundaki fotoğraf buraya gelecek.
-        val ikon = if (arac.tip == AracTipi.MOTOSIKLET) R.drawable.motosiklet else R.drawable.otomobil
+        // Şimdilik tipine göre ikon. 3. parçada kasa kataloğundaki fotoğraf buraya gelecek.
+        val ikon = if (arac.tip == AracTipleri.MOTOSIKLET) R.drawable.motosiklet else R.drawable.otomobil
         holder.imgArac.setImageResource(ikon)
         holder.imgArac.imageTintList = ColorStateList.valueOf(
             ContextCompat.getColor(holder.itemView.context, R.color.gn_yazi_soluk)

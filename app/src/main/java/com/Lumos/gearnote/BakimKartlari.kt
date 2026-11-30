@@ -11,6 +11,7 @@ import java.time.format.DateTimeFormatter
 // Yaklaşan bakım kartlarını listeler. 5. ekranda ve araç detayında kullanılır.
 class BakimKartlari(
     private val bakimlar: List<Bakim>,
+    private val araclar: Map<Long, AracBilgisi>, // arac_id -> araç (ad ve km için)
     private val tamamlandiTiklaninca: (Bakim) -> Unit
 ) : RecyclerView.Adapter<BakimKartlari.BakimKarti>() {
 
@@ -30,10 +31,23 @@ class BakimKartlari(
 
     override fun onBindViewHolder(holder: BakimKarti, position: Int) {
         val bakim = bakimlar[position]
-        // Araç adı her seferinde araçtan okunur; araç güncellenirse kartta da yeni adı görünür
-        holder.tvArac.text = AracDeposu.bul(bakim.aracId)?.model.orEmpty()
+        val arac = araclar[bakim.aracId]
+        holder.tvArac.text = arac?.modelAdi.orEmpty()
         holder.tvIslem.text = bakim.islem
-        holder.tvTarih.text = "Son Tarih: ${bakim.sonTarih.format(tarihBicimi)}"
+
+        // "Son Tarih: 12.03.2027" ve/veya "Son Km: 60.000 (12.300 km kaldı)" — hangisi önce gelirse
+        holder.tvTarih.text = listOfNotNull(
+            bakim.sonTarih?.let { "Son Tarih: ${it.format(tarihBicimi)}" },
+            bakim.sonKm?.let { sonKm ->
+                val kalan = arac?.let { sonKm - it.km }
+                val ek = when {
+                    kalan == null -> ""
+                    kalan >= 0 -> " (${kalan.binlikNokta()} km kaldı)"
+                    else -> " (${(-kalan).binlikNokta()} km geçti)"
+                }
+                "Son Km: ${sonKm.binlikNokta()}$ek"
+            }
+        ).joinToString("\n")
         holder.btnTamamlandi.setOnClickListener { tamamlandiTiklaninca(bakim) }
     }
 

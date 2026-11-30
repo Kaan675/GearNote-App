@@ -1,6 +1,7 @@
 package com.Lumos.gearnote
 
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import android.view.View
 import android.widget.ImageButton
@@ -16,6 +17,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class AnaAktivite : AppCompatActivity() {
 
@@ -55,6 +58,25 @@ class AnaAktivite : AppCompatActivity() {
         }
 
         yanMenuyuKur()
+
+        // Araç kataloğunu (assets/katalog.json) veritabanına yükle. Sadece ilk açılışta
+        // ya da json'daki "surum" artınca yükler; diğer açılışlarda hemen geçer.
+        lifecycleScope.launch {
+            try {
+                KatalogYukleyici.yukleGerekirse(applicationContext)
+            } catch (e: Exception) {
+                Log.e("GearNote", "Katalog yüklenemedi", e)
+            }
+        }
+
+        // Garajda araç varsa uygulama doğrudan Garajım ile açılsın (sadece ilk açılışta, döndürmede değil)
+        if (savedInstanceState == null) {
+            lifecycleScope.launch {
+                val aracVar = Veritabani.getir(applicationContext).araclar().sayi() > 0
+                val acikEkran = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+                if (aracVar && acikEkran is AnaSayfaEkrani) anaEkraniDegistir(GarajEkrani())
+            }
+        }
 
         // Uygulama ilk açıldığında ana ekranı göster (ekran döndürülünce tekrar ekleme)
         if (savedInstanceState == null) {

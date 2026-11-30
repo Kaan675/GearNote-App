@@ -5,6 +5,8 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
@@ -33,17 +35,20 @@ class ParcalarEkrani : Fragment(R.layout.ekran_parcalar) {
     // onResume'da dolduruyoruz: parça ekleyip/güncelleyip dönünce liste yenilensin diye.
     override fun onResume() {
         super.onResume()
-        val view = requireView()
-        val arac = AracDeposu.bul(aracId)
-        view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.model ?: ""} – Parçalar"
+        viewLifecycleOwner.lifecycleScope.launch {
+            val db = Veritabani.getir(requireContext())
+            val arac = db.araclar().bilgileriyle(aracId)
+            val parcalar = db.parcalar().aracinParcalari(aracId).ekranSirasi()
+            val view = view ?: return@launch
 
-        val parcalar = ParcaDeposu.aracinParcalari(aracId)
-        val liste = view.findViewById<RecyclerView>(R.id.rvParcalar)
-        liste.adapter = ParcaKartlari(parcalar, kategoriBasliklari = true) { parca ->
-            (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.guncelle(parca.id))
+            view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.modelAdi.orEmpty()} – Parçalar"
+            val liste = view.findViewById<RecyclerView>(R.id.rvParcalar)
+            liste.adapter = ParcaKartlari(parcalar, kategoriBasliklari = true) { parca ->
+                (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.guncelle(parca.id))
+            }
+            liste.visibility = if (parcalar.isEmpty()) View.GONE else View.VISIBLE
+            view.findViewById<TextView>(R.id.tvParcaYok).visibility =
+                if (parcalar.isEmpty()) View.VISIBLE else View.GONE
         }
-        liste.visibility = if (parcalar.isEmpty()) View.GONE else View.VISIBLE
-        view.findViewById<TextView>(R.id.tvParcaYok).visibility =
-            if (parcalar.isEmpty()) View.VISIBLE else View.GONE
     }
 }

@@ -1,0 +1,92 @@
+package com.Lumos.gearnote
+
+import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+
+// assets/katalog.json dosyasını veritabanının katalog tablolarına yükler.
+//
+// Ne zaman yükler: İlk açılışta, ya da json'daki "surum" numarası artırıldığında.
+// Yani kataloğa araç ekledikten sonra json'daki "surum"u 1 artırmak yeterli; uygulama
+// bir sonraki açılışta kataloğu yeniler. Kullanıcının araçları, bakımları, parçaları silinmez.
+//
+// json'da yer kazanmak için kısaltmalar:
+//   tip: "O" = otomobil, "M" = motosiklet, "I" = ikisi de (sadece markalarda)
+//   model: [id, "ad"]  ya da markası "I" ise [id, "ad", "O"/"M"]
+object KatalogYukleyici {
+
+    private const val DOSYA = "katalog.json"
+    private const val AYARLAR = "katalog"
+    private const val SURUM_ANAHTARI = "yuklu_surum"
+
+    // Dosya okuma ve json çözme ekranı dondurmasın diye arka planda (IO) yapılır
+    suspend fun yukleGerekirse(context: Context) = withContext(Dispatchers.IO) {
+        val json = JSONObject(context.assets.open(DOSYA).bufferedReader(Charsets.UTF_8).use { it.readText() })
+        val surum = json.getInt("surum")
+
+        val ayarlar = context.getSharedPreferences(AYARLAR, Context.MODE_PRIVATE)
+        val katalog = Veritabani.getir(context).katalog()
+        if (ayarlar.getInt(SURUM_ANAHTARI, -1) == surum && katalog.markaSayisi() > 0) return@withContext
+
+        val markalar = mutableListOf<Marka>()
+        val modeller = mutableListOf<Model>()
+        json.getJSONArray("markalar").nesneler().forEach { m ->
+            val markaId = m.getInt("id")
+            val markaTipi = tip(m.getString("tip"))
+            markalar += Marka(markaId, m.getString("ad"), markaTipi)
+
+            val liste = m.getJSONArray("modeller")
+            for (i in 0 until liste.length()) {
+                val satir = liste.getJSONArray(i)
+                val modelTipi = if (satir.length() > 2) tip(satir.getString(2)) else markaTipi
+                modeller += Model(satir.getInt(0), markaId, satir.getString(1), modelTipi)
+            }
+        }
+
+        val kasalar = json.optJSONArray("kasalar").nesneler().map { k ->
+            Kasa(
+                id = k.getInt("id"), modelId = k.getInt("model"), ad = k.getString("ad"),
+                baslangicYili = k.getInt("baslangic"), bitisYili = k.intYaDaNull("bitis"),
+                gorsel = k.yaziYaDaNull("gorsel"), frenHidroligi = k.yaziYaDaNull("fren")
+            )
+        }
+        val motorlar = json.optJSONArray("motorlar").nesneler().map { m ->
+            Motor(
+                id = m.getInt("id"), kasaId = m.getInt("kasa"), ad = m.getString("ad"),
+                hacimCc = m.intYaDaNull("cc"), gucHp = m.intYaDaNull("hp"), yakit = m.getString("yakit"),
+                motorYagiLt = m.ondalikYaDaNull("yagLt"), motorYagiTipi = m.yaziYaDaNull("yagTipi"),
+                antifrizLt = m.ondalikYaDaNull("antifrizLt"), sanzimanYagi = m.yaziYaDaNull("sanziman"),
+                bataryaKwh = m.ondalikYaDaNull("bataryaKwh")
+            )
+        }
+        val paketler = json.optJSONArray("paketler").nesneler().map { p ->
+            Paket(p.getInt("id"), p.getInt("kasa"), p.getString("ad"), p.yaziYaDaNull("lastik"), p.yaziYaDaNull("basinc"))
+        }
+        val cekisler = json.optJSONArray("cekisler").nesneler().map { c ->
+            Cekis(c.getInt("id"), c.getInt("kasa"), c.getString("ad"))
+        }
+        val planlar = json.optJSONArray("bakimPlanlari").nesneler().map { p ->
+            BakimPlani(p.getInt("id"), p.getInt("kasa"), p.intYaDaNull("motor"), p.getString("islem"),
+                p.intYaDaNull("km"), p.intYaDaNull("ay"))
+        }
+
+        katalog.kataloguYenile(markalar, modeller, kasalar, motorlar, paketler, cekisler, planlar)
+        ayarlar.edit().putInt(SURUM_ANAHTARI, surum).apply()
+    }
+
+    private fun tip(kisa: String) = when (kisa) {
+        "M" -> AracTipleri.MOTOSIKLET
+        "I" -> AracTipleri.IKISI
+        else -> AracTipleri.OTOMOBIL
+    }
+
+    // ---- json yardımcıları ----
+    private fun JSONArray?.nesneler(): List<JSONObject> =
+        if (this == null) emptyList() else (0 until length()).map { getJSONObject(it) }
+
+    private fun JSONObject.intYaDaNull(ad: String): Int? = if (isNull(ad)) null else getInt(ad)
+    private fun JSONObject.ondalikYaDaNull(ad: String): Double? = if (isNull(ad)) null else getDouble(ad)
+    private fun JSONObject.yaziYaDaNull(ad: String): String? = if (isNull(ad)) null else getString(ad)
+}
