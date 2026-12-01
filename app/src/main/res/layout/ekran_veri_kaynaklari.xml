@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Veri Kaynakları: katalogdaki açık verilerin atıfları ve lisansları -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".VeriKaynaklariEkrani">
+
+    <LinearLayout
+        android:id="@+id/llKaynaklar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:text="Veri Kaynakları"
+            android:textColor="@color/gn_yazi"
+            android:textSize="24sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="GearNote'un araç kataloğu aşağıdaki açık veri setlerinden derlendi. Veriler eşleştirildi, birleştirildi ve özetlendi (değiştirildi). Bilgiler hatalı olabilir; bakım ve lastik değerleri için aracınızın kullanım kılavuzunu esas alın."
+            android:textColor="@color/gn_ipucu"
+            android:textSize="14sp" />
+
+        <!-- Kaynak kartları kodla eklenir (VeriKaynaklariEkrani) -->
+
+    </LinearLayout>
+</ScrollView>

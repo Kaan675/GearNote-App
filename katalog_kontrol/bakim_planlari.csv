@@ -1,0 +1,410 @@
+Marka;Model;Kasa id;Kasa;Kalem;Motor;km;ay;Güven;Kaynak
+Audi;Q3;30091;F3 (2. nesil);Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Hava filtresi;bütün motorlar;90000;;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Polen (kabin) filtresi;bütün motorlar;60000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Buji değişimi;3009101;60000;72;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Buji değişimi;3009102;60000;72;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Buji değişimi;3009103;60000;72;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+Audi;Q3;30091;F3 (2. nesil);Buji değişimi;3009104;60000;72;Orta;https://uk.haynes.com/pages/maintenance-plans-car-audi-q3-2018-2025
+BMW;X2;50091;F39;Motor yağı ve yağ filtresi;bütün motorlar;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+BMW;X2;50091;F39;Hava filtresi;bütün motorlar;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+BMW;X2;50091;F39;Polen (kabin) filtresi;bütün motorlar;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+BMW;X2;50091;F39;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+BMW;X2;50091;F39;Buji değişimi;5009101;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+BMW;X2;50091;F39;Buji değişimi;5009102;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+BMW;X2;50091;F39;Buji değişimi;5009103;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-bmw-x2-2018-2023
+Citroën;C4 Spacetourer;110351;1. nesil;Motor yağı ve yağ filtresi;11035103;25000;12;Orta;https://uk.haynes.com/pages/maintenance-plans-car-citroen-c4-spacetourer-2018-2025
+Citroën;C4 Spacetourer;110351;1. nesil;Hava filtresi;11035103;50000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-citroen-c4-spacetourer-2018-2025
+Citroën;C4 Spacetourer;110351;1. nesil;Polen (kabin) filtresi;11035103;50000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-citroen-c4-spacetourer-2018-2025
+Citroën;C4 Spacetourer;110351;1. nesil;Fren hidroliği;11035103;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-citroen-c4-spacetourer-2018-2025
+Ford;Kuga;200041;2. nesil;Motor yağı ve yağ filtresi;20004101;20000;12;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Motor yağı ve yağ filtresi;20004102;20000;12;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Hava filtresi;20004101;60000;36;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Hava filtresi;20004102;60000;36;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Buji değişimi;20004101;60000;36;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Buji değişimi;20004102;60000;36;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Fren hidroliği;20004101;;24;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Ford;Kuga;200041;2. nesil;Fren hidroliği;20004102;;24;Orta;https://uk.haynes.com/de/pages/maintenance-plans-car-ford-kuga-2013-2020
+Hyundai;i20;220022;IB (2. nesil);Motor yağı ve yağ filtresi;22002201;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Motor yağı ve yağ filtresi;22002202;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Motor yağı ve yağ filtresi;22002203;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Motor yağı ve yağ filtresi;22002204;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Motor yağı ve yağ filtresi;22002205;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Motor yağı ve yağ filtresi;22002207;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Hava filtresi;22002201;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Hava filtresi;22002202;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Hava filtresi;22002203;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Hava filtresi;22002204;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Hava filtresi;22002205;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Hava filtresi;22002207;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Polen (kabin) filtresi;22002201;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Polen (kabin) filtresi;22002202;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Polen (kabin) filtresi;22002203;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Polen (kabin) filtresi;22002204;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Polen (kabin) filtresi;22002205;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Polen (kabin) filtresi;22002207;15000;12;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Buji değişimi;22002201;75000;;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Buji değişimi;22002202;75000;;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Fren hidroliği;22002201;30000;24;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Fren hidroliği;22002202;30000;24;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Fren hidroliği;22002203;30000;24;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Fren hidroliği;22002204;30000;24;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Fren hidroliği;22002205;30000;24;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Fren hidroliği;22002207;30000;24;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Antifriz;22002201;210000;120;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Antifriz;22002202;210000;120;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Antifriz;22002203;210000;120;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Antifriz;22002204;210000;120;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Antifriz;22002205;210000;120;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Antifriz;22002207;210000;120;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;i20;220022;IB (2. nesil);Yakıt filtresi;22002207;60000;48;Yüksek;https://dmassets.hyundai.com/is/content/hyundaiautoever/i20-Makyajli-2020pdf
+Hyundai;Tucson;220091;4. nesil;Fren hidroliği;22009101;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Hyundai;Tucson;220091;4. nesil;Fren hidroliği;22009102;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Hyundai;Tucson;220091;4. nesil;Fren hidroliği;22009103;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Hyundai;Tucson;220091;4. nesil;Fren hidroliği;22009104;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Hyundai;Tucson;220092;3. nesil;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Hyundai;Tucson;220093;2. nesil;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Hyundai;Tucson;220094;1. nesil;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-hyundai-tucson
+Kia;Stonic;270051;1. nesil;Motor yağı ve yağ filtresi;27005101;15000;12;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Motor yağı ve yağ filtresi;27005102;15000;12;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Motor yağı ve yağ filtresi;27005103;15000;12;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Hava filtresi;27005101;60000;48;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Hava filtresi;27005102;60000;48;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Hava filtresi;27005103;60000;48;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Polen (kabin) filtresi;27005101;30000;24;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Polen (kabin) filtresi;27005102;30000;24;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Polen (kabin) filtresi;27005103;30000;24;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Fren hidroliği;27005101;30000;24;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Fren hidroliği;27005102;30000;24;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Fren hidroliği;27005103;30000;24;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Antifriz;27005101;210000;120;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Antifriz;27005102;210000;120;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Stonic;270051;1. nesil;Antifriz;27005103;210000;120;Yüksek;https://ownersmanual.kia.com/full_webhelp/YB/2022/en_GB/topics/chapter8_4_2.html
+Kia;Sportage;270071;4. nesil;Motor yağı ve yağ filtresi;27007101;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Motor yağı ve yağ filtresi;27007102;15000;12;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Motor yağı ve yağ filtresi;27007107;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Motor yağı ve yağ filtresi;27007108;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Hava filtresi;27007101;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Hava filtresi;27007102;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Hava filtresi;27007107;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Hava filtresi;27007108;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Polen (kabin) filtresi;27007101;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Polen (kabin) filtresi;27007102;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Polen (kabin) filtresi;27007107;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Polen (kabin) filtresi;27007108;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Buji değişimi;27007101;150000;120;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Buji değişimi;27007102;75000;60;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Fren hidroliği;27007101;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Fren hidroliği;27007102;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Fren hidroliği;27007107;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Kia;Sportage;270071;4. nesil;Fren hidroliği;27007108;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-kia-sportage-2016-2022
+Mercedes-Benz;C Serisi;370034;W203/S203/CL203;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-mercedes-benz-c-class-2000-2007
+Nissan;Qashqai;410031;2. nesil;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-nissan-qashqai
+Nissan;Qashqai;410032;1. nesil;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-nissan-qashqai
+Peugeot;208;430051;Peugeot 208 (1. nesil);Motor yağı ve yağ filtresi;43005103;10000;12;Orta;https://www.auto-abc.eu/Peugeot-208/v20423-2012/service
+Peugeot;208;430051;Peugeot 208 (1. nesil);Hava filtresi;43005103;20000;;Orta;https://www.auto-abc.eu/Peugeot-208/v20423-2012/service
+Peugeot;208;430051;Peugeot 208 (1. nesil);Yakıt filtresi;43005103;60000;;Orta;https://www.auto-abc.eu/Peugeot-208/v20423-2012/service
+Peugeot;208;430051;Peugeot 208 (1. nesil);Buji değişimi;43005103;40000;;Orta;https://www.auto-abc.eu/Peugeot-208/v20423-2012/service
+Peugeot;208;430051;Peugeot 208 (1. nesil);Antifriz;43005103;120000;60;Orta;https://www.auto-abc.eu/Peugeot-208/v20423-2012/service
+Peugeot;308;430071;T9;Fren hidroliği;43007111;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-peugeot-308-2013-2021
+Peugeot;308;430071;T9;Fren hidroliği;43007113;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-peugeot-308-2013-2021
+Peugeot;308;430071;T9;Fren hidroliği;43007115;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-peugeot-308-2013-2021
+Peugeot;308;430071;T9;Fren hidroliği;43007116;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-peugeot-308-2013-2021
+Peugeot;308;430071;T9;Fren hidroliği;43007117;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-peugeot-308-2013-2021
+Renault;Clio;460011;5. nesil;Motor yağı ve yağ filtresi;46001101;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Motor yağı ve yağ filtresi;46001102;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Motor yağı ve yağ filtresi;46001103;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Motor yağı ve yağ filtresi;46001104;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Hava filtresi;46001101;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Hava filtresi;46001102;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Hava filtresi;46001103;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Hava filtresi;46001104;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Polen (kabin) filtresi;46001101;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Polen (kabin) filtresi;46001102;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Polen (kabin) filtresi;46001103;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Polen (kabin) filtresi;46001104;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Buji değişimi;46001101;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Buji değişimi;46001102;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Buji değişimi;46001103;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Buji değişimi;46001104;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Fren hidroliği;46001101;120000;36;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Fren hidroliği;46001102;120000;36;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Fren hidroliği;46001103;120000;36;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460011;5. nesil;Fren hidroliği;46001104;120000;36;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-v-2019-2025
+Renault;Clio;460012;4. nesil;Motor yağı ve yağ filtresi;bütün motorlar;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Hava filtresi;bütün motorlar;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Fren hidroliği;bütün motorlar;120000;36;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Buji değişimi;46001201;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Buji değişimi;46001202;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Buji değişimi;46001203;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Buji değişimi;46001204;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Renault;Clio;460012;4. nesil;Buji değişimi;46001205;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-renault-clio-iv-2012-2019
+Toyota;Yaris;590051;XP150;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris-2011-2020
+Toyota;Yaris;590051;XP150;Hava filtresi;bütün motorlar;60000;48;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris-2011-2020
+Toyota;Yaris;590051;XP150;Polen (kabin) filtresi;bütün motorlar;30000;;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris-2011-2020
+Toyota;Yaris;590051;XP150;Buji değişimi;bütün motorlar;90000;;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris-2011-2020
+Toyota;Yaris;590051;XP150;Fren hidroliği;bütün motorlar;30000;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris-2011-2020
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005201;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005202;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005203;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005204;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005205;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005206;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005208;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005209;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005210;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590052;XP130 (3. nesil);Fren hidroliği;59005211;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005301;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005302;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005303;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005304;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005305;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005306;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005307;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005308;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Toyota;Yaris;590053;XP9 (2. nesil);Fren hidroliği;59005309;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-toyota-yaris
+Volkswagen;Polo;600012;5. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001205;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001206;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001207;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001208;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001209;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001210;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001211;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Polo;600012;5. nesil;Buji değişimi;60001212;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002301;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002302;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002303;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002304;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002305;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002306;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002307;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002308;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Golf;600023;6. nesil;Buji değişimi;60002309;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600031;7. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600031;7. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600031;7. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600031;7. nesil;Buji değişimi;bütün motorlar;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003205;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003206;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003207;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600032;SportWagen (6. nesil);Buji değişimi;60003208;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003301;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003302;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003303;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003304;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003305;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003306;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003307;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003308;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Jetta;600033;5. nesil;Buji değişimi;60003309;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Buji değişimi;60004201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Buji değişimi;60004202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Buji değişimi;60004203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600042;B7 (1. nesil);Buji değişimi;60004204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004301;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004302;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004303;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004304;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004305;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004306;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004307;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004308;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Passat;600043;B6;Buji değişimi;60004309;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Arteon;600051;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Arteon;600051;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Arteon;600051;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Arteon;600051;1. nesil;Buji değişimi;60005101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Arteon;600051;1. nesil;Buji değişimi;60005102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Cross;600061;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Cross;600061;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Cross;600061;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Cross;600061;1. nesil;Buji değişimi;60006101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Cross;600061;1. nesil;Buji değişimi;60006102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Fren hidroliği;bütün motorlar;;24;Orta;https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025
+Volkswagen;T-Roc;600071;1. nesil;Buji değişimi;60007101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Buji değişimi;60007102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Buji değişimi;60007103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;T-Roc;600071;1. nesil;Buji değişimi;60007104;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Buji değişimi;60009101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Buji değişimi;60009102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Buji değişimi;60009103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600091;2. nesil;Buji değişimi;60009104;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009205;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009206;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Tiguan;600092;1. nesil;Buji değişimi;60009207;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600101;3. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600101;3. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600101;3. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600101;3. nesil;Buji değişimi;60010101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600101;3. nesil;Buji değişimi;60010102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010201;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010202;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010203;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010204;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010205;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010206;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010207;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Motor yağı ve yağ filtresi;60010208;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010201;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010202;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010203;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010204;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010205;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010206;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010207;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Hava filtresi;60010208;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010201;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010202;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010203;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010204;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010205;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010206;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010207;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Polen (kabin) filtresi;60010208;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Buji değişimi;60010201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Buji değişimi;60010202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Buji değişimi;60010203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touareg;600102;2. nesil;Buji değişimi;60010204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600141;4. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600141;4. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600141;4. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600141;4. nesil;Buji değişimi;60014101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600141;4. nesil;Buji değişimi;60014102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014205;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014206;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caddy;600142;3. nesil;Buji değişimi;60014207;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Transporter;600151;T6;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Transporter;600151;T6;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Transporter;600151;T6;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Transporter;600151;T6;Buji değişimi;60015101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Transporter;600151;T6;Buji değişimi;60015102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600161;T6;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600161;T6;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600161;T6;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600161;T6;Buji değişimi;60016101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600161;T6;Buji değişimi;60016102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Buji değişimi;60016201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Buji değişimi;60016202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Buji değişimi;60016203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Caravelle;600162;T5;Buji değişimi;60016204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Amarok;600171;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Amarok;600171;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Amarok;600171;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Amarok;600171;1. nesil;Buji değişimi;60017101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Scirocco;600191;3. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Scirocco;600191;3. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Scirocco;600191;3. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Scirocco;600191;3. nesil;Buji değişimi;bütün motorlar;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Buji değişimi;60020101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Buji değişimi;60020102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Buji değişimi;60020103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600201;3. nesil;Buji değişimi;60020104;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Buji değişimi;60020201;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Buji değişimi;60020202;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Buji değişimi;60020203;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Buji değişimi;60020204;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Buji değişimi;60020205;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Beetle;600202;A4;Buji değişimi;60020206;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Up!;600211;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Up!;600211;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Up!;600211;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Up!;600211;1. nesil;Buji değişimi;bütün motorlar;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touran;600221;2. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touran;600221;2. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touran;600221;2. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touran;600221;2. nesil;Buji değişimi;60022101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touran;600221;2. nesil;Buji değişimi;60022102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Touran;600221;2. nesil;Buji değişimi;60022103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Multivan;600251;T6;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Multivan;600251;T6;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Multivan;600251;T6;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Multivan;600251;T6;Buji değişimi;60025101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Multivan;600251;T6;Buji değişimi;60025102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Multivan;600251;T6;Buji değişimi;60025103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;California;600261;T6;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;California;600261;T6;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;California;600261;T6;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;California;600261;T6;Buji değişimi;60026101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;California;600261;T6;Buji değişimi;60026102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Sharan;600271;2. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Sharan;600271;2. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Sharan;600271;2. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Sharan;600271;2. nesil;Buji değişimi;60027101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Sharan;600271;2. nesil;Buji değişimi;60027102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Sharan;600271;2. nesil;Buji değişimi;60027103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Rabbit;600281;2. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Rabbit;600281;2. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Rabbit;600281;2. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Rabbit;600281;2. nesil;Buji değişimi;bütün motorlar;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Fox;600311;3. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Fox;600311;3. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Fox;600311;3. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Fox;600311;3. nesil;Buji değişimi;bütün motorlar;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Motor yağı ve yağ filtresi;bütün motorlar;15000;12;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Hava filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Polen (kabin) filtresi;bütün motorlar;30000;24;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032101;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032102;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032103;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032104;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032105;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032106;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032107;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf
+Volkswagen;Eos;600321;1. nesil;Buji değişimi;60032108;60000;;Yüksek;https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf

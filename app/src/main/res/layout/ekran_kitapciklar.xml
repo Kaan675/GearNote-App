@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kitapçıklar: kullanıcının kendi eklediği servis / bakım kitapçıkları -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".KitapciklarEkrani">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:text="Kitapçıklar"
+        android:textColor="@color/gn_yazi"
+        android:textSize="24sp" />
+
+    <!-- Neden kitapçıkları biz koyamıyoruz -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:text="Servis ve bakım kitapçıkları, araç üreticilerinin telif hakkıyla korunan belgeleridir. İzinsiz dağıtamadığımız için uygulamaya ekleyemiyoruz.\n\nAracınızın kitapçığını (PDF ya da fotoğraf) buraya kendiniz ekleyebilirsiniz. Dosyalar internete gönderilmez, sadece telefonunuzda saklanır."
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="14sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvKitapciklar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:itemCount="3"
+        tools:listitem="@layout/kart_kitapcik" />
+
+    <!-- Hiç kitapçık yoksa (liste yerine görünür) -->
+    <TextView
+        android:id="@+id/tvKitapcikYok"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Henüz kitapçık eklenmedi"
+        android:textColor="@color/gn_ipucu"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnKitapcikEkle"
+        android:layout_width="220dp"
+        android:layout_height="56dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/gn_kirmizi"
+        android:text="Kitapçık Ekle"
+        android:textAllCaps="false"
+        android:textColor="@color/gn_dugme_yazi"
+        android:textSize="18sp"
+        app:cornerRadius="30dp" />
+
+</LinearLayout>

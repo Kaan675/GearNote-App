@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ayarlar: şimdilik sadece görünüm (koyu / açık / sistem) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:background="@color/gn_arkaplan"
+    tools:context=".AyarlarEkrani">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Ayarlar"
+            android:textColor="@color/gn_yazi"
+            android:textSize="24sp" />
+
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:layout_marginTop="20dp"
+            android:text="Görünüm" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <RadioGroup
+                android:id="@+id/rgGorunum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="8dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="4dp">
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rbKoyu"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Koyu"
+                    android:textColor="@color/gn_yazi"
+                    android:textSize="17sp"
+                    app:buttonTint="@color/gn_kirmizi" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rbAcik"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Açık"
+                    android:textColor="@color/gn_yazi"
+                    android:textSize="17sp"
+                    app:buttonTint="@color/gn_kirmizi" />
+
+                <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/rbSistem"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Sistem ayarına uy"
+                    android:textColor="@color/gn_yazi"
+                    android:textSize="17sp"
+                    app:buttonTint="@color/gn_kirmizi" />
+            </RadioGroup>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="&quot;Sistem ayarına uy&quot; seçiliyse telefonunuz koyu moddayken uygulama da koyu olur."
+            android:textColor="@color/gn_ipucu"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -12,6 +12,7 @@ import org.json.JSONObject
 // Yani kataloğa araç ekledikten sonra json'daki "surum"u 1 artırmak yeterli; uygulama
 // bir sonraki açılışta kataloğu yeniler. Kullanıcının araçları, bakımları, parçaları silinmez.
 //
+// json'da yer kazanmak için boş (null) alanlar hiç yazılmaz; olmayan alan null sayılır.
 // json'da yer kazanmak için kısaltmalar:
 //   tip: "O" = otomobil, "M" = motosiklet, "I" = ikisi de (sadece markalarda)
 //   model: [id, "ad"]  ya da markası "I" ise [id, "ad", "O"/"M"]
@@ -35,7 +36,7 @@ object KatalogYukleyici {
         json.getJSONArray("markalar").nesneler().forEach { m ->
             val markaId = m.getInt("id")
             val markaTipi = tip(m.getString("tip"))
-            markalar += Marka(markaId, m.getString("ad"), markaTipi)
+            markalar += Marka(markaId, m.getString("ad"), markaTipi, rozetAdi = m.optBoolean("rozet", false))
 
             val liste = m.getJSONArray("modeller")
             for (i in 0 until liste.length()) {
@@ -49,7 +50,9 @@ object KatalogYukleyici {
             Kasa(
                 id = k.getInt("id"), modelId = k.getInt("model"), ad = k.getString("ad"),
                 baslangicYili = k.getInt("baslangic"), bitisYili = k.intYaDaNull("bitis"),
-                gorsel = k.yaziYaDaNull("gorsel"), frenHidroligi = k.yaziYaDaNull("fren")
+                gorsel = k.yaziYaDaNull("gorsel"), frenHidroligi = k.yaziYaDaNull("fren"),
+                bijonDuzeni = k.yaziYaDaNull("bijon"), merkezDelikMm = k.ondalikYaDaNull("merkezDelik"),
+                fabrikaJanti = k.yaziYaDaNull("jant")
             )
         }
         val motorlar = json.optJSONArray("motorlar").nesneler().map { m ->
@@ -57,8 +60,17 @@ object KatalogYukleyici {
                 id = m.getInt("id"), kasaId = m.getInt("kasa"), ad = m.getString("ad"),
                 hacimCc = m.intYaDaNull("cc"), gucHp = m.intYaDaNull("hp"), yakit = m.getString("yakit"),
                 motorYagiLt = m.ondalikYaDaNull("yagLt"), motorYagiTipi = m.yaziYaDaNull("yagTipi"),
-                antifrizLt = m.ondalikYaDaNull("antifrizLt"), sanzimanYagi = m.yaziYaDaNull("sanziman"),
-                bataryaKwh = m.ondalikYaDaNull("bataryaKwh")
+                antifrizLt = m.ondalikYaDaNull("antifrizLt"), bataryaKwh = m.ondalikYaDaNull("bataryaKwh")
+            )
+        }
+        // tip: "O" = otomatik, "M" = manuel
+        val sanzimanlar = json.optJSONArray("sanzimanlar").nesneler().map { s ->
+            Sanziman(
+                id = s.getInt("id"), kasaId = s.getInt("kasa"), motorId = s.intYaDaNull("motor"),
+                tip = if (s.getString("tip") == "M") SanzimanTipleri.MANUEL else SanzimanTipleri.OTOMATIK,
+                ad = s.getString("ad"), baslangicYili = s.intYaDaNull("baslangic"), bitisYili = s.intYaDaNull("bitis"),
+                yagTipi = s.yaziYaDaNull("yagTipi"), yagLt = s.ondalikYaDaNull("yagLt"),
+                degisimKm = s.intYaDaNull("km"), degisimAy = s.intYaDaNull("ay")
             )
         }
         val paketler = json.optJSONArray("paketler").nesneler().map { p ->
@@ -72,7 +84,7 @@ object KatalogYukleyici {
                 p.intYaDaNull("km"), p.intYaDaNull("ay"))
         }
 
-        katalog.kataloguYenile(markalar, modeller, kasalar, motorlar, paketler, cekisler, planlar)
+        katalog.kataloguYenile(markalar, modeller, kasalar, motorlar, sanzimanlar, paketler, cekisler, planlar)
         ayarlar.edit().putInt(SURUM_ANAHTARI, surum).apply()
     }
 

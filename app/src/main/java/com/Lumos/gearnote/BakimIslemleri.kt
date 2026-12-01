@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Update
 
 // Yaklaşan bakımlar ve bakım geçmişi
 @Dao
@@ -15,6 +16,7 @@ interface BakimIslemleri {
     @Insert suspend fun yaklasanEkle(bakim: Bakim): Long
     @Insert suspend fun yaklasanlariEkle(bakimlar: List<Bakim>)
     @Delete suspend fun yaklasanSil(bakim: Bakim)
+    @Update suspend fun yaklasanGuncelle(bakim: Bakim)
 
     // Sıra: tarihi olanlar en yakın tarihten başlayarak, sonra sadece km'si olanlar en küçük km'den
     @Query("SELECT * FROM yaklasan_bakimlar ORDER BY son_tarih IS NULL, son_tarih, son_km")
@@ -24,7 +26,7 @@ interface BakimIslemleri {
     suspend fun aracinYaklasanlari(aracId: Long): List<Bakim>
 
     // Araç güncellenince (motor değişti vb.) kitapçık planından gelenler yeniden hesaplanır
-    @Query("DELETE FROM yaklasan_bakimlar WHERE arac_id = :aracId AND plan_id IS NOT NULL")
+    @Query("DELETE FROM yaklasan_bakimlar WHERE arac_id = :aracId AND (plan_id IS NOT NULL OR sanziman_id IS NOT NULL OR genel_id IS NOT NULL)")
     suspend fun planliYaklasanlariSil(aracId: Long)
 
     // Parça güncellenince / sökülünce o parçanın yaklaşan değişimi yeniden hesaplanır

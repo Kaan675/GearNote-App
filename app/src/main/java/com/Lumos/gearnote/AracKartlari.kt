@@ -27,7 +27,7 @@ class AracKartlari(
 
     override fun onBindViewHolder(holder: AracKarti, position: Int) {
         val arac = araclar[position]
-        holder.tvAracAdi.text = arac.modelAdi
+        holder.tvAracAdi.text = arac.gorunenAd
 
         // Şimdilik tipine göre ikon. 3. parçada kasa kataloğundaki fotoğraf buraya gelecek.
         val ikon = if (arac.tip == AracTipleri.MOTOSIKLET) R.drawable.motosiklet else R.drawable.otomobil

@@ -44,11 +44,14 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         private const val K_MARKA = "marka"; private const val K_MODEL = "model"
         private const val K_MOTOR = "motor"; private const val K_ELLE_MOTOR = "elleMotor"
         private const val K_PAKET = "paket"; private const val K_MOTOR_BILINMIYOR = "motorBilinmiyor"
+        private const val K_TIP = "tip"
 
         // Motor listesindeki satır: "320d – 2.0 Dizel, 190 hp"   (elektrikli: "eDrive40 – Elektrik, 340 hp")
         fun motorEtiketi(motor: Motor): String {
             val hacim = motor.hacimCc?.let { String.format(java.util.Locale.US, "%.1f ", it / 1000.0) }.orEmpty()
             val guc = motor.gucHp?.let { ", $it hp" }.orEmpty()
+            // Motor adı sadece hacimse ("1.6") tekrar yazılmaz: "1.6 Benzin, 110 hp"
+            if (motor.ad == hacim.trim() || motor.ad == motor.yakit) return "$hacim${motor.yakit}$guc"
             return "${motor.ad} – $hacim${motor.yakit}$guc"
         }
     }
@@ -64,10 +67,12 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
     // ---------- Seçim durumu ----------
     private var markalar: List<Marka> = emptyList()
+    private var secilenTip: String? = null  // Marka listesinde "Otomobiller" / "Motosikletler" başlığından seçildi
     private var secilenMarka: Marka? = null
     private var secilenModel: Model? = null
     private var kasalar: List<Kasa> = emptyList()
     private var secilenKasa: Kasa? = null
+    private var secilenYil: Int? = null
     private var motorlar: List<Motor> = emptyList()
     private var secilenMotor: Motor? = null
     private var motorElle = true            // Motor elle mi yazılıyor (katalogda yok ya da "Listede yok" seçildi)
@@ -85,6 +90,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
     private val actMarka get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actMarka)
     private val actModel get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actModel)
     private val tgElleTip get() = kok.findViewById<MaterialButtonToggleGroup>(R.id.tgElleTip)
+    private val tgSanziman get() = kok.findViewById<MaterialButtonToggleGroup>(R.id.tgSanziman)
     private val actYil get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actYil)
     private val actMotor get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actMotor)
     private val actPaket get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actPaket)
@@ -122,6 +128,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         secilenPaket?.let { outState.putInt(K_PAKET, it.id) }
         outState.putBoolean(K_ELLE_MOTOR, motorElle)
         outState.putBoolean(K_MOTOR_BILINMIYOR, motorBilinmiyor)
+        secilenTip?.let { outState.putString(K_TIP, it) }
     }
 
     // =====================================================================
@@ -139,9 +146,16 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         actMarka.onItemClickListener = AdapterView.OnItemClickListener { parent, _, pos, _ ->
             @Suppress("UNCHECKED_CAST")
             val secenek = parent.getItemAtPosition(pos) as Secenek<Marka>
-            val marka = secenek.deger
-            if (marka == null) cbListedeYok.isChecked = true // "Listede yok" -> elle mod
-            else viewLifecycleOwner.lifecycleScope.launch { markaSec(marka) }
+            when (secenek.ozel) {
+                // Başlık: o tipin markalarını göster
+                OzelSecenek.OTOMOBILLER -> viewLifecycleOwner.lifecycleScope.launch { tipSec(AracTipleri.OTOMOBIL) }
+                OzelSecenek.MOTOSIKLETLER -> viewLifecycleOwner.lifecycleScope.launch { tipSec(AracTipleri.MOTOSIKLET) }
+                // "‹ Tüm markalar": başlıklara geri dön
+                OzelSecenek.GERI -> { secilenTip = null; markaBasliklariniGoster(acik = true) }
+                // "Listede yok" -> elle mod (tip seçildiyse o tip kullanılır)
+                OzelSecenek.LISTEDE_YOK -> cbListedeYok.isChecked = true
+                else -> secenek.deger?.let { marka -> viewLifecycleOwner.lifecycleScope.launch { markaSec(marka) } }
+            }
         }
         // Kullanıcı seçili markanın yazısını değiştirirse seçim bozulur
         actMarka.yaziDegisince {
@@ -167,9 +181,16 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             if (secili && cbListedeYok.isChecked) cekisListesiniKur(KatalogSecimi.genelCekisler(aktifTip()))
         }
 
+        // Şanzıman değişince motor listesi o şanzımanda satılan motorlara göre yeniden kurulur
+        tgSanziman.addOnButtonCheckedListener { _, _, _ ->
+            if (programatik) return@addOnButtonCheckedListener
+            sanzimanUyarisi(null)
+            viewLifecycleOwner.lifecycleScope.launch { motorlariYukle() }
+        }
+
         // Yıl: 4 hane yazılınca ya da listeden seçilince o yılın kasası aranır
         actYil.yaziDegisince { yazi ->
-            secilenKasa = null
+            secilenKasa = null; secilenYil = null
             motoruSifirla()
             val yil = yazi.toIntOrNull()
             if (yazi.length == 4 && yil != null) viewLifecycleOwner.lifecycleScope.launch { yilSec(yil) }
@@ -183,6 +204,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
                 OzelSecenek.LISTEDE_YOK -> motoruElleYaz()
                 OzelSecenek.BILMIYORUM -> { secilenMotor = null; motorBilinmiyor = true }
                 null -> { secilenMotor = secenek.deger; motorBilinmiyor = false }
+                else -> {} // Başlık / geri satırları motor listesinde yok
             }
         }
         actMotor.yaziDegisince {
@@ -221,16 +243,46 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
     private fun katalogModunaGec() {
         tgElleTip.visibility = View.GONE
-        listeKutusu(R.id.tilMarka, actMarka, AramaliListe(requireContext(), markalar, { it.ad }, LISTEDE_YOK),
-            "Marka (yazarak arayın)")
-        secilenMarka = null
-        programatikOlarak { actMarka.setText("") }
+        secilenTip = null
+        markaBasliklariniGoster(acik = false)
         modeliSifirla()
     }
 
+    // Marka kutusu boşken "Otomobiller ›" / "Motosikletler ›" başlıkları görünür.
+    // Kullanıcı başlığa dokunmadan yazarsa bütün markalarda aranır.
+    private fun markaBasliklariniGoster(acik: Boolean) {
+        listeKutusu(R.id.tilMarka, actMarka,
+            AramaliListe(requireContext(), markalar, { it.ad }, LISTEDE_YOK,
+                basliklar = listOf("Otomobiller  ›" to OzelSecenek.OTOMOBILLER, "Motosikletler  ›" to OzelSecenek.MOTOSIKLETLER)),
+            "Marka (seçin ya da yazarak arayın)")
+        secilenMarka = null
+        programatikOlarak { actMarka.setText("", false) }
+        if (acik) actMarka.post { actMarka.showDropDown() }
+    }
+
+    // Başlığa dokunuldu: sadece o tipin markaları, en üstte geri dönüş
+    private suspend fun tipSec(tip: String, listeyiAc: Boolean = true) {
+        secilenTip = tip
+        val tipMarkalari = db.katalog().tipinMarkalari(tip)
+        listeKutusu(R.id.tilMarka, actMarka,
+            AramaliListe(requireContext(), tipMarkalari, { it.ad }, LISTEDE_YOK, geri = "‹  Tüm markalar"),
+            if (tip == AracTipleri.MOTOSIKLET) "Motosiklet markası" else "Otomobil markası")
+        secilenMarka = null
+        programatikOlarak { actMarka.setText("", false) }
+        modeliSifirla()
+        if (listeyiAc) actMarka.post { actMarka.showDropDown() }
+    }
+
     private fun elleModaGec() {
-        tgElleTip.visibility = View.VISIBLE
-        if (tgElleTip.checkedButtonId == View.NO_ID) tgElleTip.check(R.id.btnTipOtomobil)
+        // Tip başlıktan seçildiyse tekrar sorulmaz
+        val tip = secilenTip
+        if (tip != null) {
+            tgElleTip.check(if (tip == AracTipleri.MOTOSIKLET) R.id.btnTipMotosiklet else R.id.btnTipOtomobil)
+            tgElleTip.visibility = View.GONE
+        } else {
+            tgElleTip.visibility = View.VISIBLE
+            if (tgElleTip.checkedButtonId == View.NO_ID) tgElleTip.check(R.id.btnTipOtomobil)
+        }
         secilenMarka = null; secilenModel = null; kasalar = emptyList()
         yaziKutusu(R.id.tilMarka, actMarka, "Marka")
         yaziKutusu(R.id.tilModel, actModel, "Model")
@@ -242,7 +294,9 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
     private suspend fun markaSec(marka: Marka) {
         secilenMarka = marka
         modeliSifirla()
-        val modeller = db.katalog().modeller(marka.id)
+        // Tip başlıktan seçildiyse sadece o tipin modelleri (Honda + Motosikletler -> Civic çıkmaz)
+        val tip = secilenTip
+        val modeller = if (tip != null) db.katalog().tipinModelleri(marka.id, tip) else db.katalog().modeller(marka.id)
         listeKutusu(R.id.tilModel, actModel, AramaliListe(requireContext(), modeller, { it.ad }, LISTEDE_YOK),
             "Model (yazarak arayın)")
         actModel.requestFocus()
@@ -265,14 +319,9 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         if (kasalar.isEmpty()) return
         val kasa = db.katalog().yilinKasasi(model.id, yil) ?: return
         secilenKasa = kasa
+        secilenYil = yil
 
-        motorlar = db.katalog().motorlar(kasa.id)
-        if (motorlar.isNotEmpty()) {
-            motorElle = false
-            listeKutusu(R.id.tilMotor, actMotor,
-                AramaliListe(requireContext(), motorlar, { motorEtiketi(it) }, MOTOR_LISTEDE_YOK, BILMIYORUM), "Motor")
-            til(R.id.tilMotor).helperText = MOTOR_IPUCU
-        }
+        motorlariYukle()
 
         // Paketler: varsa seçim kutusu görünür, en üstte "Bilmiyorum"
         paketler = db.katalog().paketler(kasa.id)
@@ -283,6 +332,55 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
         val cekisler = db.katalog().cekisler(kasa.id).map { it.ad }
         cekisListesiniKur(cekisler.ifEmpty { KatalogSecimi.genelCekisler(model.tip) })
+    }
+
+    // Motor listesini kasa + yıl + şanzıman tipine göre kurar.
+    // Kasanın şanzıman bilgisi yoksa şanzımana bakılmadan kasanın bütün motorları listelenir.
+    private suspend fun motorlariYukle() {
+        val kasa = secilenKasa ?: return
+        val yil = secilenYil ?: return
+        val tip = secilenSanzimanTipi()
+        val sanzimanBilgisiVar = db.katalog().sanzimanSayisi(kasa.id) > 0
+
+        // Önceki motor seçimi geçersiz olabilir: sıfırla
+        secilenMotor = null; motorBilinmiyor = false
+        programatikOlarak { actMotor.setText("") }
+        sanzimanUyarisi(null)
+
+        if (sanzimanBilgisiVar && tip == null) {
+            motorlar = emptyList(); motorElle = false
+            listeKutusu(R.id.tilMotor, actMotor, AramaliListe(requireContext(), emptyList<Motor>(), { it.ad }), "Motor (önce şanzımanı seçin)")
+            til(R.id.tilMotor).helperText = null
+            return
+        }
+
+        motorlar = if (sanzimanBilgisiVar) db.katalog().sanzimanaUygunMotorlar(kasa.id, tip!!, yil)
+                   else db.katalog().motorlar(kasa.id)
+
+        if (motorlar.isEmpty()) {
+            if (sanzimanBilgisiVar) {
+                sanzimanUyarisi("$yil için ${SanzimanTipleri.etiket(tip).lowercase()} şanzımanlı sürüm bulunamadı. " +
+                    "Şanzımanı kontrol edin ya da motoru elle yazın.")
+            }
+            motoruElleYaz()
+            return
+        }
+        motorElle = false
+        listeKutusu(R.id.tilMotor, actMotor,
+            AramaliListe(requireContext(), motorlar, { motorEtiketi(it) }, MOTOR_LISTEDE_YOK, BILMIYORUM), "Motor")
+        til(R.id.tilMotor).helperText = MOTOR_IPUCU
+    }
+
+    private fun secilenSanzimanTipi(): String? = when (tgSanziman.checkedButtonId) {
+        R.id.btnOtomatik -> SanzimanTipleri.OTOMATIK
+        R.id.btnManuel -> SanzimanTipleri.MANUEL
+        else -> null
+    }
+
+    private fun sanzimanUyarisi(metin: String?) {
+        val uyari = kok.findViewById<TextView>(R.id.tvSanzimanUyari)
+        uyari.text = metin.orEmpty()
+        uyari.visibility = if (metin == null) View.GONE else View.VISIBLE
     }
 
     private fun motoruElleYaz() {
@@ -310,7 +408,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         kasalar = emptyList()
         yaziKutusu(R.id.tilYil, actYil, "Üretim Yılı")
         programatikOlarak { actYil.setText("") }
-        secilenKasa = null
+        secilenKasa = null; secilenYil = null
         motoruSifirla()
     }
 
@@ -371,12 +469,20 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             }
         } else {
             katalogModunaGec()
+            tipSec(model.tip, listeyiAc = false) // Marka listesi aracın tipine göre açılsın
             programatikOlarak { actMarka.setText(marka.ad, false) }
             markaSec(marka)
             programatikOlarak { actModel.setText(model.ad, false) }
             modelSec(model)
         }
 
+        // Şanzıman yıldan önce işaretlenir: motor listesi ikisine göre kurulur
+        programatikOlarak {
+            when (arac.sanzimanTipi) {
+                SanzimanTipleri.OTOMATIK -> tgSanziman.check(R.id.btnOtomatik)
+                SanzimanTipleri.MANUEL -> tgSanziman.check(R.id.btnManuel)
+            }
+        }
         programatikOlarak { actYil.setText(arac.yil.toString(), false) }
         yilSec(arac.yil)
 
@@ -417,10 +523,14 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         } else {
             val marka = markalar.find { it.id == durum.getInt(K_MARKA, -1) }
             val model = durum.getInt(K_MODEL, -1).takeIf { it >= 0 }?.let { db.katalog().model(it) }
-            listeKutusu(R.id.tilMarka, actMarka, AramaliListe(requireContext(), markalar, { it.ad }, LISTEDE_YOK),
-                "Marka (yazarak arayın)")
+            // Marka listesini (başlıklar ya da seçilen tipin markaları) geri kur, kutudaki yazıyı koru
+            val yaziMarka = actMarka.text.toString()
+            val yaziModel = actModel.text.toString() // tipSec model kutusunu temizlediği için önceden alınır
+            val tip = durum.getString(K_TIP)
+            if (tip != null) tipSec(tip, listeyiAc = false) else markaBasliklariniGoster(acik = false)
+            programatikOlarak { actMarka.setText(yaziMarka, false) }
             if (marka != null) {
-                val yaziModel = actModel.text.toString()
+                secilenMarka = marka
                 markaSec(marka)
                 programatikOlarak { actModel.setText(yaziModel, false) }
                 if (model != null) modelSec(model)
@@ -478,6 +588,8 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         kontrol(R.id.tilMotor, secilenMotor != null || motorBilinmiyor || (motorElle && motorYazi.isNotEmpty()),
             if (motorElle) "Motoru yazın" else "Listeden seçin (emin değilseniz \"Bilmiyorum\")")
         kontrol(R.id.tilCekis, cekis in cekisSecenekleri, "Çekiş seçin")
+        val sanzimanTipi = secilenSanzimanTipi()
+        if (sanzimanTipi == null) { sanzimanUyarisi("Şanzımanı seçin"); gecerli = false }
         kontrol(R.id.tilKm, km != null, "Km'yi yazın")
         if (!gecerli || yil == null || km == null) return
 
@@ -494,7 +606,8 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             motorId = secilenMotor?.id,
             elleMotor = if (secilenMotor == null && !motorBilinmiyor) motorYazi else null, // ikisi de boş = "Bilmiyorum"
             paketId = secilenPaket?.id,
-            cekis = cekis
+            cekis = cekis,
+            sanzimanTipi = sanzimanTipi
         )
 
         klavyeyiKapat()
@@ -504,7 +617,8 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
                 val eski = db.araclar().kayit(kayit.id)
                 db.araclar().guncelle(kayit)
                 // Kasa ya da motor değiştiyse (örn. "Bilmiyorum" -> "320d") kitapçık bakımları yeniden hesaplanır
-                if (eski == null || eski.kasaId != kayit.kasaId || eski.motorId != kayit.motorId) {
+                if (eski == null || eski.kasaId != kayit.kasaId || eski.motorId != kayit.motorId ||
+                    eski.sanzimanTipi != kayit.sanzimanTipi || eski.yil != kayit.yil) {
                     BakimHesaplayici.aracinPlanlariniKur(db, kayit.id)
                 }
                 Toast.makeText(aktivite, "Araç güncellendi", Toast.LENGTH_SHORT).show()

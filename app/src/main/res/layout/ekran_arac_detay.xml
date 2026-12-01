@@ -105,7 +105,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:paddingTop="10dp"
                     android:paddingBottom="6dp"
-                    android:text="Motorumu / paketimi biliyorum →"
+                    android:text="Motor / şanzıman / paket bilgisini tamamla →"
                     android:textColor="@color/gn_menu_secili_yazi"
                     android:textSize="15sp"
                     android:visibility="gone" />
@@ -201,7 +201,7 @@
             android:backgroundTint="@color/gn_kirmizi"
             android:text="Bilgileri Güncelle"
             android:textAllCaps="false"
-            android:textColor="@color/gn_yazi"
+            android:textColor="@color/gn_dugme_yazi"
             android:textSize="18sp"
             app:cornerRadius="30dp" />
 

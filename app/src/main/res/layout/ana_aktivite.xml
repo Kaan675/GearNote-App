@@ -14,7 +14,7 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#1C1C1E"
+        android:background="@color/gn_arkaplan"
         android:padding="20dp">
 
         <!-- Sol Üst: Menü İkonu -->
@@ -29,6 +29,19 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Menünün yanında geri oku: sadece geri dönülecek bir ekran varsa görünür -->
+        <ImageButton
+            android:id="@+id/btnGeri"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Geri"
+            android:src="@drawable/geri"
+            android:visibility="gone"
+            app:layout_constraintStart_toEndOf="@id/btnMenu"
+            app:layout_constraintTop_toTopOf="@id/btnMenu" />
+
         <!-- Sağ Üst: Logo ve GearNote Yazısı -->
         <LinearLayout
             android:id="@+id/layoutLogo"
@@ -42,8 +55,9 @@
 
             <ImageView
                 android:id="@+id/imgLogo"
-                android:layout_width="55dp"
-                android:layout_height="55dp"
+                android:layout_width="wrap_content"
+                android:layout_height="64dp"
+                android:adjustViewBounds="true"
                 android:contentDescription="GearNote Logo"
                 android:scaleType="fitCenter"
                 android:src="@drawable/logo_gearnote" />
@@ -54,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="GearNote"
-                android:textColor="#D1D5DB"
+                android:textColor="@color/gn_yazi_soluk"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -120,18 +134,31 @@
         <View style="@style/GearNote.MenuCizgisi" />
 
         <TextView
-            android:id="@+id/menuAyarlar"
-            style="@style/GearNote.MenuMaddesi"
-            android:text="Ayarlar" />
-
-        <View style="@style/GearNote.MenuCizgisi" />
-
-        <TextView
             android:id="@+id/menuAracEkle"
             style="@style/GearNote.MenuMaddesi"
             android:text="Araç Ekle" />
 
         <View style="@style/GearNote.MenuCizgisi" />
+
+        <!-- Boşluk: Ayarlar'ı panelin en altına iter -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+        <TextView
+            android:id="@+id/menuVeriKaynaklari"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Veri Kaynakları" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
+        <TextView
+            android:id="@+id/menuAyarlar"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Ayarlar" />
 
     </LinearLayout>
 

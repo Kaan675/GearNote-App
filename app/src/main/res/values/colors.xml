@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- AÇIK TEMA renkleri. Koyu tema aynı adlarla values-night/colors.xml içinde.
+     Ekran hangi temadaysa renkler oradan alınır (Ayarlar > Görünüm). -->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- GearNote renkleri -->
-    <color name="gn_arkaplan">#1C1C1E</color>
+    <color name="gn_arkaplan">#F2F2F5</color>
     <color name="gn_kirmizi">#B84A44</color>
-    <color name="gn_yazi">#F3F4F6</color>
-    <color name="gn_yazi_soluk">#D1D5DB</color>
-    <color name="gn_ipucu">#8E8E93</color>
-    <color name="gn_kutu_arkaplan">#2A2A2D</color>
-    <color name="gn_kutu_cerceve">#4A4A4F</color>
+    <color name="gn_yazi">#1C1C1E</color>
+    <color name="gn_yazi_soluk">#3A3A3C</color>
+    <color name="gn_ipucu">#6E6E73</color>
+    <color name="gn_kutu_arkaplan">#FFFFFF</color>
+    <color name="gn_kutu_cerceve">#C7C7CC</color>
 
-    <!-- Parça türleri (kartın solundaki şerit) -->
+    <!-- Kırmızı butonların yazısı: iki temada da beyaz -->
+    <color name="gn_dugme_yazi">#FFFFFF</color>
+
+    <!-- Parça türleri (kartın solundaki şerit): iki temada aynı -->
     <color name="gn_parca_orijinal">#8E8E93</color>
     <color name="gn_parca_oem">#4A90D9</color>
     <color name="gn_parca_yan_sanayi">#D9A441</color>
     <color name="gn_parca_performans">#B84A44</color>
 
     <!-- Yan menü -->
-    <color name="gn_menu_arkaplan">#2C2C2E</color>
-    <color name="gn_menu_cizgi">#3C3C3F</color>
-    <color name="gn_menu_secili_arkaplan">#6B2723</color>
-    <color name="gn_menu_secili_yazi">#E5534B</color>
+    <color name="gn_menu_arkaplan">#FFFFFF</color>
+    <color name="gn_menu_cizgi">#E0E0E5</color>
+    <color name="gn_menu_secili_arkaplan">#F6DEDC</color>
+    <color name="gn_menu_secili_yazi">#B84A44</color>
 </resources>

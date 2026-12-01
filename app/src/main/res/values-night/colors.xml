@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KOYU TEMA renkleri (Ayarlar > Görünüm > Koyu; varsayılan). Açık tema: values/colors.xml -->
+<resources>
+    <color name="gn_arkaplan">#1C1C1E</color>
+    <color name="gn_kirmizi">#B84A44</color>
+    <color name="gn_yazi">#F3F4F6</color>
+    <color name="gn_yazi_soluk">#D1D5DB</color>
+    <color name="gn_ipucu">#8E8E93</color>
+    <color name="gn_kutu_arkaplan">#2A2A2D</color>
+    <color name="gn_kutu_cerceve">#4A4A4F</color>
+
+    <!-- Yan menü -->
+    <color name="gn_menu_arkaplan">#2C2C2E</color>
+    <color name="gn_menu_cizgi">#3C3C3F</color>
+    <color name="gn_menu_secili_arkaplan">#6B2723</color>
+    <color name="gn_menu_secili_yazi">#E5534B</color>
+</resources>

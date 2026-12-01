@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kitapçık Ekle penceresi: ad ve (isteğe bağlı) araç -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilKitapcikAdi"
+        style="@style/GearNote.YaziKutusu">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etKitapcikAdi"
+            style="@style/GearNote.YaziAlani"
+            android:hint="Kitapçık adı"
+            android:inputType="textCapSentences" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilKitapcikArac"
+        style="@style/GearNote.AcilirListe">
+
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/actKitapcikArac"
+            style="@style/GearNote.YaziAlani"
+            android:hint="Araç (isteğe bağlı)"
+            android:inputType="none"
+            android:popupBackground="@color/gn_kutu_arkaplan" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+</LinearLayout>

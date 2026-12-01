@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- "Tamamlandı" penceresinin içi: tarih, km, tutar, servis yeri, not -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -11,6 +12,40 @@
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:paddingBottom="8dp">
+
+        <!-- Sadece genel kontrollerde görünür: sadece kontrol mü edildi, yoksa parça değişti mi? -->
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/tgTamamSonuc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:visibility="gone"
+            app:checkedButton="@+id/btnKontrolEdildi"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKontrolEdildi"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Kontrol edildi"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDegistirildi"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Değiştirildi"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <!-- Yapıldığı tarih (dokununca takvim açılır) -->
         <com.google.android.material.textfield.TextInputLayout

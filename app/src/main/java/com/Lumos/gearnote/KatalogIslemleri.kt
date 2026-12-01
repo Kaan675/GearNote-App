@@ -18,13 +18,23 @@ interface KatalogIslemleri {
     @Query("SELECT * FROM modeller WHERE marka_id = :markaId ORDER BY ad COLLATE NOCASE")
     suspend fun modeller(markaId: Int): List<Model>
 
+    // Sadece otomobil ya da sadece motosiklet markaları (ikisini de üretenler her iki listede)
+    @Query("SELECT * FROM markalar WHERE tip = :tip OR tip = 'IKISI' ORDER BY ad COLLATE NOCASE")
+    suspend fun tipinMarkalari(tip: String): List<Marka>
+
+    // Markanın sadece verilen tipteki modelleri (Honda + MOTOSIKLET -> Africa Twin, PCX ...)
+    @Query("SELECT * FROM modeller WHERE marka_id = :markaId AND tip = :tip ORDER BY ad COLLATE NOCASE")
+    suspend fun tipinModelleri(markaId: Int, tip: String): List<Model>
+
     @Query("SELECT * FROM kasalar WHERE model_id = :modelId ORDER BY baslangic_yili")
     suspend fun kasalar(modelId: Int): List<Kasa>
 
     // Verilen yıl hangi kasaya düşüyor? (bitis_yili boşsa kasa hâlâ üretiliyor)
+    // Nesil geçiş yıllarında iki kasa da kapsayabilir: yeni nesil seçilir.
     @Query("""
         SELECT * FROM kasalar
         WHERE model_id = :modelId AND baslangic_yili <= :yil AND (bitis_yili IS NULL OR bitis_yili >= :yil)
+        ORDER BY baslangic_yili DESC
         LIMIT 1
     """)
     suspend fun yilinKasasi(modelId: Int, yil: Int): Kasa?
@@ -37,6 +47,43 @@ interface KatalogIslemleri {
 
     @Query("SELECT * FROM paketler WHERE kasa_id = :kasaId ORDER BY id")
     suspend fun paketler(kasaId: Int): List<Paket>
+
+    // ---------- Şanzıman ----------
+
+    // Kasanın şanzıman bilgisi var mı? Yoksa motor listesi şanzımana göre daraltılmaz.
+    @Query("SELECT COUNT(*) FROM sanzimanlar WHERE kasa_id = :kasaId")
+    suspend fun sanzimanSayisi(kasaId: Int): Int
+
+    // Seçilen yıl ve şanzıman tipinde (Otomatik/Manuel) gerçekten satılmış motorlar.
+    // Şanzıman bilgisi hiç olmayan motorlar da listelenir (veri setinde şanzımanı bilinmeyen sürümler gizlenmesin).
+    @Query("""
+        SELECT * FROM motorlar m
+        WHERE m.kasa_id = :kasaId AND (EXISTS (
+            SELECT 1 FROM sanzimanlar s
+            WHERE s.kasa_id = :kasaId AND s.tip = :tip
+              AND (s.motor_id IS NULL OR s.motor_id = m.id)
+              AND (s.baslangic_yili IS NULL OR s.baslangic_yili <= :yil)
+              AND (s.bitis_yili IS NULL OR s.bitis_yili >= :yil))
+          OR NOT EXISTS (
+            SELECT 1 FROM sanzimanlar s2
+            WHERE s2.kasa_id = :kasaId AND (s2.motor_id IS NULL OR s2.motor_id = m.id)))
+        ORDER BY m.ad
+    """)
+    suspend fun sanzimanaUygunMotorlar(kasaId: Int, tip: String, yil: Int): List<Motor>
+
+    // Kullanıcının aracına uyan şanzımanlar. Motor bilinmiyorsa (null) o tip ve yıldaki hepsi gelir.
+    @Query("""
+        SELECT * FROM sanzimanlar
+        WHERE kasa_id = :kasaId AND tip = :tip
+          AND (:motorId IS NULL OR motor_id IS NULL OR motor_id = :motorId)
+          AND (baslangic_yili IS NULL OR baslangic_yili <= :yil)
+          AND (bitis_yili IS NULL OR bitis_yili >= :yil)
+        ORDER BY id
+    """)
+    suspend fun eslesenSanzimanlar(kasaId: Int, tip: String, yil: Int, motorId: Int?): List<Sanziman>
+
+    @Query("SELECT * FROM sanzimanlar WHERE id = :id")
+    suspend fun sanziman(id: Int): Sanziman?
 
     // ---------- Araç detayı / güncelleme ----------
 
@@ -72,6 +119,7 @@ interface KatalogIslemleri {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun kasalariEkle(liste: List<Kasa>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun motorlariEkle(liste: List<Motor>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun paketleriEkle(liste: List<Paket>)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun sanzimanlariEkle(liste: List<Sanziman>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun cekisleriEkle(liste: List<Cekis>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun bakimPlanlariniEkle(liste: List<BakimPlani>)
 
@@ -83,13 +131,15 @@ interface KatalogIslemleri {
     @Transaction
     suspend fun kataloguYenile(
         markalar: List<Marka>, modeller: List<Model>, kasalar: List<Kasa>,
-        motorlar: List<Motor>, paketler: List<Paket>, cekisler: List<Cekis>, planlar: List<BakimPlani>
+        motorlar: List<Motor>, sanzimanlar: List<Sanziman>, paketler: List<Paket>, cekisler: List<Cekis>,
+        planlar: List<BakimPlani>
     ) {
         kataloguSil()
         markalariEkle(markalar)
         modelleriEkle(modeller)
         kasalariEkle(kasalar)
         motorlariEkle(motorlar)
+        sanzimanlariEkle(sanzimanlar)
         paketleriEkle(paketler)
         cekisleriEkle(cekisler)
         bakimPlanlariniEkle(planlar)

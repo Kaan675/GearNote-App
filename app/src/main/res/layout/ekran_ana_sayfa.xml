@@ -16,7 +16,7 @@
         android:backgroundTint="@color/gn_kirmizi"
         android:letterSpacing="0.05"
         android:text="ARAÇ EKLE"
-        android:textColor="@color/gn_yazi"
+        android:textColor="@color/gn_dugme_yazi"
         android:textSize="16sp"
         app:cornerRadius="28dp"
         app:layout_constraintBottom_toBottomOf="parent"

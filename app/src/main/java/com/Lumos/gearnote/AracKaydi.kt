@@ -31,7 +31,8 @@ data class AracKaydi(
     @ColumnInfo(name = "motor_id") val motorId: Int?,
     @ColumnInfo(name = "elle_motor") val elleMotor: String?,  // Motor katalogda yoksa, örn. "1.6 Multijet"
     @ColumnInfo(name = "paket_id") val paketId: Int?,         // Boşsa kullanıcı paketini bilmiyor
-    val cekis: String
+    val cekis: String,
+    @ColumnInfo(name = "sanziman_tipi") val sanzimanTipi: String? // SanzimanTipleri; boşsa bilinmiyor (eski kayıtlar)
 )
 // Not: motor_id ve elle_motor ikisi de boşsa kullanıcı motoru "Bilmiyorum" olarak seçmiştir.
 
@@ -48,5 +49,20 @@ data class AracBilgisi(
     @ColumnInfo(name = "motor_id") val motorId: Int?,
     @ColumnInfo(name = "motor_adi") val motorAdi: String,     // Boşsa motor bilinmiyor
     @ColumnInfo(name = "paket_id") val paketId: Int?,
-    val cekis: String
-)
+    val cekis: String,
+    @ColumnInfo(name = "rozet_adi") val rozetAdi: Boolean,               // Markası rozetle adlandırılıyor mu (BMW, Mercedes)
+    @ColumnInfo(name = "katalog_motor_adi") val katalogMotorAdi: String?, // Katalogdan seçilen motorun adı ("330d")
+    @ColumnInfo(name = "sanziman_tipi") val sanzimanTipi: String?
+) {
+    // Ekranlarda görünen ad:
+    //  - Rozetle adlandırılan markada motor biliniyorsa: "BMW 330d", "Mercedes-Benz C 200"
+    //  - Diğer durumlarda: "Toyota Hilux", "BMW 3 Serisi" (motor bilinmiyorsa), "BMW M3"
+    val gorunenAd: String
+        get() = if (rozetAdi && katalogMotorAdi != null && !HACIM_ADI.containsMatchIn(katalogMotorAdi))
+            "$markaAdi $katalogMotorAdi" else "$markaAdi $modelAdi"
+
+    private companion object {
+        // Rozet değil hacim olan motor adları ("2.0", "3.0 Turbo"): "BMW 2.0" yerine "BMW 3 Serisi" yazılır
+        val HACIM_ADI = Regex("^\\d\\.\\d")
+    }
+}

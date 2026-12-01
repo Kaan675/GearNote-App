@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider: kitapçıkları PDF / resim uygulamasında açabilmek için paylaşılan klasör -->
+<paths>
+    <files-path name="kitapciklar" path="kitapciklar/" />
+</paths>

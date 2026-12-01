@@ -44,6 +44,40 @@
                 android:textColor="@color/gn_yazi"
                 android:textSize="18sp" />
 
+            <!-- Genel kontrollerde: kalemin genel aralığı -->
+            <TextView
+                android:id="@+id/tvBakimAralik"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/gn_yazi_soluk"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <!-- Genel kontrollerde: takip başından beri üst sınır geçildiyse servis uyarısı -->
+            <TextView
+                android:id="@+id/tvBakimUyari"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/gn_menu_secili_yazi"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Genel öneriden gelen bakımlarda görünür (üretici planı değil) -->
+            <TextView
+                android:id="@+id/tvBakimGenel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/gn_ipucu"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/tvBakimTarih"
                 android:layout_width="wrap_content"

@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Derleme çıktıları ve Play Console için yerel notlar (depoya girmesin)
+/app/release/
+play_gorseller/play_formlari.md
+katalog_kontrol/genel_bakim_kaynaklari.md

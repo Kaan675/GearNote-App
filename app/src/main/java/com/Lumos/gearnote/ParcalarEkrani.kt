@@ -41,7 +41,7 @@ class ParcalarEkrani : Fragment(R.layout.ekran_parcalar) {
             val parcalar = db.parcalar().aracinParcalari(aracId).ekranSirasi()
             val view = view ?: return@launch
 
-            view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.modelAdi.orEmpty()} – Parçalar"
+            view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.gorunenAd.orEmpty()} – Parçalar"
             val liste = view.findViewById<RecyclerView>(R.id.rvParcalar)
             liste.adapter = ParcaKartlari(parcalar, kategoriBasliklari = true) { parca ->
                 (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.guncelle(parca.id))

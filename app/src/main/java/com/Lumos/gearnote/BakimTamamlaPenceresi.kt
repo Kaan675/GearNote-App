@@ -2,6 +2,8 @@ package com.Lumos.gearnote
 
 import android.content.DialogInterface
 import android.view.LayoutInflater
+import android.view.View
+import com.google.android.material.button.MaterialButtonToggleGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -37,6 +39,11 @@ object BakimTamamlaPenceresi {
         val tilTarih = gorunum.findViewById<TextInputLayout>(R.id.tilTamamTarih)
         val tilKm = gorunum.findViewById<TextInputLayout>(R.id.tilTamamKm)
 
+        // Genel kontrolde "Kontrol edildi / Değiştirildi" seçimi
+        val genel = bakim.genelId?.let { GenelBakimlar.bul(it) }
+        val tgSonuc = gorunum.findViewById<MaterialButtonToggleGroup>(R.id.tgTamamSonuc)
+        tgSonuc.visibility = if (genel != null) View.VISIBLE else View.GONE
+
         etKm.addTextChangedListener(BinlikNoktaIzleyici(etKm))
         etTutar.addTextChangedListener(BinlikNoktaIzleyici(etTutar))
 
@@ -59,7 +66,7 @@ object BakimTamamlaPenceresi {
 
         val pencere = MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
             .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
-            .setTitle("${bakim.islem} tamamlandı")
+            .setTitle(genel?.kalem ?: "${islemiAyir(bakim.islem).first} değiştirildi")
             .setMessage(aracAdi)
             .setView(gorunum)
             .setNegativeButton("Vazgeç", null)
@@ -73,10 +80,16 @@ object BakimTamamlaPenceresi {
             tilKm.error = if (km == null) "Km'yi yazın" else null
             if (tarih == null || km == null) return@setOnClickListener
 
+            val degistirildi = genel != null && tgSonuc.checkedButtonId == R.id.btnDegistirildi
             val kayit = GecmisBakim(
                 id = 0,
                 aracId = bakim.aracId,
-                islem = bakim.islem,
+                // Genel kontrolde geçmişe ne yapıldığı yazılır: "Fren balatası kontrolü" / "Fren balatası değişimi"
+                islem = when {
+                    genel == null -> bakim.islem
+                    degistirildi -> genel.degisimAdi
+                    else -> genel.kontrolAdi
+                },
                 tarih = tarih,
                 km = km,
                 tutar = etTutar.text.toString().noktasizSayi(),
@@ -90,7 +103,7 @@ object BakimTamamlaPenceresi {
             val db = Veritabani.getir(context)
             fragment.viewLifecycleOwner.lifecycleScope.launch {
                 // Kitapçık planından ya da parça ömründen geldiyse bir sonrakini hesapla
-                val sonraki = BakimHesaplayici.sonraki(db, bakim, km, tarih)
+                val sonraki = BakimHesaplayici.sonraki(db, bakim, km, tarih, degistirildi)
                 db.withTransaction {
                     db.bakimlar().tamamla(bakim, kayit, sonraki)
                     db.araclar().kmArtir(bakim.aracId, km)

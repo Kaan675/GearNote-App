@@ -219,7 +219,7 @@
             android:backgroundTint="@color/gn_kirmizi"
             android:text="Kaydet"
             android:textAllCaps="false"
-            android:textColor="@color/gn_yazi"
+            android:textColor="@color/gn_dugme_yazi"
             android:textSize="18sp"
             app:cornerRadius="30dp" />
 

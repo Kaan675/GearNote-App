@@ -1,0 +1,1890 @@
+Marka;Model id;Kasa id;Kasa;Başlangıç;Bitiş;Motor sayısı;Veri seti satırı;Veri setindeki nesil adları
+Chrysler;10001;100011;2. nesil;2011;2019;3;7;2 generation
+Chrysler;10001;100012;1. nesil;2005;2011;6;12;1 generation
+Chrysler;10002;100021;2. nesil;2016;;1;2;2 generation
+Chrysler;10002;100022;1. nesil;2003;2008;4;6;1 generation
+Chrysler;10003;100031;1. nesil;2000;2010;10;39;1 generation
+Alfa Romeo;1001;10011;952;2016;;6;10;952
+Alfa Romeo;1001;10012;105;1962;1977;18;25;105
+Alfa Romeo;1002;10021;940;2010;2020;5;11;940
+Alfa Romeo;1002;10022;116;1977;1985;6;15;116
+Alfa Romeo;1002;10023;750/101;1954;1962;14;22;750/101
+Alfa Romeo;1003;10031;949;2017;;6;7;949
+Alfa Romeo;1005;10051;955;2008;2020;14;28;955
+Alfa Romeo;1006;10061;1. nesil;2005;2011;13;42;1 generation
+Alfa Romeo;1007;10071;2. nesil;2004;2010;3;7;2 generation
+Alfa Romeo;1007;10072;1. nesil;2000;2010;8;30;1 generation
+Citroën;11001;110011;2. nesil;2014;2020;2;6;2 generation
+Citroën;11001;110012;1. nesil;2005;2016;3;18;1 generation
+Citroën;11002;110021;3. nesil;2016;;7;14;3 generation
+Citroën;11002;110022;2. nesil;2009;2016;8;15;2 generation
+Citroën;11002;110023;1. nesil;2002;2010;11;50;1 generation
+Citroën;11003;110031;1. nesil;2017;;8;17;1 generation
+Citroën;11004;110041;2. nesil;2010;2020;12;39;2 generation
+Citroën;11004;110042;1. nesil;2004;2011;17;54;1 generation
+Citroën;11006;110061;1. nesil;2017;;7;8;1 generation
+Citroën;11008;110081;2. nesil;2012;2020;5;9;2 generation
+Citroën;11009;110091;3. nesil;2018;;5;13;3 generation
+Citroën;11009;110092;2. nesil;2008;2020;9;19;2 generation
+Citroën;11009;110093;1. nesil;1996;2012;11;14;1 generation
+Citroën;11010;110101;2. nesil;2007;2016;3;7;2 generation
+Dacia;13001;130011;2. nesil;2013;2020;7;21;2 generation
+Dacia;13001;130012;1. nesil;2008;2012;11;19;1 generation
+Dacia;13003;130031;2. nesil;2013;2020;6;31;2 generation
+Dacia;13003;130032;1. nesil;2004;2012;8;22;1 generation
+Daewoo;14001;140011;T150;2000;2003;7;26;T150
+Daewoo;14001;140012;T100;1997;2008;7;28;T100
+Daewoo;14002;140021;J200;2002;2008;4;10;J200
+Daewoo;14002;140022;J150;1999;2004;5;49;J150, J150/J190
+Daewoo;14002;140023;J100;1997;1999;5;20;J100
+Daewoo;14003;140031;M250;2007;2010;2;3;M250
+Daewoo;14003;140032;M200;2005;2007;2;3;M200
+Daewoo;14003;140033;M150;2000;2016;3;5;M150, M300
+Daewoo;14003;140034;M100;1998;2001;2;3;M100
+Daewoo;14004;140041;1. nesil;1997;2002;7;13;1 generation
+Daewoo;14005;140051;KLY3;1991;2001;1;2;KLY3
+Daihatsu;15001;150011;2. nesil;2006;2009;1;2;2 generation
+Daihatsu;15001;150012;1. nesil;1997;2006;5;10;1 generation
+Daihatsu;15002;150021;2. nesil;2005;2013;4;18;2 generation
+Daihatsu;15002;150022;1. nesil;1998;2004;3;18;1 generation
+Daihatsu;15003;150031;7. nesil;2007;;1;2;7 generation
+Daihatsu;15003;150032;L251 (6. nesil);2003;2007;2;5;6 generation (L251), L250
+Daihatsu;15003;150033;L700;1998;2003;1;3;L700
+Daihatsu;15003;150034;L500;1994;1998;2;9;L500
+Daihatsu;15003;150035;L200;1991;1994;1;3;L200
+Dodge;16001;160011;3. nesil;2008;2020;13;29;3 generation
+Dodge;16001;160012;2. nesil;1978;1984;2;6;2 generation
+Dodge;16001;160013;1. nesil;1970;1974;14;97;1 generation
+Dodge;16002;160021;LD;2010;2020;7;14;LD
+Dodge;16002;160022;LX-1;2005;2010;4;6;LX-1
+Dodge;16002;160023;L-body;1982;1987;6;9;L-body
+Dodge;16002;160024;4. nesil;1975;1978;10;12;4 generation
+Dodge;16002;160025;3. nesil;1970;1975;18;41;3 generation
+Dodge;16002;160026;2. nesil;1967;1970;7;36;2 generation
+Dodge;16002;160027;1. nesil;1965;1967;5;13;1 generation
+Dodge;16003;160031;3. nesil;2010;2020;3;8;3 generation
+Dodge;16003;160032;2. nesil;2003;2009;9;13;2 generation
+Dodge;16003;160033;1. nesil;1998;2004;4;7;1 generation
+Dodge;16004;160041;4. nesil;2008;2011;7;23;4 generation
+Dodge;16004;160042;3. nesil;2001;2009;8;90;3 generation
+Dodge;16004;160043;2. nesil;1994;2002;10;56;2 generation
+Dodge;16004;160044;1. nesil;1981;1993;10;40;1 generation
+Dodge;16005;160051;1. nesil;2008;2020;8;14;1 generation
+Ferrari;18003;180031;1. nesil;2019;;1;1;1 generation
+Ferrari;18004;180041;1. nesil;2017;;1;1;1 generation
+Ferrari;18005;180051;1. nesil;2019;;1;2;1 generation
+Ferrari;18007;180071;1. nesil;2017;;1;1;1 generation
+Fiat;19001;190011;356 (2. nesil);2015;;5;17;356 (2 generation)
+Fiat;19003;190031;2. nesil;2008;2020;2;24;2 generation
+Fiat;19003;190032;1. nesil;1957;1975;2;2;1 generation
+Fiat;19004;190041;1. nesil;2014;2020;7;35;1 generation
+Fiat;19005;190051;1. nesil;2012;2020;8;20;1 generation
+Fiat;19006;190061;2. nesil;2003;2011;1;7;2 generation
+Fiat;19006;190062;1. nesil;1980;2002;7;17;1 generation
+Fiat;19007;190071;Punto (3. nesil);2012;2018;8;29;3 generation Punto
+Fiat;19007;190072;Punto Evo (3. nesil);2009;2012;7;16;3 generation Punto Evo
+Fiat;19007;190073;Grande Punto (3. nesil);2005;2020;15;41;3 generation, 3 generation Grande Punto
+Fiat;19007;190074;2. nesil;1999;2009;11;40;2 generation
+Fiat;19007;190075;1. nesil;1993;1999;10;17;1 generation
+Fiat;19008;190081;1. nesil;2006;2012;2;2;1 generation
+Fiat;19009;190091;2. nesil;2009;2020;6;18;2 generation
+Fiat;19009;190092;1. nesil;2001;2017;8;8;1 generation
+Fiat;19010;190101;3. nesil;2008;2010;2;6;3 generation
+Fiat;19012;190121;1. nesil;2002;2012;6;8;1 generation
+Fiat;19013;190131;2. nesil;2009;2020;7;7;2 generation
+Fiat;19013;190132;Fiat Palio (1. nesil);1996;2004;19;69;1 generation, Fiat Palio
+Fiat;19014;190141;2. nesil;2007;2011;2;6;2 generation
+Fiat;19014;190142;1. nesil;1995;2001;9;10;1 generation
+Fiat;19015;190151;1. nesil;1987;1995;15;25;1 generation
+Fiat;19016;190161;2. nesil;1995;2002;14;27;2 generation
+Fiat;19016;190162;1. nesil;1983;1995;16;46;1 generation
+Fiat;19017;190171;1. nesil;1996;2001;13;27;1 generation
+Fiat;19018;190181;1. nesil;1997;2007;6;8;1 generation
+Fiat;19019;190191;2. nesil;2005;2010;1;1;2 generation
+Ford;20001;200011;7. nesil;2017;;9;24;7 generation
+Ford;20001;200012;6. nesil;2008;2020;26;91;6 generation
+Ford;20001;200013;5. nesil;2001;2010;31;99;5 generation
+Ford;20001;200014;4. nesil;1996;2002;17;40;4 generation
+Ford;20001;200015;3. nesil;1989;1996;16;43;3 generation
+Ford;20001;200016;2. nesil;1983;1989;13;22;2 generation
+Ford;20001;200017;1. nesil;1976;1983;13;17;1 generation
+Ford;20002;200021;4. nesil;2018;;8;36;4 generation
+Ford;20002;200022;3. nesil;2011;2020;26;132;3 generation
+Ford;20002;200023;2. nesil;2004;2011;14;129;2 generation
+Ford;20002;200024;1. nesil;1998;2010;20;140;1 generation
+Ford;20003;200031;5. nesil;2014;2020;13;59;5 generation
+Ford;20003;200032;4. nesil;2007;2015;19;115;4 generation
+Ford;20003;200033;3. nesil;2000;2007;12;86;3 generation
+Ford;20003;200034;2. nesil;1996;2000;7;30;2 generation
+Ford;20003;200035;1. nesil;1993;1996;7;27;1 generation
+Ford;20004;200041;2. nesil;2013;2020;6;16;2 generation
+Ford;20004;200042;1. nesil;2008;2013;4;9;1 generation
+Ford;20005;200051;1. nesil;1997;2001;3;6;1 generation
+Ford;20006;200061;2. nesil;2013;2020;13;19;2 generation
+Ford;20007;200071;4. nesil;2012;2018;7;28;4 generation
+Ford;20007;200072;3. nesil;2007;2011;2;23;3 generation
+Ford;20007;200073;2. nesil;2003;2006;2;4;2 generation
+Ford;20008;200081;6. nesil;2014;2020;10;37;6 generation
+Ford;20008;200082;5. nesil;2004;2014;11;37;5 generation
+Ford;20008;200083;4. nesil;1993;2005;11;34;4 generation
+Ford;20008;200084;3. nesil;1978;1993;4;11;3 generation
+Aston Martin;2001;20011;1. nesil;2016;;3;4;1 generation
+Ford;20013;200131;2. nesil;2013;2020;8;14;2 generation
+Ford;20013;200132;1. nesil;2002;2013;5;17;1 generation
+Ford;20014;200141;1. nesil;2014;2020;3;6;1 generation
+Ford;20015;200151;1. nesil;2012;2020;6;36;1 generation
+Ford;20016;200161;2. nesil;2010;2015;14;18;2 generation
+Ford;20016;200162;1. nesil;2003;2010;9;28;1 generation
+Ford;20017;200171;1. nesil;2006;2015;15;29;1 generation
+Ford;20018;200181;2. nesil;2006;2015;11;18;2 generation
+Ford;20018;200182;1. nesil;1995;2006;10;22;1 generation
+Ford;20019;200191;6. nesil;2019;;2;4;6 generation
+Ford;20019;200192;5. nesil;2010;2020;6;10;5 generation
+Ford;20019;200193;4. nesil;2006;2010;2;4;4 generation
+Ford;20019;200194;3. nesil;2002;2006;3;7;3 generation
+Ford;20019;200195;2. nesil;1995;2003;6;38;2 generation
+Ford;20019;200196;1. nesil;1990;1995;1;8;1 generation
+Ford;20020;200201;3. nesil;2016;;2;2;3 generation
+Ford;20020;200202;2. nesil;2008;2020;2;2;2 generation
+Ford;20020;200203;1. nesil;1996;2008;4;5;1 generation
+Aston Martin;2003;20031;4. nesil;2017;;1;1;4 generation
+Aston Martin;2003;20032;3. nesil;2005;2020;10;27;3 generation
+Aston Martin;2003;20033;2. nesil;1993;2000;2;2;2 generation
+Aston Martin;2003;20034;1. nesil;1977;1989;2;4;1 generation
+Aston Martin;2005;20051;3. nesil;2018;;1;1;3 generation
+Aston Martin;2005;20052;2. nesil;2007;2012;1;4;2 generation
+Aston Martin;2005;20053;1. nesil;1967;1973;3;3;1 generation
+Honda;21001;210013;9. nesil;2012;2020;15;34;9 generation
+Honda;21001;210014;8. nesil;2005;2012;12;43;8 generation
+Honda;21001;210015;7. nesil;2000;2005;19;90;7 generation
+Honda;21001;210016;6. nesil;1995;2001;21;75;6 generation
+Honda;21001;210017;5. nesil;1991;1997;16;51;5 generation
+Honda;21001;210018;4. nesil;1987;1996;14;41;4 generation
+Honda;21002;210021;5. nesil;2008;2020;2;9;5 generation
+Honda;21002;210022;4. nesil;2002;2008;5;11;4 generation
+Honda;21002;210023;3. nesil;1996;2002;3;6;3 generation
+Honda;21002;210024;2. nesil;1986;1994;3;6;2 generation
+Honda;21003;210031;4. nesil;2020;;1;1;4 generation
+Honda;21003;210032;3. nesil;2015;2019;2;6;3 generation
+Honda;21003;210033;2. nesil;2007;2015;4;13;2 generation
+Honda;21003;210034;1. nesil;2001;2008;4;8;1 generation
+Honda;21003;210035;AA;1983;1986;2;2;(AA)
+Honda;21004;210041;2. nesil;2015;;6;30;2 generation
+Honda;21004;210042;1. nesil;1998;2006;3;38;1 generation
+Honda;21005;210051;5. nesil;2016;;3;5;5 generation
+Honda;21005;210052;4. nesil;2012;2019;8;19;4 generation
+Honda;21005;210053;3. nesil;2006;2012;6;16;3 generation
+Honda;21005;210054;2. nesil;2001;2006;4;15;2 generation
+Honda;21005;210055;1. nesil;1995;2001;6;13;1 generation
+Honda;21007;210071;9. nesil;2012;2020;8;20;9 generation
+Honda;21007;210072;8. nesil;2007;2015;7;52;8 generation
+Honda;21007;210073;7. nesil;2002;2008;9;53;7 generation
+Honda;21007;210074;6. nesil;1997;2002;21;66;6 generation
+Honda;21007;210075;5. nesil;1993;1998;13;47;5 generation
+Honda;21007;210076;4. nesil;1989;1994;6;9;4 generation
+Honda;21009;210091;2. nesil;2001;2005;2;3;2 generation
+Honda;21009;210092;1. nesil;1992;1999;3;5;1 generation
+Hyundai;22001;220011;1. nesil;2007;2013;4;9;1 generation
+Hyundai;22002;220021;2. nesil;2018;;3;5;2 generation
+Hyundai;22002;220022;IB (2. nesil);2014;2020;7;30;2 generation (GB), IB
+Hyundai;22002;220023;PB;2008;2014;11;29;PB
+Hyundai;22003;220031;PD (3. nesil);2017;;15;73;3 generation, PD
+Hyundai;22003;220032;2. nesil;2015;2017;9;33;2 generation
+Hyundai;22003;220033;GD;2012;2017;10;49;GD
+Hyundai;22003;220034;1. nesil;2010;2012;6;17;1 generation
+Hyundai;22003;220035;FD;2007;2012;7;30;FD
+Hyundai;22004;220041;RB (5. nesil);2010;2020;7;16;5 generation, RB
+Hyundai;22004;220042;LC;1999;2013;18;92;LC, MC
+Hyundai;22004;220043;X3;1994;2000;12;58;X3
+Hyundai;22006;220061;AD;2015;;5;12;AD
+Hyundai;22006;220062;MD;2010;2017;3;13;MD
+Hyundai;22006;220063;HD;2006;2011;5;7;HD
+Hyundai;22006;220064;XD;2000;2010;8;26;XD
+Hyundai;22006;220065;J2;1995;2000;6;28;J2
+Hyundai;22006;220066;J1;1990;1995;5;13;J1
+Hyundai;22009;220091;4. nesil;2020;;5;9;4 generation
+Hyundai;22009;220092;3. nesil;2015;2020;5;19;3 generation
+Hyundai;22009;220093;2. nesil;2009;2015;6;17;2 generation
+Hyundai;22009;220094;1. nesil;2004;2010;4;12;1 generation
+Hyundai;22010;220101;DM;2012;2020;15;43;DM, TM
+Hyundai;22010;220102;CM;2006;2013;12;31;CM
+Hyundai;22010;220103;SM;2000;2013;4;12;SM
+Hyundai;22013;220131;1. nesil;2002;2011;9;32;1 generation
+Hyundai;22014;220141;1. nesil;2009;2015;8;27;1 generation
+Hyundai;22016;220161;Grand Starex;2007;2020;6;14;Grand Starex
+Hyundai;22016;220162;Starex;1997;2007;7;40;Starex
+Infiniti;23001;230011;1. nesil;2016;;2;2;1 generation
+Infiniti;23002;230021;1. nesil;2013;2020;6;10;1 generation
+Infiniti;23003;230031;2. nesil;2017;;2;3;2 generation
+Infiniti;23003;230032;J50;2013;2018;2;3;J50
+Infiniti;23004;230041;S51;2013;2017;3;3;S51
+Isuzu;24001;240011;2. nesil;2016;;2;26;2 generation
+Isuzu;24001;240012;1. nesil;2002;2012;2;21;1 generation
+Jaguar;25001;250011;X760;2014;2020;10;21;X760
+Jaguar;25002;250021;2. nesil;2020;;3;8;2 generation
+Jaguar;25002;250022;X260;2015;2020;10;27;X260
+Jaguar;25002;250023;1. nesil;2011;2015;9;15;1 generation
+Jaguar;25002;250024;X250;2007;2016;9;14;X250
+Jaguar;25003;250031;? (1. nesil);2016;;12;18;1 generation, ?
+Jaguar;25004;250041;1. nesil;2017;;10;17;1 generation
+Jaguar;25005;250051;1. nesil;2018;;1;1;1 generation
+Jaguar;25006;250061;1. nesil;2013;2020;8;47;1 generation
+Jeep;26001;260011;1. nesil;2015;;13;23;1 generation
+Jeep;26002;260021;2. nesil;2017;;7;11;2 generation
+Jeep;26002;260022;1. nesil;2006;2015;2;8;1 generation
+Jeep;26003;260031;KL;2013;2020;6;13;KL
+Jeep;26003;260032;KK;2007;2013;2;2;KK
+Jeep;26003;260033;KJ (3. nesil);2005;2007;7;9;3 generation (KJ)
+Jeep;26003;260034;KJ;2001;2007;5;6;KJ
+Jeep;26003;260035;XJ (2. nesil);1997;2001;6;13;2 generation (XJ)
+Jeep;26003;260036;XJ;1984;2001;9;12;XJ
+Jeep;26004;260041;WK2;2010;2020;9;13;WK2
+Jeep;26004;260042;WK;2004;2010;7;9;WK
+Jeep;26004;260043;WJ;1999;2004;6;6;WJ
+Jeep;26004;260044;ZJ (1. nesil);1996;1999;10;12;1 generation (ZJ)
+Jeep;26004;260045;ZJ;1991;1999;8;9;ZJ
+Jeep;26005;260051;JL;2017;;2;6;JL
+Jeep;26005;260052;JK;2006;2018;5;19;JK
+Jeep;26005;260053;TJ;1997;2006;7;11;TJ
+Jeep;26005;260054;YJ;1987;1996;2;3;YJ
+Kia;27001;270011;3. nesil;2017;;3;3;3 generation
+Kia;27001;270012;2. nesil;2011;2017;3;7;2 generation
+Kia;27001;270013;1. nesil;2004;2011;5;16;1 generation
+Kia;27002;270021;4. nesil;2016;;8;23;4 generation
+Kia;27002;270022;3. nesil;2011;2017;2;20;3 generation
+Kia;27002;270023;2. nesil;2005;2011;3;20;2 generation
+Kia;27002;270024;1. nesil;2000;2005;5;22;1 generation
+Kia;27003;270031;3. nesil;2018;;9;46;3 generation
+Kia;27003;270032;2. nesil;2012;2019;11;79;2 generation
+Kia;27003;270033;1. nesil;2006;2018;13;135;1 generation
+Kia;27005;270051;1. nesil;2017;;4;4;1 generation
+Kia;27006;270061;DE;2016;;1;2;DE
+Kia;27007;270071;4. nesil;2016;;12;33;4 generation
+Kia;27007;270072;3. nesil;2010;2015;10;40;3 generation
+Kia;27007;270073;2. nesil;2004;2010;4;25;2 generation
+Kia;27007;270074;1. nesil;1993;2006;5;26;1 generation
+Kia;27008;270081;Prme (3. nesil);2017;;4;5;3 generation Pr1 generationme
+Kia;27008;270082;3. nesil;2015;2020;4;12;3 generation
+Kia;27008;270083;2. nesil;2009;2020;5;18;2 generation
+Kia;27008;270084;1. nesil;2002;2011;11;37;1 generation
+Kia;27011;270111;4. nesil;2018;;2;3;4 generation
+Kia;27011;270112;3. nesil;2012;2020;4;14;3 generation
+Kia;27011;270113;2. nesil;2009;2013;3;11;2 generation
+Kia;27011;270114;1. nesil;2004;2009;8;32;1 generation
+Kia;27012;270121;1. nesil;2017;;5;8;1 generation
+Kia;27013;270131;3. nesil;2019;;3;4;3 generation
+Kia;27013;270132;2. nesil;2014;2020;5;9;2 generation
+Kia;27013;270133;1. nesil;2008;2014;5;11;1 generation
+Lada;28002;280021;1. nesil;2015;;3;16;1 generation
+Lada;28003;280031;1. nesil;2011;2020;6;41;1 generation
+Lamborghini;29001;290011;1. nesil;2014;2020;3;7;1 generation
+Lamborghini;29002;290021;1. nesil;2017;;1;1;1 generation
+Lamborghini;29004;290041;1. nesil;2011;2020;4;7;1 generation
+Lancia;30001;300011;Type 843 (2. nesil);2003;2006;4;10;1 generation, 2 generation (Type 843)
+Lancia;30002;300021;3. nesil;2008;2014;7;8;3 generation
+Lancia;30002;300022;2. nesil;1993;1999;9;9;2 generation
+Lancia;30002;300023;1. nesil;1979;1994;11;12;1 generation
+Audi;3001;30011;2. nesil;2018;;4;10;2 generation
+Audi;3001;30012;8X;2010;2020;15;43;8X
+Audi;3002;30021;8Y (4. nesil);2020;;3;7;4 generation (8Y)
+Audi;3002;30022;8V;2012;2020;16;106;8V
+Audi;3002;30023;8P/8PA;2003;2013;13;116;8P, 8P/8PA
+Audi;3002;30024;8L;1996;2003;9;74;8L
+Audi;3003;30031;B9;2015;;10;66;B9
+Audi;3003;30032;B8/8K;2007;2016;20;149;B8/8K
+Audi;3003;30033;B7;2004;2008;16;111;B7
+Audi;3003;30034;B6;2000;2005;15;97;B6
+Audi;3003;30035;B5;1994;2001;14;164;B5
+Audi;3004;30041;F5 (2. nesil);2019;;5;14;2 generation (F5)
+Audi;3004;30042;2. nesil;2016;2020;5;26;2 generation
+Audi;3004;30043;8T;2007;2016;21;138;8T
+Audi;3005;30051;C8;2018;;9;23;C8
+Audi;3005;30052;4G/C7;2010;2020;21;83;4G/C7
+Audi;3005;30053;4F/C6;2004;2011;21;122;4F/C6
+Audi;3005;30054;4B/C5;1997;2004;21;136;4B/C5
+Audi;3005;30055;A4/C4;1994;1997;13;79;A4/C4
+Audi;3006;30061;C8 (2. nesil);2017;;7;17;2 generation (4K), 2 generation (C8), C8
+Audi;3006;30062;4G;2010;2020;13;16;4G
+Audi;3007;30071;D5;2017;;4;12;D5
+Audi;3007;30072;D4/4H;2010;2018;14;33;D4/4H
+Audi;3007;30073;D3/4E (2. nesil);2002;2010;11;49;2 generation (D3), D3/4E
+Audi;3007;30074;D2/4D;1994;2002;10;36;D2/4D
+Audi;3008;30081;1. nesil;2016;;7;18;1 generation
+Audi;3009;30091;F3 (2. nesil);2018;;6;16;2 generation (F3), F3
+Audi;3009;30092;8U;2011;2020;10;33;8U
+Audi;3011;30111;FY (2. nesil);2016;;10;11;2 generation, 2 generation (FY)
+Audi;3011;30112;8R;2008;2017;15;27;8R
+Audi;3012;30121;4M;2015;;8;12;4M
+Audi;3012;30122;4L;2005;2015;11;19;4L
+Audi;3013;30131;1. nesil;2018;;3;4;1 generation
+Audi;3015;30151;8S;2014;2020;10;44;8S
+Audi;3015;30152;8J;2006;2014;8;82;8J
+Audi;3015;30153;8N;1998;2006;7;48;8N
+Audi;3016;30161;2. nesil;2015;;4;10;2 generation
+Audi;3016;30162;1. nesil;2007;2015;4;24;1 generation
+Land Rover;31001;310011;1. nesil;1983;2016;9;24;1 generation
+Land Rover;31002;310021;5. nesil;2016;;6;7;5 generation
+Land Rover;31002;310022;4. nesil;2009;2016;8;10;4 generation
+Land Rover;31002;310023;3. nesil;2004;2009;4;5;3 generation
+Land Rover;31002;310024;2. nesil;1998;2004;3;6;2 generation
+Land Rover;31002;310025;1. nesil;1989;1997;6;10;1 generation
+Land Rover;31003;310031;1. nesil;2014;;9;17;1 generation
+Land Rover;31004;310041;4. nesil;2012;2020;10;24;4 generation
+Land Rover;31004;310042;3. nesil;2002;2012;8;10;3 generation
+Land Rover;31004;310043;2. nesil;1994;2002;5;9;2 generation
+Land Rover;31004;310044;1. nesil;1970;1994;6;6;1 generation
+Land Rover;31005;310051;2. nesil;2013;2020;13;18;2 generation
+Land Rover;31005;310052;1. nesil;2005;2013;7;8;1 generation
+Land Rover;31006;310061;1. nesil;2017;;9;9;1 generation
+Land Rover;31007;310071;L551;2018;;6;12;L551
+Land Rover;31007;310072;L538;2011;2020;8;38;L538
+Land Rover;31008;310081;2. nesil;2006;2015;5;16;2 generation
+Land Rover;31008;310082;1. nesil;1998;2006;5;23;1 generation
+Lexus;32001;320011;1. nesil;2018;;3;5;1 generation
+Lexus;32002;320021;1. nesil;2014;2020;3;8;1 generation
+Lexus;32003;320031;4. nesil;2015;;4;9;4 generation
+Lexus;32003;320032;3. nesil;2009;2015;4;8;3 generation
+Lexus;32003;320033;2. nesil;2003;2009;6;12;2 generation
+Lexus;32003;320034;1. nesil;1997;2003;2;4;1 generation
+Lexus;32004;320041;7. nesil;2018;;5;5;7 generation
+Lexus;32004;320042;6. nesil;2012;2018;5;7;6 generation
+Lexus;32004;320043;5. nesil;2006;2012;4;4;5 generation
+Lexus;32004;320044;4. nesil;2001;2006;3;4;4 generation
+Lexus;32004;320045;3. nesil;1996;2001;3;3;3 generation
+Lexus;32004;320046;2. nesil;1991;1997;4;7;2 generation
+Lexus;32004;320047;1. nesil;1989;1991;1;2;1 generation
+Lexus;32005;320051;5. nesil;2017;;3;5;5 generation
+Lexus;32005;320052;4. nesil;2006;2020;7;19;4 generation
+Lexus;32005;320053;3. nesil;2000;2006;1;2;3 generation
+Lexus;32005;320054;2. nesil;1994;2000;3;3;2 generation
+Lexus;32005;320055;1. nesil;1989;1997;1;1;1 generation
+Lotus;33003;330031;2. nesil;2004;2020;3;7;2 generation
+Maserati;34001;340011;3. nesil;2013;2020;6;10;3 generation
+Maserati;34001;340012;2. nesil;1992;1997;2;2;2 generation
+Maserati;34002;340021;1. nesil;2016;;4;4;1 generation
+Maserati;34003;340031;6. nesil;2012;2020;7;13;6 generation
+Maserati;34003;340032;5. nesil;2003;2012;3;4;5 generation
+Maserati;34003;340033;4. nesil;1994;2000;4;4;4 generation
+Maserati;34006;340061;1. nesil;2007;2020;4;13;1 generation
+Mazda;35006;350061;2. nesil;2017;;3;5;2 generation
+Mazda;35006;350062;1. nesil;2011;2020;8;25;1 generation
+Mazda;35008;350081;NC;2005;2015;7;29;NC
+Mazda;35008;350082;NB;1998;2005;6;14;NB
+Mazda;35008;350083;NA;1990;1998;4;4;NA
+Mercedes-Benz;37001;370011;W177/V177;2018;;10;19;W177, W177/V177
+Mercedes-Benz;37001;370012;W176;2012;2018;13;34;W176
+Mercedes-Benz;37001;370013;W169;2004;2012;7;76;W169
+Mercedes-Benz;37001;370014;W168/V168;2001;2004;6;22;W168/V168
+Mercedes-Benz;37001;370015;W168;1997;2004;9;33;W168
+Mercedes-Benz;37002;370021;W247;2018;;4;6;W247
+Mercedes-Benz;37002;370022;W246;2011;2020;12;25;W246
+Mercedes-Benz;37002;370023;W245;2005;2011;7;36;W245
+Mercedes-Benz;37003;370031;W205/S205/C205;2014;2020;24;102;W205/S205/C205
+Mercedes-Benz;37003;370032;W204/S204/C204;2011;2015;17;68;W204/S204/C204
+Mercedes-Benz;37003;370033;W204/S204;2007;2012;15;82;W204/S204
+Mercedes-Benz;37003;370034;W203/S203/CL203;2000;2007;21;169;W203/S203/CL203
+Mercedes-Benz;37003;370035;W202/S202;1993;2001;21;93;W202/S202
+Mercedes-Benz;37003;370036;W201;1982;1993;23;92;W201
+Mercedes-Benz;37004;370041;W213, S213, C238 (5. nesil);2020;;9;23;5 generation (W213, S213, C238)
+Mercedes-Benz;37004;370042;W213/S213/C238/A238;2016;2020;27;134;W213, W213/S213/C238/A238
+Mercedes-Benz;37004;370043;W212/S212/C207/A207;2009;2017;33;320;E 220, W212, W212/S212/C207/A207
+Mercedes-Benz;37004;370044;W211/S211;2002;2009;27;185;W211, W211/S211
+Mercedes-Benz;37004;370045;W210;1995;2002;35;206;W210, W210/S210
+Mercedes-Benz;37004;370046;W124;1984;1997;35;303;W124
+Mercedes-Benz;37004;370047;W123;1975;1986;20;80;W123
+Mercedes-Benz;37005;370051;W222/C217/A217;2013;;18;78;W222, W222/C217/A217
+Mercedes-Benz;37005;370052;W221;2005;2013;18;110;W221
+Mercedes-Benz;37005;370053;W220;1998;2005;16;67;W220
+Mercedes-Benz;37005;370054;W140;1991;1998;11;68;W140, W140/C140
+Mercedes-Benz;37005;370055;W126 / C126;1985;1991;7;24;W126 / C126
+Mercedes-Benz;37006;370061;C118;2019;;11;30;C118
+Mercedes-Benz;37006;370062;C117;2013;2020;13;121;C117
+Mercedes-Benz;37007;370071;C257;2017;;6;7;C257
+Mercedes-Benz;37007;370072;C218;2014;2017;2;4;C218
+Mercedes-Benz;37007;370073;C218/X218;2011;2017;13;60;C218, X218, C218/X218
+Mercedes-Benz;37007;370074;C219;2004;2011;8;24;C219
+Mercedes-Benz;37008;370081;H247;2019;;5;9;H247
+Mercedes-Benz;37008;370082;X156;2013;2020;11;45;X156
+Mercedes-Benz;37010;370101;X253/C253 (1. nesil);2015;;17;58;1 generation (253), C253, X253/C253
+Mercedes-Benz;37011;370111;W166 (1. nesil);2018;;20;44;1 generation (W166), 1 generation redesign (X290), 2 generation (C 167), 2 generation (C167), 2 generation (V167), C167, V167, W167
+Mercedes-Benz;37011;370112;W166/C292 (1. nesil);2015;2020;13;28;1 generation (C292), C292, C293 (2019), W166/C292
+Mercedes-Benz;37012;370121;X167;2019;;4;8;X167
+Mercedes-Benz;37012;370122;X166;2015;2020;4;4;X166
+Mercedes-Benz;37013;370131;W463 (2. nesil);2015;;5;6;2 generation (W463), W464
+Mercedes-Benz;37013;370132;W461;1992;2013;3;4;W461
+Mercedes-Benz;37013;370133;W463;1990;2018;39;177;W463
+Mercedes-Benz;37013;370134;W460;1979;1992;17;47;W460, W460, W461
+Mercedes-Benz;37018;370181;W447;2014;2020;6;72;W447
+Mercedes-Benz;37018;370182;W639;2003;2015;13;138;W639
+Mercedes-Benz;37018;370183;W638;1996;2003;7;28;W638
+Mercedes-Benz;37019;370191;W447;2014;2020;7;31;W447
+Mercedes-Benz;37019;370192;W638;1996;2003;8;20;W638, W638, W639
+Mercedes-Benz;37021;370211;W415;2012;2020;4;4;W415
+Mercedes-Benz;37022;370221;C190;2014;2020;9;13;C190
+Mercedes-Benz;37023;370231;R231;2012;2020;9;16;R231
+Mercedes-Benz;37023;370232;R230;2001;2011;14;28;R230
+Mercedes-Benz;37023;370233;R129;1989;2001;10;14;R129
+MG;38001;380011;1. nesil;2001;2005;4;8;1 generation
+Mini;39001;390011;F56;2013;2020;3;9;F56
+Mini;39001;390012;R56;2006;2015;6;10;R56
+Mini;39001;390013;R50;2001;2006;3;6;R50
+Mini;39002;390021;F60;2017;;5;8;F60
+Mini;39002;390022;R60;2010;2017;6;12;R60
+Mini;39003;390031;F54 (2. nesil);2015;;7;18;2 generation, F54
+Mini;39003;390032;1. nesil;2007;2014;11;30;1 generation
+Mini;39004;390041;F57;2016;;7;14;F57
+Mini;39004;390042;R57;2010;2015;3;5;R57
+Mitsubishi;40001;400011;5. nesil;2015;;2;9;5 generation
+Mitsubishi;40001;400012;4. nesil;2006;2015;2;10;4 generation
+Mitsubishi;40001;400013;3. nesil;1996;2006;7;22;3 generation
+Mitsubishi;40001;400014;1. nesil;1981;1986;4;4;1 generation
+Mitsubishi;40002;400021;4 redesign (1. nesil);2010;2020;7;25;1 generation, 1 generation (4 redesign)
+Mitsubishi;40003;400031;3. nesil;2012;2020;7;21;3 generation
+Mitsubishi;40003;400032;XL (2. nesil);2005;2013;7;29;2 generation, XL
+Mitsubishi;40003;400033;1. nesil;2001;2008;4;11;1 generation
+Mitsubishi;40004;400041;1. nesil;2017;;2;6;1 generation
+Mitsubishi;40005;400051;2. nesil;2016;;2;3;2 generation
+Mitsubishi;40005;400052;1. nesil;1998;2005;7;14;1 generation
+Mitsubishi;40006;400061;X;2007;2020;26;75;X, Y12
+Mitsubishi;40006;400062;IX;2000;2010;15;64;IX
+Mitsubishi;40006;400063;VIII;1995;2000;8;32;VIII
+Mitsubishi;40006;400064;VII;1991;2000;10;28;VII
+Mitsubishi;40006;400065;VI (5. nesil);1988;1996;21;91;5 generation, VI
+Mitsubishi;40006;400066;4. nesil;1983;1992;10;22;4 generation
+Mitsubishi;40006;400067;EX (2. nesil);1979;1987;13;28;2 generation (A140), EX
+Mitsubishi;40006;400068;A70;1973;1985;12;45;A70
+Mitsubishi;40007;400071;1 (4. nesil);2011;2014;8;19;4 generation 1
+Mitsubishi;40007;400072;4. nesil;2006;2020;22;77;4 generation
+Mitsubishi;40007;400073;3. nesil;1999;2006;10;34;3 generation
+Mitsubishi;40007;400074;2. nesil;1991;1999;7;54;2 generation
+Mitsubishi;40007;400075;1. nesil;1982;1991;8;55;1 generation
+Mitsubishi;40008;400081;Z30 (6. nesil);2002;2013;15;82;6 generation, Z30
+Mitsubishi;40008;400082;CJO (5. nesil);1995;2003;4;16;5 generation, CJO
+Mitsubishi;40008;400083;CAO (4. nesil);1992;1996;4;14;4 generation, CAO
+Mitsubishi;40008;400084;C50 (3. nesil);1988;1992;11;16;3 generation, C50
+Bentley;4001;40011;1. nesil;2015;;6;7;1 generation
+Bentley;4002;40021;3. nesil;2018;;1;2;3 generation
+Bentley;4002;40022;2. nesil;2010;2020;9;21;2 generation
+Bentley;4002;40023;1. nesil;2003;2012;4;6;1 generation
+Bentley;4003;40031;1. nesil;2013;2020;4;4;1 generation
+Nissan;41001;410011;K14;2017;;3;3;K14
+Nissan;41001;410012;K13 (4. nesil);2010;2016;3;14;4 generation (K13), K13
+Nissan;41001;410013;K12C;2007;2010;7;20;K12C
+Nissan;41001;410014;K12;2002;2007;7;20;K12
+Nissan;41001;410015;K11C;1999;2003;3;10;K11C
+Nissan;41001;410016;K11B;1997;1999;3;10;K11B
+Nissan;41001;410017;K11;1992;1997;5;11;K11
+Nissan;41001;410018;K10;1982;1992;6;16;K10
+Nissan;41002;410021;YF15 (2. nesil);2010;2020;11;28;2 generation, YF15
+Nissan;41003;410031;2. nesil;2013;2020;5;20;2 generation
+Nissan;41003;410032;1. nesil;2007;2014;9;31;1 generation
+Nissan;41004;410041;T32;2013;2020;6;17;T32
+Nissan;41004;410042;T31;2007;2014;4;14;T31
+Nissan;41004;410043;T30;2001;2007;5;15;T30
+Nissan;41005;410051;D40;2005;2015;4;21;D40
+Nissan;41005;410052;D22;1997;2005;9;45;D22
+Nissan;41006;410061;2. nesil;2017;;1;3;2 generation
+Nissan;41009;410091;Z34 (1. nesil);2008;2020;2;10;1 generation, Z34
+Nissan;41011;410111;E12 (2. nesil);2012;2020;7;15;2 generation, E12
+Nissan;41011;410112;E11;2005;2014;6;9;E11
+Nissan;41012;410121;G15 (3. nesil);2012;;1;6;G11, G15 (3 generation)
+Nissan;41012;410122;N16;2000;2006;8;34;N16
+Nissan;41012;410123;N15;1995;2000;5;16;N15
+Nissan;41013;410131;P12;2001;2008;7;36;P12
+Nissan;41013;410132;P11;1996;2002;13;66;P11
+Nissan;41013;410133;P10;1990;1997;7;29;P10
+Nissan;41014;410141;Y62;2010;2020;1;3;Y62
+Nissan;41014;410142;Y61;1997;2010;11;26;Y61
+Nissan;41014;410143;Y60;1987;1998;3;8;Y60
+Nissan;41014;410144;160/260;1980;1994;9;26;160/260
+Nissan;41014;410145;60;1960;1980;1;2;60
+Opel;42001;420011;D _ (2. nesil);2011;2014;10;26;D _2 generation
+Opel;42001;420012;D;2006;2020;22;115;D, E
+Opel;42001;420013;C;2000;2006;11;43;C
+Opel;42001;420014;B;1993;2000;11;44;B
+Opel;42001;420015;A;1982;1993;11;18;A
+Opel;42002;420021;J;2009;2020;26;189;J, K
+Opel;42002;420022;H;2004;2015;17;208;Family/H, H
+Opel;42002;420023;G;1998;2009;25;151;G
+Opel;42002;420024;F;1991;2002;18;167;F
+Opel;42003;420031;2. nesil;2020;;4;12;2 generation
+Opel;42003;420032;A;2008;2020;24;167;A, B
+Opel;42006;420061;X;2016;;5;10;X
+Opel;42006;420062;1. nesil;2012;2015;4;9;1 generation
+Opel;42007;420071;D;2011;2020;4;22;D, E
+Opel;42007;420072;C;2001;2011;7;15;C
+Opel;42008;420081;B;2014;2019;7;32;B
+Opel;42008;420082;A;2002;2014;11;53;A
+Opel;42009;420091;C;2012;2020;12;20;C
+Opel;42009;420092;Family;2008;2015;9;13;Family
+Opel;42009;420093;B;2005;2014;12;27;B
+Opel;42009;420094;A;1999;2005;10;21;A
+Opel;42010;420101;2. nesil;2010;2020;8;14;2 generation
+Opel;42010;420102;1. nesil;2002;2010;10;19;1 generation
+Opel;42011;420111;C;2002;2009;23;144;C
+Opel;42011;420112;B;1995;2002;14;114;B
+Opel;42011;420113;A;1988;1995;17;63;A
+Opel;42012;420121;1. nesil;2012;2020;3;3;1 generation
+Opel;42013;420131;B;1998;2004;6;27;B
+Opel;42013;420132;A;1992;1998;6;11;A
+Peugeot;43001;430011;1. nesil;2005;2015;2;14;1 generation
+Peugeot;43002;430021;1. nesil;2015;;2;6;1 generation
+Peugeot;43003;430031;2. nesil;2009;2013;11;24;2 generation
+Peugeot;43003;430032;1. nesil;1998;2009;14;61;1 generation
+Peugeot;43004;430041;1. nesil;2006;2013;17;86;1 generation
+Peugeot;43005;430051;Peugeot 208 (1. nesil);2012;2020;11;62;1 generation, Peugeot 208
+Peugeot;43006;430061;2. nesil;2012;2020;4;10;2 generation
+Peugeot;43007;430071;T9;2013;2020;18;42;T9
+Peugeot;43007;430072;T7;2007;2015;19;81;T7
+Peugeot;43008;430081;1. nesil;2012;2020;7;13;1 generation
+Peugeot;43009;430091;2. nesil;2018;;7;14;2 generation
+Peugeot;43009;430092;1. nesil;2010;2020;12;28;1 generation
+Peugeot;43010;430101;1. nesil;2013;2020;7;26;1 generation
+Peugeot;43011;430112;1. nesil;2010;2016;7;13;1 generation
+Peugeot;43012;430121;2. nesil;2017;;6;9;2 generation
+Peugeot;43012;430122;1. nesil;2009;2016;10;19;1 generation
+Peugeot;43013;430131;2. nesil;2008;2020;9;20;2 generation
+Peugeot;43013;430132;Origin (1. nesil);1996;2012;10;20;1 generation, Origin
+Peugeot;43014;430141;1. nesil;2018;;4;8;1 generation
+Peugeot;43015;430151;2. nesil;2012;2020;3;3;2 generation
+Peugeot;43018;430181;1. nesil;2017;;6;12;1 generation
+Porsche;44001;440011;992;2018;;3;10;992
+Porsche;44001;440012;991;2011;2020;15;79;991
+Porsche;44001;440013;997;2004;2013;12;57;997
+Porsche;44001;440014;996;1998;2005;4;13;996
+Porsche;44001;440015;993;1993;1998;5;11;993
+Porsche;44001;440016;964;1989;1994;5;10;964
+Porsche;44004;440041;1. nesil;2019;;4;4;1 generation
+Porsche;44004;440042;PO536 (3. nesil);2017;2020;5;11;3 generation, PO536
+Porsche;44004;440043;958;2010;2018;13;17;958
+Porsche;44004;440044;957;2007;2010;6;9;957
+Porsche;44004;440045;955;2002;2007;5;7;955
+Porsche;44005;440051;1. nesil;2013;2020;7;8;1 generation
+Porsche;44006;440061;2. nesil;2020;;5;9;2 generation
+Porsche;44006;440062;971;2016;2020;8;29;971
+Porsche;44006;440063;1. nesil;2013;2016;10;13;1 generation
+Porsche;44006;440064;970;2009;2016;14;33;970
+Proton;45001;450011;1. nesil;1987;2008;2;3;1 generation
+Proton;45002;450021;3. nesil;2016;;1;2;3 generation
+Proton;45002;450022;1. nesil;1994;2005;1;9;1 generation
+Renault;46001;460011;5. nesil;2019;;6;6;5 generation
+Renault;46001;460012;4. nesil;2012;2020;8;27;4 generation
+Renault;46001;460013;3. nesil;2005;2012;13;40;3 generation
+Renault;46001;460014;Campus (2. nesil);1998;2013;28;104;2 generation, Campus
+Renault;46001;460015;1. nesil;1990;1998;16;40;1 generation
+Renault;46002;460021;4. nesil;2016;;8;31;4 generation
+Renault;46002;460022;3. nesil;2008;2020;31;125;3 generation
+Renault;46002;460023;2. nesil;2002;2012;25;116;2 generation
+Renault;46002;460024;1. nesil;1995;2003;20;78;1 generation
+Renault;46005;460051;3. nesil;2013;2020;3;4;3 generation
+Renault;46005;460052;2. nesil;2008;2012;2;4;2 generation
+Renault;46005;460053;1. nesil;1999;2008;7;24;1 generation
+Renault;46006;460061;1. nesil;2009;2017;5;10;1 generation
+Renault;46008;460081;1. nesil;2015;;3;14;1 generation
+Renault;46010;460101;1. nesil;2019;;2;5;1 generation
+Renault;46011;460111;2. nesil;2016;;5;5;2 generation
+Renault;46011;460112;1. nesil;2008;2016;5;19;1 generation
+Renault;46012;460121;2. nesil;2007;2020;14;30;2 generation
+Renault;46012;460122;1. nesil;1998;2009;13;30;1 generation
+Renault;46013;460131;3. nesil;2014;2020;2;4;3 generation
+Renault;46013;460132;2. nesil;2001;2015;6;9;2 generation
+Renault;46013;460133;1. nesil;1989;2002;2;8;1 generation
+Renault;46015;460151;1. nesil;2012;2020;1;1;1 generation
+Renault;46016;460161;3. nesil;2014;2020;4;13;3 generation
+Renault;46016;460162;2. nesil;2007;2014;7;10;2 generation
+Renault;46016;460163;1. nesil;1993;2007;3;13;1 generation
+Renault;46017;460171;4. nesil;2017;;6;13;4 generation
+Renault;46017;460172;3. nesil;2009;2015;14;55;3 generation
+Renault;46017;460173;2. nesil;2003;2010;24;49;2 generation
+Renault;46017;460174;1. nesil;1996;2003;17;26;1 generation
+Renault;46018;460181;3. nesil;2007;2015;12;46;3 generation
+Renault;46018;460182;2. nesil;2001;2007;18;60;2 generation
+Renault;46018;460183;1. nesil;1993;2001;16;41;1 generation
+Renault;46019;460191;1. nesil;2010;2020;2;4;1 generation
+Rolls-Royce;47001;470011;2. nesil;2014;2020;3;4;2 generation
+Rolls-Royce;47001;470012;1. nesil;2009;2014;1;2;1 generation
+Rolls-Royce;47002;470021;8. nesil;2017;;1;2;8 generation
+Rolls-Royce;47002;470022;7. nesil;2003;2017;2;11;7 generation
+Rolls-Royce;47003;470031;1. nesil;2018;;1;1;1 generation
+Seat;49001;490011;5. nesil;2017;;10;18;5 generation
+Seat;49001;490012;4. nesil;2008;2017;24;125;4 generation
+Seat;49001;490013;3. nesil;2002;2008;15;48;3 generation
+Seat;49001;490014;2. nesil;1993;2002;15;35;2 generation
+Seat;49001;490015;1. nesil;1984;1993;8;15;1 generation
+Seat;49002;490021;3. nesil;2012;2020;19;117;3 generation
+Seat;49002;490022;2. nesil;2005;2012;14;43;2 generation
+Seat;49002;490023;1. nesil;1999;2005;10;12;1 generation
+Seat;49004;490041;1. nesil;2016;;5;9;1 generation
+Seat;49005;490051;1. nesil;2018;;3;8;1 generation
+Seat;49006;490061;4. nesil;2012;2020;4;4;4 generation
+Seat;49006;490062;3. nesil;2004;2010;6;9;3 generation
+Seat;49006;490063;2. nesil;1999;2006;10;12;2 generation
+Seat;49006;490064;1. nesil;1991;1999;14;20;1 generation
+Seat;49007;490071;1. nesil;2004;2013;13;37;1 generation
+Seat;49008;490081;3. nesil;2003;2009;9;9;3 generation
+Seat;49008;490082;2. nesil;1999;2009;18;30;2 generation
+Seat;49008;490083;1. nesil;1993;2003;18;45;1 generation
+Skoda;50001;500011;NJ (3. nesil);2014;2020;9;62;3 generation, NJ
+Skoda;50001;500012;2. nesil;2010;2014;11;19;2 generation
+Skoda;50001;500013;5J;2007;2014;14;88;5J
+Skoda;50001;500014;1. nesil;2003;2007;10;28;1 generation
+Skoda;50001;500015;6Y;1999;2007;16;72;6Y
+Skoda;50002;500021;1. nesil;2019;;4;8;1 generation
+Skoda;50003;500033;A5 (2. nesil);2004;2013;19;184;2 generation, A5
+Skoda;50003;500034;A4 (1. nesil);1996;2010;18;127;1 generation, A4
+Skoda;50004;500041;3. nesil;2015;;10;47;3 generation
+Skoda;50004;500042;2. nesil;2008;2015;9;77;2 generation
+Skoda;50004;500043;1. nesil;2001;2008;11;26;1 generation
+Skoda;50005;500051;1. nesil;2019;;4;7;1 generation
+Skoda;50006;500061;1. nesil;2017;;5;13;1 generation
+Skoda;50007;500071;1. nesil;2017;;6;10;1 generation
+Skoda;50009;500091;1. nesil;2012;2019;16;48;1 generation
+Skoda;50009;500092;3. nesil;2012;2020;14;43;3 generation
+Skoda;50009;500093;2. nesil;1985;1988;4;5;2 generation
+BMW;5001;50011;F40 (3. nesil);2019;;5;14;F40, F40 (3 generation)
+BMW;5001;50012;F20-F21;2017;2020;14;54;F20-F21, F52
+BMW;5001;50013;F20/F21;2011;2020;21;99;F20/F21
+BMW;5001;50014;E81/E82/E87/E88;2007;2013;18;132;E81/E82/E87/E88, E82/E88
+BMW;5001;50015;E81-E88;2004;2007;7;24;E81-E88, E87
+Skoda;50010;500101;1. nesil;2006;2015;12;34;1 generation
+BMW;5002;50021;F22/F23;2013;2020;10;47;F22/F23
+BMW;5003;50032;F30/F31/F34 (6. nesil);2011;2020;23;305;6 generation (F3x), F30/F31/F34
+BMW;5003;50033;E90/E91/E92/E93;2004;2013;26;292;E90/E91/E92/E93
+BMW;5003;50034;E46;1997;2006;17;211;E46
+BMW;5003;50035;E36;1990;2000;13;72;E36
+BMW;5003;50036;E30;1982;1994;18;186;E30
+BMW;5003;50037;E21;1975;1983;9;23;E21
+BMW;5004;50041;G22, G23;2020;;5;11;G22, G23
+BMW;5004;50042;F32/F33/F36;2013;2020;13;113;F32/F33/F36
+BMW;5005;50051;G30;2016;;13;30;G30
+BMW;5005;50052;F07/F10/F11;2009;2017;26;153;F07/F10/F11
+BMW;5005;50053;E60/E61;2003;2010;28;133;E60/E61
+BMW;5005;50054;E39;1995;2004;16;63;E39
+BMW;5005;50055;E34;1988;1996;14;65;E34
+BMW;5005;50056;E28;1981;1988;17;43;E28
+BMW;5005;50057;E12;1972;1981;13;38;E12
+BMW;5006;50061;G11/G12;2015;;15;35;G11/G12
+BMW;5006;50062;F01/F02;2008;2015;14;36;F01/F02
+BMW;5006;50063;E65/E66;2001;2008;12;22;E65/E66
+BMW;5006;50064;E38;1994;2001;10;31;E38
+BMW;5006;50065;E32;1986;1994;7;18;E32
+BMW;5006;50066;E23;1977;1987;10;28;E23
+BMW;5007;50071;G14/G15/G16;2018;;3;24;G14/G15/G16, G15
+BMW;5007;50072;E31;1989;1999;4;8;E31
+BMW;5008;50081;F48;2015;;8;20;F48
+BMW;5008;50082;E84;2009;2015;13;45;E84
+BMW;5009;50091;F39;2017;;6;22;F39
+BMW;5010;50101;F97;2019;;2;4;F97
+BMW;5010;50102;G01;2017;2020;8;9;G01
+BMW;5010;50103;F25;2010;2017;10;22;F25
+BMW;5010;50104;E83;2003;2010;14;40;E83
+BMW;5011;50111;G02;2018;;10;10;F98, G02
+BMW;5011;50112;F26;2014;2018;8;9;F26
+BMW;5012;50121;G05 (3. nesil);2018;;7;16;3 generation (F95/F15), G05
+BMW;5012;50122;F15;2013;2018;11;12;F15, F85
+BMW;5012;50123;E70;2006;2013;12;13;E70
+BMW;5012;50124;E53;1999;2006;7;12;E53
+BMW;5013;50131;G06 (3. nesil);2019;;4;14;3 generation (G06), G06, G06 (3 generation)
+BMW;5013;50132;F16;2014;2020;7;7;F16, F86
+BMW;5013;50133;E71;2012;2015;5;5;E71
+BMW;5013;50134;E71/E72;2008;2014;8;11;E71/E72
+BMW;5014;50141;G07;2018;;5;5;G07
+BMW;5018;50181;G29;2018;;3;3;G29
+BMW;5018;50182;E89 (2. nesil);2013;2017;5;9;2 generation E89
+BMW;5018;50183;E89;2009;2016;7;13;E89
+BMW;5018;50184;E85/E86;2005;2008;8;19;E85/E86
+BMW;5018;50185;E85;2002;2005;3;6;E85
+BMW;5019;50191;F87;2015;;2;6;F87
+BMW;5020;50201;F80 (6. nesil);2013;2020;5;9;6 generation (G80), F80
+BMW;5020;50202;E90/E92/E93;2007;2013;2;8;E90/E92/E93
+BMW;5020;50203;E46;2000;2006;3;5;E46
+BMW;5020;50204;E36;1992;1999;5;12;E36
+BMW;5020;50205;E30;1986;1993;7;14;E30
+BMW;5021;50211;G82;2020;;2;3;G82
+BMW;5021;50212;F82/F83;2013;2020;4;14;F82/F83
+Smart;51001;510011;3. nesil;2014;2020;5;10;3 generation
+Smart;51001;510012;2. nesil;2007;2015;8;20;2 generation
+Smart;51001;510013;1. nesil;1998;2007;8;30;1 generation
+Smart;51002;510021;2. nesil;2015;;3;5;2 generation
+Smart;51002;510022;1. nesil;2004;2006;6;14;1 generation
+SsangYong (KGM);52001;520011;1. nesil;2016;;2;8;1 generation
+SsangYong (KGM);52002;520021;3. nesil;2010;2020;4;38;3 generation
+SsangYong (KGM);52002;520022;2. nesil;1997;2006;7;25;2 generation
+SsangYong (KGM);52003;520031;Y400;2017;;1;12;Y400
+SsangYong (KGM);52003;520032;Y250;2006;2016;4;17;II, Y250
+SsangYong (KGM);52003;520033;Y200;2001;2007;6;18;Y200
+SsangYong (KGM);52004;520041;1. nesil;1993;2006;8;33;1 generation
+Subaru;53001;530011;5. nesil;2016;;3;8;5 generation
+Subaru;53001;530012;4. nesil;2011;2020;9;41;4 generation
+Subaru;53001;530013;3. nesil;2007;2014;11;45;3 generation
+Subaru;53001;530014;2. nesil;2000;2007;19;130;2 generation
+Subaru;53001;530015;1. nesil;1992;2000;23;100;1 generation
+Subaru;53003;530031;5. nesil;2018;;2;2;5 generation
+Subaru;53003;530032;4. nesil;2012;2018;8;25;4 generation
+Subaru;53003;530033;3. nesil;2007;2013;7;28;3 generation
+Subaru;53003;530034;2. nesil;2002;2008;10;29;2 generation
+Subaru;53003;530035;1. nesil;1997;2002;13;62;1 generation
+Subaru;53004;530041;6. nesil;2019;;2;2;6 generation
+Subaru;53004;530042;5. nesil;2014;2020;3;6;5 generation
+Subaru;53004;530043;4. nesil;2009;2014;3;9;4 generation
+Subaru;53004;530044;3. nesil;2003;2009;6;15;3 generation
+Subaru;53004;530045;2. nesil;1998;2003;5;12;2 generation
+Subaru;53004;530046;1. nesil;1995;1999;4;7;1 generation
+Subaru;53005;530051;1. nesil;2012;2020;2;4;1 generation
+Subaru;53007;530071;7. nesil;2019;;2;2;7 generation
+Subaru;53007;530072;6. nesil;2015;2020;3;4;6 generation
+Subaru;53007;530073;5. nesil;2009;2015;6;22;5 generation
+Subaru;53007;530074;4. nesil;2003;2009;12;58;4 generation
+Subaru;53007;530075;3. nesil;1998;2003;9;20;3 generation
+Subaru;53007;530076;2. nesil;1994;1999;16;62;2 generation
+Subaru;53007;530077;1. nesil;1989;1994;10;25;1 generation
+Suzuki;54001;540011;5. nesil;2016;;2;13;5 generation
+Suzuki;54001;540012;4. nesil;2010;2016;3;18;4 generation
+Suzuki;54001;540013;3. nesil;2004;2010;5;13;3 generation
+Suzuki;54001;540014;2. nesil;1990;2004;8;34;2 generation
+Suzuki;54001;540015;1. nesil;1984;1988;3;14;1 generation
+Suzuki;54002;540021;2. nesil;2014;2020;2;18;2 generation
+Suzuki;54002;540022;TA;1988;2002;8;23;TA
+Suzuki;54004;540041;4. nesil;2018;;1;4;4 generation
+Suzuki;54004;540042;1 (3. nesil);2005;2012;4;7;3 generation 1
+Suzuki;54004;540043;3. nesil;1998;2018;4;16;3 generation
+Suzuki;54005;540051;HR (2. nesil);2003;2008;4;9;2 generation, 2 generation (HR)
+Suzuki;54005;540052;HT (1. nesil);2000;2006;2;10;1 generation, 1 generation (HT)
+Suzuki;54006;540061;S-Cross (2. nesil);2013;2020;4;20;2 generation, 2 generation (S-Cross)
+Suzuki;54006;540062;1. nesil;2006;2014;8;25;1 generation
+Suzuki;54007;540071;3. nesil;2012;2015;4;9;3 generation
+Suzuki;54007;540072;2. nesil;2005;2014;15;45;2 generation
+Suzuki;54007;540073;FT (1. nesil);1997;2006;17;59;1 generation, FT
+Suzuki;54008;540081;2. nesil;2015;;2;5;2 generation
+Suzuki;54008;540082;1. nesil;1995;2002;6;15;1 generation
+Tata;55001;550011;2. nesil;2008;2020;3;3;2 generation
+Tata;55001;550012;1. nesil;1998;2007;9;11;1 generation
+Tesla;56003;560031;1. nesil;2012;2020;11;13;1 generation
+Tofaş;57001;570011;1. nesil;1990;2002;5;10;1 generation, 3 generation
+Tofaş;57002;570021;1. nesil;1985;2001;3;4;1 generation
+Tofaş;57003;570031;1. nesil;1985;2001;4;5;1 generation
+Tofaş;57004;570041;1. nesil;1966;1974;2;2;1 generation
+Tofaş;57005;570051;1. nesil;1985;1995;1;2;1 generation
+Toyota;59001;590012;7. nesil;2005;2015;7;17;7 generation
+Toyota;59001;590013;6. nesil;1997;2004;6;37;6 generation
+Toyota;59001;590014;5. nesil;1988;1997;8;44;5 generation
+Toyota;59001;590015;4. nesil;1983;1988;7;22;4 generation
+Toyota;59002;590023;E140/E150;2010;2013;9;18;E140/E150
+Toyota;59002;590024;E150;2008;2013;13;19;E150
+Toyota;59002;590025;E140;2006;2013;11;32;E140, E15
+Toyota;59002;590026;E120/E130;2003;2007;21;102;E120/E130, E130
+Toyota;59002;590027;E120;2000;2008;20;82;E120
+Toyota;59002;590028;E110;1995;2002;18;59;E110
+Toyota;59002;590029;E100;1991;2002;23;86;E100
+Toyota;59003;590031;1. nesil;2020;;2;2;1 generation
+Toyota;59005;590051;XP150;2013;2020;2;11;XP150
+Toyota;59005;590052;XP130 (3. nesil);2010;2020;11;61;3 generation, XP130
+Toyota;59005;590053;XP9 (2. nesil);2005;2012;11;83;2 generation, XP9
+Toyota;59005;590054;P1 (1. nesil);1999;2005;9;70;1 generation, P1
+Toyota;59007;590071;2. nesil;2012;2018;12;34;2 generation
+Toyota;59007;590072;1. nesil;2006;2012;15;47;1 generation
+Toyota;59008;590081;3. nesil;2009;2020;8;40;3 generation
+Toyota;59008;590082;2. nesil;2002;2009;12;48;2 generation
+Toyota;59008;590083;1. nesil;1997;2003;7;39;1 generation
+Toyota;59009;590091;XA50 (5. nesil);2018;;2;15;5 generation, 5 generation (XA50)
+Toyota;59009;590092;XA40 (4. nesil);2012;2020;3;24;4 generation, 4 generation (XA40)
+Toyota;59009;590093;XA30 (3. nesil);2005;2013;10;66;3 generation, 3 generation (XA30)
+Toyota;59009;590094;XA20 (2. nesil);2000;2006;4;58;2 generation, 2 generation (XA20)
+Toyota;59009;590095;XA10 (1. nesil);1994;2000;4;38;1 generation, 1 generation (XA10)
+Toyota;59010;590101;200 Series;2015;;4;4;200 Series
+Toyota;59010;590102;J200;2007;2020;11;22;200, J200
+Toyota;59010;590103;100 Series 1;2002;2005;5;10;100 Series 1
+Toyota;59010;590104;J100;1998;2007;13;49;100 Series, J100
+Toyota;59010;590105;80 Series;1989;1997;10;31;80 Series, J80
+Toyota;59010;590106;70 Series;1984;2020;15;102;200 Series 1, 70 Series, J70
+Toyota;59010;590107;60 Series;1980;1990;5;24;60 Series, J60
+Toyota;59010;590108;J40/J50;1960;1984;7;31;40 Series, J40/J50
+Toyota;59010;590109;J20;1955;1960;3;3;J20
+Toyota;59011;590111;150 Series;2020;;3;4;150 Series
+Toyota;59011;590112;J150;2009;2020;6;41;J150
+Toyota;59011;590113;120 Series;2002;2009;8;40;120 Series, J120
+Toyota;59011;590114;J90;1996;2002;4;21;J90
+Toyota;59011;590115;J70;1990;1996;2;8;J70
+Toyota;59012;590121;XV70;2017;;4;4;XV70
+Toyota;59012;590122;XV50;2011;2018;8;13;XV50
+Toyota;59012;590123;XV40;2006;2011;6;12;XV40
+Toyota;59012;590124;XV30;2001;2006;9;15;XV30
+Toyota;59012;590125;XV20;1997;2001;5;10;XV20
+Toyota;59012;590126;V40;1994;1998;5;16;V40
+Toyota;59012;590127;V30;1990;1996;11;50;V30, XV10
+Toyota;59012;590128;V20;1986;1991;9;26;V20
+Toyota;59012;590129;V10;1982;1986;5;19;V10
+Toyota;59013;590131;4. nesil;2015;;1;3;4 generation
+Toyota;59013;590132;3. nesil;2009;2015;2;4;3 generation
+Toyota;59013;590133;XW20 (2. nesil);2005;2011;3;3;2 generation (XW20)
+Toyota;59013;590134;2. nesil;2003;2011;1;1;2 generation
+Toyota;59013;590135;XW10 (1. nesil);1997;2003;3;3;1 generation, XW10
+Toyota;59021;590211;1. nesil;2009;2015;8;13;1 generation
+Toyota;59022;590221;3. nesil;2013;2020;7;8;3 generation
+Toyota;59022;590222;2. nesil;2008;2014;4;11;2 generation
+Toyota;59022;590223;1. nesil;2001;2007;7;18;1 generation
+Volkswagen;60001;600012;5. nesil;2009;2020;16;71;5 generation
+Volkswagen;60001;600013;4. nesil;2001;2009;22;67;4 generation
+Volkswagen;60001;600014;3. nesil;1994;2002;20;84;3 generation
+Volkswagen;60001;600015;2. nesil;1981;1994;9;34;2 generation
+Volkswagen;60001;600016;1. nesil;1975;1981;3;10;1 generation
+Volkswagen;60002;600023;6. nesil;2008;2015;13;74;6 generation
+Volkswagen;60002;600024;5. nesil;2003;2009;18;130;5 generation
+Volkswagen;60002;600025;4. nesil;1997;2006;24;119;4 generation
+Volkswagen;60002;600026;3. nesil;1991;1998;13;68;3 generation
+Volkswagen;60002;600027;2. nesil;1983;1992;15;43;2 generation
+Volkswagen;60002;600028;1. nesil;1974;1993;10;23;1 generation
+Volkswagen;60003;600031;7. nesil;2018;;1;2;7 generation
+Volkswagen;60003;600032;SportWagen (6. nesil);2010;2018;12;33;6 generation, SportWagen
+Volkswagen;60003;600033;5. nesil;2005;2011;13;47;5 generation
+Volkswagen;60003;600034;4. nesil;1999;2005;20;71;4 generation
+Volkswagen;60003;600035;3. nesil;1992;1998;11;18;3 generation
+Volkswagen;60003;600036;2. nesil;1984;1992;14;49;2 generation
+Volkswagen;60003;600037;1. nesil;1979;1984;8;19;1 generation
+Volkswagen;60004;600042;B7 (1. nesil);2010;2015;5;26;1 generation, B7
+Volkswagen;60004;600043;B6;2005;2010;15;67;B6
+Volkswagen;60004;600044;B5.5;2000;2005;14;68;B5.5
+Volkswagen;60004;600045;B5;1996;2000;11;52;B5
+Volkswagen;60004;600046;B4;1993;1997;10;30;B4
+Volkswagen;60004;600047;B3;1988;1993;14;46;B3
+Volkswagen;60004;600048;B2;1981;1988;11;49;B2
+Volkswagen;60004;600049;B1;1973;1981;5;32;B1
+Volkswagen;60005;600051;1. nesil;2017;;5;8;1 generation
+Volkswagen;60006;600061;1. nesil;2019;;3;5;1 generation
+Volkswagen;60007;600071;1. nesil;2017;;7;19;1 generation
+Volkswagen;60009;600091;2. nesil;2016;;8;25;2 generation
+Volkswagen;60009;600092;1. nesil;2007;2017;10;29;1 generation
+Volkswagen;60010;600101;3. nesil;2018;;6;6;3 generation
+Volkswagen;60010;600102;2. nesil;2010;2018;9;15;2 generation
+Volkswagen;60010;600103;1. nesil;2002;2010;11;23;1 generation
+Volkswagen;60014;600141;4. nesil;2015;;6;34;4 generation
+Volkswagen;60014;600142;3. nesil;2004;2015;16;67;3 generation
+Volkswagen;60014;600143;2. nesil;1995;2004;5;9;2 generation
+Volkswagen;60014;600144;1. nesil;1983;1992;5;5;1 generation
+Volkswagen;60015;600151;T6;2015;;5;54;T6
+Volkswagen;60015;600152;T5;2003;2015;13;163;T5
+Volkswagen;60015;600153;T4;1990;2003;12;30;T4
+Volkswagen;60015;600154;T3;1979;1992;12;17;T3
+Volkswagen;60015;600155;T2;1967;1979;5;6;T2
+Volkswagen;60015;600156;T1;1950;1967;5;14;T1
+Volkswagen;60016;600161;T6;2015;;7;30;T6
+Volkswagen;60016;600162;T5;2004;2015;13;42;T5
+Volkswagen;60016;600163;T4;1990;2004;12;26;T4
+Volkswagen;60016;600164;T3;1980;1991;11;24;T3
+Volkswagen;60017;600171;1. nesil;2010;2020;6;33;1 generation
+Volkswagen;60019;600191;3. nesil;2008;2020;6;8;3 generation
+Volkswagen;60019;600192;2. nesil;1981;1991;9;10;2 generation
+Volkswagen;60019;600193;1. nesil;1974;1981;6;12;1 generation
+Volkswagen;60020;600201;3. nesil;2012;2020;6;25;3 generation
+Volkswagen;60020;600202;A4;2005;2010;8;20;A4
+Volkswagen;60020;600203;2. nesil;1998;2010;10;38;2 generation
+Volkswagen;60020;600204;1600i;1985;2003;2;3;1600i
+Volkswagen;60020;600205;1200;1973;1985;3;10;1200
+Volkswagen;60020;600206;1302/1303;1970;1975;3;20;1302/1303
+Volkswagen;60020;600207;1200/1300/1500;1953;1973;5;30;1200/1300/1500
+Volkswagen;60021;600211;1. nesil;2011;2020;3;26;1 generation
+Volkswagen;60022;600221;2. nesil;2015;;7;11;2 generation
+Volkswagen;60022;600222;1. nesil;2003;2015;19;66;1 generation
+Volkswagen;60023;600231;1. nesil;1998;2005;20;69;1 generation
+Volvo;61001;610011;3. nesil;2018;;10;12;3 generation
+Volvo;61001;610012;2. nesil;2010;2020;20;58;2 generation
+Volvo;61001;610013;1. nesil;2000;2009;12;53;1 generation
+Volvo;61002;610021;2. nesil;2016;;9;23;2 generation
+Volvo;61003;610031;2. nesil;2012;2020;19;42;2 generation
+Volvo;61003;610032;1. nesil;1996;2004;13;42;1 generation
+Volvo;61004;610041;2. nesil;2018;;6;11;2 generation
+Volvo;61004;610042;1. nesil;2010;2020;16;37;1 generation
+Volvo;61005;610051;2. nesil;2016;;7;8;2 generation
+Volvo;61005;610052;1. nesil;1996;1998;2;3;1 generation
+Volvo;61006;610061;1. nesil;2017;;5;7;1 generation
+Volvo;61007;610071;2. nesil;2017;;8;10;2 generation
+Volvo;61007;610072;1. nesil;2008;2017;24;58;1 generation
+Volvo;61008;610081;2. nesil;2014;2020;9;26;2 generation
+Volvo;61008;610082;1. nesil;2002;2014;8;46;1 generation
+Geely;62001;620011;1. nesil;2015;;2;2;1 generation
+Genesis;68001;680011;1. nesil;2017;;5;8;1 generation
+Genesis;68002;680021;1. nesil;2016;;5;8;1 generation
+Cadillac;7001;70011;5. nesil;2020;;2;3;5 generation
+Cadillac;7001;70012;4. nesil;2014;2020;2;4;4 generation
+Cadillac;7001;70013;3. nesil;2007;2014;2;3;3 generation
+Cadillac;7001;70014;2. nesil;2002;2006;4;5;2 generation
+Cadillac;7001;70015;1. nesil;1998;2001;1;1;1 generation
+Cadillac;7002;70021;1. nesil;2019;;2;4;1 generation
+Cadillac;7003;70031;1. nesil;2018;;1;2;1 generation
+Chery;8002;80021;1. nesil;2020;;1;1;1 generation
+Chevrolet;9001;90011;T300 (3. nesil);2011;2020;6;14;3 generation, T300
+Chevrolet;9001;90012;T250;2006;2012;6;33;T250
+Chevrolet;9001;90013;T200;2003;2008;7;16;T200
+Chevrolet;9002;90021;3. nesil;2015;;1;4;3 generation
+Chevrolet;9002;90022;J300;2009;2015;11;51;J300
+Chevrolet;9002;90023;HR;2001;2008;2;8;HR
+Chevrolet;9003;90031;1. nesil;2006;2015;7;41;1 generation
+Chevrolet;9004;90041;M300;2010;2015;3;5;M300
+Chevrolet;9004;90042;M200;2005;2010;2;3;M200
+Chevrolet;9004;90043;M150;2003;2011;2;2;M150
+Chevrolet;9005;90051;1. nesil;2004;2013;3;11;1 generation
+Chevrolet;9006;90061;6. nesil;2015;;5;30;6 generation
+Chevrolet;9006;90062;5. nesil;2008;2015;8;31;5 generation
+Chevrolet;9006;90063;4. nesil;1992;2002;7;52;4 generation
+Chevrolet;9006;90064;3. nesil;1982;1992;13;57;3 generation
+Chevrolet;9006;90065;2. nesil;1970;1981;24;69;2 generation
+Chevrolet;9006;90066;1. nesil;1967;1967;12;151;1 generation
+Chevrolet;9007;90071;C7;2013;2020;2;18;C7, C8
+Chevrolet;9007;90072;C6;2004;2013;5;26;C6
+Chevrolet;9007;90073;C5;1997;2004;4;14;C5
+Chevrolet;9007;90074;C4;1984;1996;6;26;C4
+Chevrolet;9007;90075;C3;1968;1982;25;111;C3
+Chevrolet;9007;90076;C2;1963;1963;11;112;C2
+Chevrolet;9007;90077;C1;1953;1962;16;49;C1
+Chevrolet;9009;90091;1. nesil;2003;2008;7;25;1 generation
+Alfa Romeo;1009;10091;932;1997;2007;17;52;932
+Alfa Romeo;1010;10101;939;2006;2010;3;13;939
+Alfa Romeo;1010;10102;916;1995;2006;8;17;916
+Alfa Romeo;1010;10103;115;1990;1993;3;13;115
+Alfa Romeo;1011;10111;167 (1. nesil);1992;1997;10;40;1 generation, 167
+Alfa Romeo;1012;10121;930 (1. nesil);1994;2001;10;30;1 generation, 930
+Alfa Romeo;1013;10131;1. nesil;1987;1998;17;19;1 generation
+Alfa Romeo;1014;10141;907;1990;1994;7;19;907
+Alfa Romeo;1015;10151;162B;1985;1992;15;15;162B
+Alfa Romeo;1016;10161;936;1998;2007;14;14;936
+Alfa Romeo;1017;10171;916;1995;2006;7;7;916
+Alfa Romeo;1018;10181;937;2003;2010;5;6;937
+Alfa Romeo;1019;10191;1. nesil;2005;2020;3;5;1 generation
+Alfa Romeo;1020;10201;1. nesil;2013;2020;1;1;1 generation
+Aston Martin;2006;20061;2. nesil;2003;2004;1;5;2 generation
+Aston Martin;2006;20062;1. nesil;1999;2003;1;10;1 generation
+Aston Martin;2007;20071;2. nesil;2012;2020;4;10;2 generation
+Aston Martin;2007;20072;1. nesil;2001;2007;2;2;1 generation
+Aston Martin;2008;20081;1. nesil;2011;2012;1;12;1 generation, 2 generation
+Aston Martin;2009;20091;1. nesil;2004;2016;5;11;1 generation
+Aston Martin;2010;20101;1. nesil;2009;2020;3;3;1 generation
+Aston Martin;2011;20111;1. nesil;2011;2013;1;2;1 generation
+Audi;3017;30171;B4 (5. nesil);1991;1996;12;77;5 generation (B4), 8C/B4
+Audi;3017;30172;8A/B3 (4. nesil);1986;1991;13;54;4 generation (B3), 8A/B3
+Audi;3017;30173;B2;1978;1986;29;63;B2
+Audi;3018;30181;4A/C4;1990;1994;10;48;4A/C4
+Audi;3018;30182;S3;1982;1990;13;64;S3
+Audi;3018;30183;S2;1976;1980;4;13;S2
+Audi;3019;30191;B3 (2. nesil);1988;1996;14;56;2 generation (B3), 89/8B
+Audi;3019;30192;B2 (1. nesil);1980;1988;17;39;1 generation (B2), 81/85
+Audi;3020;30201;C3;1988;1991;4;15;C3
+Audi;3020;30202;C3 (2. nesil);1983;1991;7;30;2 generation (C3), 44/44Q
+Audi;3021;30211;B9;2016;;2;4;B9
+Audi;3021;30212;B8/8K;2009;2015;1;8;B8/8K
+Audi;3021;30213;B7/8E;2005;2008;1;6;B7/8E
+Audi;3021;30214;B6/8H;2003;2004;1;6;B6/8H
+Audi;3021;30215;B5/8D;1997;2001;1;2;B5/8D
+Audi;3021;30216;4A/C4;1991;1994;2;6;4A/C4
+Audi;3022;30221;C8;2019;;2;3;C8
+Audi;3022;30222;C7;2012;2018;2;4;C7
+Audi;3022;30223;C6;2006;2011;1;4;C6
+Audi;3022;30224;C5;1999;2004;1;6;C5
+Audi;3022;30225;C4;1994;1997;3;9;C4
+Audi;3023;30231;8Y (4. nesil);2020;;1;2;4 generation (8Y)
+Audi;3023;30232;8V;2013;2019;2;14;8V
+Audi;3023;30233;8P/8PA;2008;2012;1;4;8P/8PA
+Audi;3023;30234;8P;2006;2008;1;1;8P
+Audi;3023;30235;8L;1999;2003;2;2;8L
+Audi;3024;30241;89/B3;1987;1991;6;9;89/B3
+Audi;3024;30242;B2 (1. nesil);1984;1986;5;10;1 generation (B2)
+Audi;3025;30251;F5;2016;;2;6;F5
+Audi;3025;30252;8T;2008;2016;2;7;8T
+Audi;3026;30261;D5 (4. nesil);2019;;1;1;4 generation (D5)
+Audi;3026;30262;D4;2012;2018;2;3;D4
+Audi;3026;30263;D3;2005;2011;1;2;D3
+Audi;3026;30264;D2;1996;2002;2;4;D2
+Audi;3027;30271;4B/C5;2000;2005;4;6;4B/C5
+Audi;3028;30281;8Z;1999;2005;5;5;8Z
+Audi;3029;30291;8G7/B4;1992;2001;5;5;8G7/B4
+Audi;3030;30301;85;1980;1991;3;4;85
+Audi;3031;30311;FY (2. nesil);2017;;2;2;2 generation, 2 generation (FY)
+Audi;3031;30312;8R;2012;2017;2;2;8R
+Audi;3032;30321;4M;2016;;2;3;4M
+Audi;3033;30331;1. nesil;2018;;1;2;1 generation
+Audi;3034;30341;8X;2014;2020;1;2;8X
+Audi;3035;30351;4G;2012;2020;2;2;4G
+Audi;3036;30361;1. nesil;2018;;1;2;1 generation
+Audi;3037;30371;4M;2019;;2;2;4M
+Audi;3038;30381;1. nesil;1988;1994;2;2;1 generation
+BMW;5022;50221;G32;2017;;7;10;G32
+BMW;5022;50222;F06/F12/F13;2010;2017;4;41;F06/F12/F13
+BMW;5022;50223;E63/E64;2003;2010;7;34;E63/E64
+BMW;5022;50224;E24;1976;1989;13;38;E24
+BMW;5023;50231;E36/7-E36/8;1997;2002;10;25;E36, E36/7-E36/8
+BMW;5023;50232;E36/7;1995;1999;4;7;E36/7
+BMW;5024;50241;G14. G15. G16 (2. nesil);2019;;2;21;1 generation (F91/F92/F93), 2 generation (G14. G15. G16), F91/F92
+BMW;5025;50251;F90 (6. nesil);2017;;2;4;6 generation (F90), F90
+BMW;5025;50252;F10;2011;2016;3;5;F10
+BMW;5025;50253;E60/E61;2004;2010;1;3;E60/E61
+BMW;5025;50254;E39;1998;2003;1;1;E39
+BMW;5025;50255;E34;1988;1995;2;3;E34
+BMW;5025;50256;E28;1984;1988;1;1;E28
+BMW;5026;50261;F06/F12/F13;2012;2018;2;12;F06/F12/F13
+BMW;5026;50262;E63/E64;2004;2010;1;3;E63/E64
+BMW;5026;50263;E24;1983;1989;2;2;E24
+BMW;5027;50271;I01;2013;2020;4;6;I01
+BMW;5028;50281;I12;2013;2020;1;3;I12
+BMW;5029;50291;E52;1999;2003;1;2;E52
+BMW;5030;50301;E30/Z;1988;1991;1;1;E30/Z
+Bentley;4004;40041;3. nesil;2008;2013;2;2;3 generation
+Bentley;4004;40042;2. nesil;1991;2002;4;18;2 generation
+Bentley;4004;40043;1. nesil;1984;1995;1;1;1 generation
+Bentley;4005;40051;2. nesil;2002;2009;4;6;2 generation
+Bentley;4005;40052;1. nesil;1998;2009;3;3;1 generation
+Bentley;4006;40061;2. nesil;2006;2011;2;2;2 generation
+Bentley;4006;40062;1. nesil;1995;2003;3;3;1 generation
+Bentley;4007;40071;2. nesil;2010;2020;2;4;2 generation
+Bentley;4007;40072;1. nesil;1984;1992;1;1;1 generation
+Bentley;4008;40081;2. nesil;2008;2011;2;2;2 generation
+Bentley;4008;40082;1. nesil;1994;1998;2;2;1 generation
+Bentley;4009;40091;2. nesil;2008;2013;2;2;2 generation
+Cadillac;7005;70051;3. nesil;2013;2020;6;9;3 generation
+Cadillac;7005;70052;2. nesil;2007;2014;6;18;2 generation
+Cadillac;7005;70053;1. nesil;2002;2007;6;10;1 generation
+Cadillac;7006;70061;1. nesil;2006;2009;6;20;1 generation
+Cadillac;7007;70071;2. nesil;2010;2017;5;7;2 generation
+Cadillac;7007;70072;1. nesil;2004;2009;2;4;1 generation
+Cadillac;7008;70081;1. nesil;2012;2020;5;10;1 generation
+Cadillac;7009;70091;5. nesil;1997;2004;2;2;5 generation
+Cadillac;7009;70092;4. nesil;1991;1997;4;4;4 generation
+Cadillac;7009;70093;3. nesil;1986;1991;4;4;3 generation
+Cadillac;7010;70101;1. nesil;2004;2011;5;9;1 generation
+Cadillac;7011;70111;2. nesil;2018;;1;1;2 generation
+Cadillac;7011;70112;1. nesil;2016;2020;5;6;1 generation
+Cadillac;7012;70121;1. nesil;2016;;4;7;1 generation
+Cadillac;7013;70131;11. nesil;1999;2006;2;2;11 generation
+Cadillac;7013;70132;10. nesil;1994;1999;3;3;10 generation
+Cadillac;7014;70141;1. nesil;1987;1996;2;2;1 generation
+Cadillac;7015;70151;1. nesil;1993;1996;2;2;1 generation
+Cadillac;7016;70161;1. nesil;2003;2009;2;2;1 generation
+Cadillac;7017;70171;1. nesil;2012;2017;2;2;1 generation
+Chevrolet;9010;90101;GMT800;1999;2007;22;1302;GMT800
+Chevrolet;9011;90111;10. nesil;2013;2020;3;3;10 generation
+Chevrolet;9011;90112;9. nesil;2006;2013;4;4;9 generation
+Chevrolet;9011;90113;8. nesil;1999;2006;3;3;8 generation
+Chevrolet;9011;90114;7. nesil;1994;1996;1;1;7 generation
+Chevrolet;9011;90115;6. nesil;1977;1985;11;49;6 generation
+Chevrolet;9011;90116;5. nesil;1971;1971;22;117;5 generation
+Chevrolet;9011;90117;4. nesil;1965;1965;19;528;4 generation
+Chevrolet;9011;90118;3. nesil;1961;0;18;392;3 generation
+Chevrolet;9011;90119;2. nesil;1959;1959;11;171;2 generation
+Chevrolet;9012;90121;3. nesil;1973;1973;19;90;3 generation
+Chevrolet;9012;90122;2. nesil;1968;1968;26;511;2 generation
+Chevrolet;9012;90123;1. nesil;1964;1964;15;395;1 generation
+Chevrolet;9013;90131;6. nesil;2006;2020;1;1;6 generation
+Chevrolet;9013;90132;5. nesil;1999;2006;6;6;5 generation
+Chevrolet;9013;90133;4. nesil;1990;1996;4;7;4 generation
+Chevrolet;9013;90134;3. nesil;1976;1990;15;56;3 generation
+Chevrolet;9013;90135;2. nesil;1971;1971;17;94;2 generation
+Chevrolet;9013;90136;1. nesil;1965;1970;21;344;1 generation
+Chevrolet;9014;90141;5. nesil;1985;1988;3;6;5 generation
+Chevrolet;9014;90142;4. nesil;1975;1978;16;126;4 generation
+Chevrolet;9014;90143;3. nesil;1968;1974;13;111;3 generation
+Chevrolet;9014;90144;2. nesil;1966;0;7;75;2 generation
+Chevrolet;9014;90145;1. nesil;1962;0;8;72;1 generation
+Chevrolet;9015;90151;K2YC (12. nesil);2014;2019;2;3;12 generation (K2YC)
+Chevrolet;9015;90152;GMT900;2007;2014;4;10;GMT900
+Chevrolet;9015;90153;GMT800 (10. nesil);2000;2006;7;24;10 generation, GMT800
+Chevrolet;9015;90154;GMT400 (9. nesil);1991;2001;9;35;9 generation, GMT400
+Chevrolet;9015;90155;8. nesil;1973;1991;26;130;8 generation
+Chevrolet;9015;90156;7. nesil;1967;1972;9;57;7 generation
+Chevrolet;9015;90157;6. nesil;1960;1966;7;24;6 generation
+Chevrolet;9015;90158;5. nesil;1955;1959;7;31;5 generation
+Chevrolet;9015;90159;4. nesil;1955;0;1;4;4 generation
+Chevrolet;9016;90161;2. nesil;1965;1969;4;68;2 generation
+Chevrolet;9016;90162;1. nesil;1960;1965;10;95;1 generation
+Chevrolet;9017;90171;9. nesil;2015;;4;6;9 generation
+Chevrolet;9017;90172;8. nesil;2011;2016;9;10;8 generation
+Chevrolet;9017;90173;5. nesil;2011;2020;3;4;5 generation
+Chevrolet;9017;90174;4. nesil;2008;2012;6;8;4 generation, 7 generation
+Chevrolet;9017;90175;3. nesil;2004;2007;6;9;3 generation
+Chevrolet;9017;90176;6. nesil;2003;2008;7;11;6 generation
+Chevrolet;9017;90177;2. nesil;1997;2003;4;4;2 generation
+Chevrolet;9017;90178;1. nesil;1978;1983;16;76;1 generation
+Chevrolet;9018;90181;6. nesil;1999;2007;6;8;6 generation
+Chevrolet;9018;90182;5. nesil;1995;1999;4;4;5 generation
+Chevrolet;9018;90183;4. nesil;1981;1988;10;26;4 generation
+Chevrolet;9018;90184;3. nesil;1978;1978;11;17;3 generation
+Chevrolet;9018;90185;2. nesil;1973;1973;14;23;2 generation
+Chevrolet;9018;90186;1. nesil;1970;1970;14;40;1 generation
+Chevrolet;9019;90191;4. nesil;2013;2020;3;3;4 generation
+Chevrolet;9019;90192;GMT900;2006;2014;3;7;GMT900
+Chevrolet;9019;90193;GMT800;1999;2007;4;8;GMT800
+Chevrolet;9019;90194;GMT400 (1. nesil);1994;1999;3;29;1 generation, GMT400
+Chevrolet;9020;90201;2. nesil;1995;2005;1;6;2 generation
+Chevrolet;9020;90202;1. nesil;1985;1994;3;25;1 generation
+Chevrolet;9021;90211;1. nesil;2003;2010;6;24;1 generation
+Chevrolet;9022;90221;5. nesil;2003;2011;4;6;5 generation
+Chevrolet;9022;90222;4. nesil;1995;2005;3;12;4 generation
+Chevrolet;9023;90231;1. nesil;2005;2011;6;12;1 generation
+Chevrolet;9024;90241;1. nesil;2010;2015;6;9;1 generation
+Chevrolet;9025;90251;2. nesil;2005;2010;2;6;2 generation
+Chevrolet;9025;90252;1. nesil;2004;2005;2;2;1 generation
+Chevrolet;9026;90261;1. nesil;2004;2008;4;6;1 generation
+Chevrolet;9027;90271;1. nesil;1996;2006;3;4;1 generation
+Chevrolet;9028;90281;1. nesil;1999;2004;2;3;1 generation
+Chevrolet;9029;90291;1. nesil;2006;2012;2;3;1 generation
+Chevrolet;9030;90301;1. nesil;2004;2006;1;2;1 generation
+Chevrolet;9031;90311;1. nesil;2011;2015;1;1;1 generation
+Chrysler;10004;100041;5. nesil;2007;2020;3;6;5 generation
+Chrysler;10004;100042;3. nesil;1995;2001;5;19;3 generation
+Chrysler;10004;100043;2. nesil;1990;1995;3;20;2 generation
+Chrysler;10004;100044;1. nesil;1988;1990;3;7;1 generation
+Chrysler;10005;100051;3. nesil;2007;2010;5;13;3 generation
+Chrysler;10005;100052;2. nesil;2001;2006;5;11;2 generation
+Chrysler;10005;100053;1. nesil;1995;2000;4;4;1 generation
+Chrysler;10006;100061;2. nesil;1999;2005;2;3;2 generation
+Chrysler;10006;100062;1. nesil;1994;1999;4;8;1 generation
+Chrysler;10007;100071;11. nesil;1994;1996;1;2;11 generation, 14 generation
+Chrysler;10007;100072;10. nesil;1988;1993;3;5;10 generation, 13 generation
+Chrysler;10008;100081;1. nesil;2003;2007;2;6;1 generation
+Citroën;11014;110141;2. nesil;2008;2017;15;42;2 generation
+Citroën;11014;110142;1. nesil;2001;2008;13;54;1 generation
+Citroën;11015;110151;X2;1998;2001;10;22;X2
+Citroën;11015;110152;X1 (1. nesil);1992;2001;17;74;1 generation, X1
+Citroën;11016;110161;2. nesil;2013;2018;7;16;2 generation
+Citroën;11016;110162;1. nesil;2006;2013;12;46;1 generation
+Citroën;11017;110171;1. nesil;1997;2004;22;55;1 generation
+Citroën;11018;110181;Y4 (2. nesil);1994;2000;8;35;2 generation, Y4
+Citroën;11018;110182;Y3;1989;1994;8;13;Y3
+Citroën;11019;110191;1. nesil;2002;2014;12;30;1 generation
+Citroën;11019;110192;2. nesil;2002;2012;10;14;2 generation
+Citroën;11020;110201;1. nesil;1991;1997;12;28;1 generation
+Citroën;11021;110211;2. nesil;1996;2004;8;16;2 generation
+Citroën;11021;110212;1. nesil;1996;1999;6;6;1 generation
+Citroën;11022;110221;1. nesil;2003;2009;14;19;1 generation
+Citroën;11023;110231;1. nesil;1982;1994;12;16;1 generation
+Citroën;11024;110241;1. nesil;1999;2010;2;14;1 generation
+Citroën;11025;110251;1. nesil;2010;2015;4;13;1 generation
+Citroën;11026;110261;1. nesil;1986;1998;11;12;1 generation
+Citroën;11027;110271;1. nesil;1994;2002;8;12;1 generation
+Citroën;11028;110281;2. nesil;1983;1995;7;10;2 generation
+Citroën;11029;110291;1. nesil;2008;2016;5;9;1 generation
+Citroën;11030;110301;1. nesil;2012;2017;4;9;1 generation
+Citroën;11031;110311;1. nesil;2004;2012;7;9;1 generation
+Citroën;11032;110321;1. nesil;2018;;6;8;1 generation
+Citroën;11033;110331;1. nesil;2017;;2;6;1 generation
+Citroën;11034;110341;1. nesil;2007;2013;2;5;1 generation
+Citroën;11035;110351;1. nesil;2018;;3;5;1 generation
+Citroën;11036;110361;1. nesil;2012;2015;4;5;1 generation
+Citroën;11037;110371;1. nesil;2010;2016;4;4;1 generation
+Daewoo;14006;140061;Premiere (1. nesil);2002;2020;8;34;1 generation, Premiere
+Daewoo;14007;140071;1. nesil;1994;2016;4;26;1 generation
+Daewoo;14008;140081;1. nesil;2002;2020;4;15;1 generation
+Daewoo;14009;140091;1. nesil;2000;2005;4;9;1 generation
+Daihatsu;15004;150041;4. nesil;1993;2000;9;43;4 generation
+Daihatsu;15005;150051;Latte;2004;2009;2;2;Latte
+Daihatsu;15005;150052;L900;1998;2002;3;9;L900
+Daihatsu;15005;150053;Gran Move;1996;1999;3;3;Gran Move
+Daihatsu;15006;150061;1. nesil;2000;2005;3;8;1 generation
+Daihatsu;15007;150071;1. nesil;2006;2012;2;5;1 generation
+Daihatsu;15008;150081;1. nesil;1989;1999;1;4;1 generation
+Daihatsu;15009;150091;1. nesil;1996;2002;2;4;1 generation
+Daihatsu;15010;150101;1. nesil;2002;2012;2;2;1 generation
+Daihatsu;15011;150111;1. nesil;2006;2009;1;2;1 generation
+Dodge;16006;160061;5. nesil;2007;2020;4;6;5 generation
+Dodge;16006;160062;4. nesil;2000;2007;4;7;4 generation
+Dodge;16006;160063;3. nesil;1995;2000;4;6;3 generation
+Dodge;16006;160064;2. nesil;1990;1995;4;5;2 generation
+Dodge;16007;160071;1. nesil;2006;2013;8;15;1 generation
+Dodge;16008;160081;2. nesil;2007;2014;6;8;2 generation
+Dodge;16008;160082;1. nesil;1994;2000;3;4;1 generation
+Dodge;16009;160091;1. nesil;2003;2008;5;10;1 generation
+Dodge;16010;160101;1. nesil;2007;2010;4;10;1 generation
+Dodge;16011;160111;4. nesil;2008;2010;1;2;4 generation
+Dodge;16011;160112;3. nesil;2003;2007;3;3;3 generation
+Dodge;16011;160113;2. nesil;1996;2002;2;3;2 generation
+Dodge;16011;160114;1. nesil;1992;1996;1;1;1 generation
+Dodge;16012;160121;1. nesil;2012;2016;3;6;1 generation
+Ferrari;18008;180081;1. nesil;1994;1999;2;9;1 generation
+Ferrari;18009;180091;1. nesil;2004;2009;2;7;1 generation
+Ferrari;18010;180101;1. nesil;2009;2015;2;5;1 generation
+Ferrari;18011;180111;1. nesil;1999;2004;2;4;1 generation
+Ferrari;18012;180121;1. nesil;2016;;2;4;1 generation
+Ferrari;18013;180131;1. nesil;2006;2012;2;4;1 generation
+Ferrari;18014;180141;2. nesil;2014;2017;1;1;2 generation
+Ferrari;18014;180142;1. nesil;2008;2017;3;3;1 generation
+Ferrari;18015;180151;1. nesil;2016;;2;4;1 generation
+Ferrari;18016;180161;1. nesil;2004;2011;1;2;1 generation
+Ferrari;18017;180171;1. nesil;2004;2011;1;2;1 generation
+Ferrari;18018;180181;1. nesil;2017;;1;2;1 generation
+Ferrari;18019;180191;1. nesil;2011;2016;1;2;1 generation
+Fiat;19021;190211;1. nesil;2001;2010;11;31;1 generation
+Fiat;19022;190221;2. nesil;2002;2010;4;4;2 generation
+Fiat;19022;190222;1. nesil;1994;2002;8;11;1 generation
+Fiat;19023;190231;2. nesil;2005;2011;1;1;2 generation
+Fiat;19023;190232;1. nesil;1985;1996;8;10;1 generation
+Fiat;19024;190241;2. nesil;2005;2010;3;3;2 generation
+Fiat;19024;190242;1. nesil;1999;2010;6;8;1 generation
+Fiat;19025;190251;345;2011;2020;4;9;345
+Fiat;19026;190261;1. nesil;2003;2020;6;6;1 generation
+Fiat;19027;190271;1. nesil;2008;2020;2;6;1 generation
+Fiat;19028;190281;1. nesil;2005;2012;4;6;1 generation
+Fiat;19029;190291;1. nesil;1995;2001;5;5;1 generation
+Fiat;19030;190301;1. nesil;1993;2000;5;5;1 generation
+Fiat;19031;190311;1. nesil;1972;1977;1;4;1 generation
+Fiat;19032;190321;1. nesil;1991;1998;3;3;1 generation
+Fiat;19033;190331;1. nesil;1998;2010;2;3;1 generation
+Fiat;19034;190341;1. nesil;1995;2005;1;2;1 generation
+Ford;20021;200211;6. nesil;1995;2000;9;37;6 generation
+Ford;20021;200212;5. nesil;1990;2000;14;98;5 generation
+Ford;20021;200213;4. nesil;1986;1995;24;73;4 generation
+Ford;20021;200214;3. nesil;1980;1986;15;64;3 generation
+Ford;20021;200215;2. nesil;1974;1981;21;66;2 generation
+Ford;20021;200216;1. nesil;1968;1974;12;44;1 generation
+Ford;20022;200221;2. nesil;1994;1998;8;30;2 generation
+Ford;20022;200222;1. nesil;1985;1994;16;79;1 generation
+Ford;20023;200231;1. nesil;1982;1993;20;99;1 generation
+Ford;20024;200241;3. nesil;2012;2020;6;10;3 generation
+Ford;20024;200242;2. nesil;2007;2012;6;14;2 generation
+Ford;20024;200243;ZC (1. nesil);2000;2012;9;20;1 generation, ZC, ZD
+Ford;20025;200251;6. nesil;2009;2020;4;6;6 generation
+Ford;20025;200252;5. nesil;2008;2009;1;2;5 generation
+Ford;20025;200253;4. nesil;2000;2007;3;6;4 generation
+Ford;20025;200254;3. nesil;1996;1999;3;5;3 generation
+Ford;20025;200255;2. nesil;1991;1995;3;6;2 generation
+Ford;20025;200256;1. nesil;1986;1991;5;11;1 generation
+Ford;20026;200261;12. nesil;2009;2014;2;35;12 generation
+Ford;20027;200271;11. nesil;2000;2005;2;2;11 generation
+Ford;20027;200272;10. nesil;1989;1997;5;9;10 generation
+Ford;20027;200273;9. nesil;1983;1988;11;16;9 generation
+Ford;20028;200281;2. nesil;2015;;9;14;2 generation
+Ford;20028;200282;1. nesil;2006;2015;2;3;1 generation
+Ford;20029;200291;1. nesil;2002;2012;5;17;1 generation
+Ford;20030;200301;2. nesil;1993;1998;2;2;2 generation
+Ford;20030;200302;1. nesil;1988;1993;3;11;1 generation
+Ford;20031;200311;2. nesil;2000;2007;4;4;2 generation
+Ford;20031;200312;1. nesil;1993;1998;5;8;1 generation
+Ford;20032;200321;2. nesil;2006;2013;3;3;2 generation
+Ford;20032;200322;1. nesil;2000;2006;7;7;1 generation
+Ford;20033;200331;5. nesil;1992;1998;3;8;5 generation
+Ford;20034;200341;2. nesil;1999;2007;3;4;2 generation
+Ford;20034;200342;1. nesil;1990;1999;2;2;1 generation
+Ford;20035;200351;9. nesil;1998;2002;3;3;9 generation
+Ford;20036;200361;2. nesil;2017;;1;1;2 generation
+Ford;20036;200362;1. nesil;2004;2006;2;2;1 generation
+Ford;20037;200371;2. nesil;2006;2009;1;2;2 generation
+Genesis;68006;680061;1. nesil;2016;;4;10;1 generation
+Honda;21010;210101;4. nesil;2001;2006;3;6;4 generation
+Honda;21010;210102;3. nesil;1993;2001;7;29;3 generation
+Honda;21010;210103;2. nesil;1989;1993;4;19;2 generation
+Honda;21010;210104;1. nesil;1985;1989;8;26;1 generation
+Honda;21011;210111;5. nesil;2013;2020;3;4;5 generation
+Honda;21011;210112;4. nesil;2008;2020;5;12;4 generation
+Honda;21011;210113;3. nesil;2003;2010;4;7;3 generation
+Honda;21011;210114;2. nesil;1998;2004;4;10;2 generation
+Honda;21011;210115;1. nesil;1994;1999;3;5;1 generation
+Honda;21012;210121;5. nesil;1996;2001;7;16;5 generation
+Honda;21012;210122;4. nesil;1991;1996;6;15;4 generation
+Honda;21013;210131;2. nesil;2006;2014;2;10;2 generation
+Honda;21013;210132;1. nesil;2000;2006;5;15;1 generation
+Honda;21014;210141;1. nesil;1996;2001;3;23;1 generation
+Honda;21015;210151;4. nesil;2004;2010;5;5;4 generation
+Honda;21015;210152;3. nesil;1996;2004;3;5;3 generation
+Honda;21015;210153;2. nesil;1990;1996;3;7;2 generation
+Honda;21015;210154;1. nesil;1985;1991;3;3;1 generation
+Honda;21016;210161;AP2;2004;2009;7;14;AP2
+Honda;21016;210162;AP1;1999;2003;5;5;AP1
+Honda;21017;210171;1. nesil;2003;2010;2;16;1 generation
+Honda;21018;210181;1. nesil;2010;2019;2;9;1 generation
+Honda;21019;210191;3. nesil;2015;;1;2;3 generation
+Honda;21019;210192;2. nesil;2008;2015;3;4;2 generation
+Honda;21019;210193;1. nesil;2002;2008;2;3;1 generation
+Honda;21020;210201;3. nesil;2018;;1;1;3 generation
+Honda;21020;210202;2. nesil;2009;2015;2;3;2 generation
+Honda;21020;210203;1. nesil;1999;2006;2;2;1 generation
+Honda;21021;210211;1. nesil;2004;2009;4;5;1 generation
+Honda;21022;210221;3. nesil;1992;1999;1;1;3 generation
+Honda;21022;210222;2. nesil;1987;1992;1;1;2 generation
+Honda;21022;210223;1. nesil;1983;1987;1;1;1 generation
+Honda;21023;210231;1. nesil;1994;2000;2;2;1 generation
+Hyundai;22017;220171;LF (8. nesil);2014;2020;9;14;8 generation, LF
+Hyundai;22017;220172;YF;2009;2015;7;10;YF
+Hyundai;22017;220173;NF;2005;2010;14;24;NF
+Hyundai;22017;220174;EF New (4. nesil);2001;2013;10;21;4 generation, EF New
+Hyundai;22017;220175;EF;1998;2001;6;12;EF
+Hyundai;22017;220176;3. nesil;1996;1998;8;14;3 generation
+Hyundai;22017;220177;Y3;1993;1998;12;16;Y3
+Hyundai;22017;220178;Y2;1987;1993;10;18;Y2
+Hyundai;22018;220181;2. nesil;1998;2003;4;16;2 generation
+Hyundai;22018;220182;1. nesil;1991;1997;5;30;1 generation
+Hyundai;22019;220191;HG;2011;2020;2;2;HG
+Hyundai;22019;220192;TG;2005;2011;8;8;TG
+Hyundai;22019;220193;XG;1999;2005;8;11;XG
+Hyundai;22019;220194;LX;1992;1998;6;6;LX
+Hyundai;22019;220195;L;1986;1992;3;5;L
+Hyundai;22020;220201;2. nesil;2013;2017;2;3;2 generation
+Hyundai;22020;220202;1. nesil;2008;2016;15;26;1 generation
+Hyundai;22021;220211;VF;2011;2020;8;29;VF
+Hyundai;22022;220221;GK F/L2;2007;2009;2;6;GK F/L2
+Hyundai;22022;220222;GK F/L;2005;2007;2;4;GK F/L
+Hyundai;22022;220223;GK;2001;2005;4;7;GK
+Hyundai;22022;220224;RD;1996;2001;3;7;RD
+Hyundai;22023;220231;2. nesil;1982;1990;4;7;2 generation
+Hyundai;22023;220232;1. nesil;1974;1990;7;15;1 generation
+Hyundai;22024;220241;2. nesil;2004;2008;2;4;2 generation
+Hyundai;22024;220242;1. nesil;1997;2003;5;15;1 generation
+Hyundai;22025;220251;1. nesil;2010;2020;6;19;1 generation
+Hyundai;22026;220261;1. nesil;2001;2007;6;19;1 generation
+Hyundai;22027;220271;Grand StareX (1. nesil);2015;;3;10;Grand StareX 1 generation
+Hyundai;22027;220272;1. nesil;2007;2015;3;7;1 generation
+Hyundai;22028;220281;1. nesil;2001;2010;5;16;1 generation
+Hyundai;22029;220291;1. nesil;2000;2007;5;10;1 generation
+Hyundai;22030;220301;1. nesil;2006;2012;4;8;1 generation
+Hyundai;22031;220311;1. nesil;2011;2016;3;6;1 generation
+Hyundai;22032;220321;1. nesil;2008;2013;3;4;1 generation
+Hyundai;22033;220331;AE;2016;;2;3;AE
+Infiniti;23005;230051;CV37 (2. nesil);2016;;1;9;2 generation, CV37
+Infiniti;23005;230052;CV36;2013;2015;1;2;CV36
+Infiniti;23006;230061;1. nesil;2016;;2;2;1 generation
+Isuzu;24002;240021;1. nesil;1992;1999;2;30;1 generation
+Isuzu;24002;240022;2. nesil;1991;2003;8;10;2 generation
+Jaguar;25007;250071;X351 (4. nesil);2015;;5;5;4 generation (X351)
+Jaguar;25007;250072;X351;2009;2020;10;28;X351
+Jaguar;25007;250073;X358;2007;2009;3;4;X358
+Jaguar;25007;250074;X350;2003;2007;5;7;X350
+Jaguar;25007;250075;X308 (2. nesil);1997;2003;5;7;X308, X308 (2 generation 1997-2003)
+Jaguar;25007;250076;X300;1994;1997;4;8;X300
+Jaguar;25008;250081;1. nesil;2001;2009;11;36;1 generation
+Jaguar;25009;250091;X150 (2. nesil);2005;2014;4;14;2 generation, X150
+Jaguar;25009;250092;X100 (1. nesil);1996;2006;5;14;1 generation, X100
+Jaguar;25010;250101;1. nesil;1999;2008;6;14;1 generation
+Jaguar;25011;250111;IV (X351;2013;;2;3;IV (X351)
+Jaguar;25011;250112;III (X358;2007;2010;1;1;III (X358)
+Jaguar;25011;250113;III (X350;2003;2007;1;1;III (X350)
+Jaguar;25011;250114;II (X308;1997;2003;2;2;II (X308)
+Jaguar;25011;250115;II (X300;1994;1997;1;2;II (X300)
+Jaguar;25012;250121;2. nesil;2006;2014;3;4;2 generation
+Jaguar;25012;250122;1. nesil;2004;2006;1;3;1 generation
+Jeep;26007;260071;1. nesil;2006;2010;8;11;1 generation
+Jeep;26008;260081;1. nesil;2007;2010;1;2;1 generation
+Kia;27015;270151;All New (3. nesil);2011;2020;2;20;3 generation, All New
+Kia;27015;270152;New (2. nesil);2005;2011;3;36;2 generation, New
+Kia;27015;270153;1. nesil;1987;2000;5;16;1 generation
+Kia;27016;270161;4. nesil;2015;;12;27;4 generation
+Kia;27016;270162;3. nesil;2010;2015;5;12;3 generation
+Kia;27016;270163;2. nesil;2005;2010;8;11;2 generation
+Kia;27016;270164;1. nesil;2000;2006;8;16;1 generation
+Kia;27017;270171;4. nesil;2013;2020;1;2;4 generation
+Kia;27017;270172;3. nesil;2006;2012;3;8;3 generation
+Kia;27017;270173;RS (1. nesil);2002;2006;4;17;1 generation (RS), 2 generation
+Kia;27017;270174;1. nesil;2000;2002;1;2;1 generation
+Kia;27018;270181;2. nesil;1998;2001;2;8;2 generation
+Kia;27018;270182;1. nesil;1996;2001;2;12;1 generation
+Kia;27019;270191;2. nesil;2006;2010;7;12;2 generation
+Kia;27019;270192;1. nesil;2001;2006;2;8;1 generation
+Kia;27020;270201;YP;2014;2020;2;2;YP
+Kia;27020;270202;VQ;2006;2010;3;6;VQ
+Kia;27020;270203;UP/GQ;1999;2006;4;10;UP/GQ
+Kia;27021;270211;2. nesil;2006;2014;5;8;2 generation
+Kia;27021;270212;1. nesil;1999;2005;5;8;1 generation
+Kia;27022;270221;2. nesil;2001;2004;2;6;2 generation
+Kia;27022;270222;1. nesil;1997;2001;2;3;1 generation
+Kia;27023;270231;1. nesil;2010;2016;3;8;1 generation
+Kia;27024;270241;1. nesil;2003;2010;4;4;1 generation
+Lada;28005;280051;1. nesil;1977;2020;8;24;1 generation
+Lada;28006;280061;1. nesil;1976;2006;3;3;1 generation
+Lamborghini;29005;290051;1. nesil;2006;2013;5;20;1 generation
+Lamborghini;29006;290061;2. nesil;1998;2001;6;7;2 generation
+Lamborghini;29006;290062;1. nesil;1993;1998;6;7;1 generation
+Lamborghini;29007;290071;2. nesil;2006;2010;2;5;2 generation
+Lamborghini;29007;290072;1. nesil;2001;2010;1;7;1 generation
+Lancia;30003;300031;1. nesil;1999;2006;13;24;1 generation
+Lancia;30004;300041;1. nesil;1994;2008;8;21;1 generation
+Lancia;30005;300051;1. nesil;2004;2012;7;19;1 generation
+Lancia;30006;300061;1. nesil;1984;1993;7;9;1 generation
+Lancia;30007;300071;1. nesil;2001;2009;6;8;1 generation
+Lancia;30008;300081;1. nesil;1976;1984;3;6;1 generation
+Lancia;30009;300091;1. nesil;1996;2003;5;5;1 generation
+Lancia;30010;300101;2. nesil;2002;2008;4;4;2 generation
+Lexus;32008;320081;XE30;2013;2020;6;9;XE30
+Lexus;32008;320082;2. nesil;2008;2010;5;10;2 generation
+Lexus;32008;320083;XE20;2005;2013;4;11;XE20
+Lexus;32008;320084;XE10;1999;2005;5;10;XE10
+Lexus;32009;320091;4. nesil;2011;2020;8;9;4 generation
+Lexus;32009;320092;3. nesil;2005;2012;8;10;3 generation
+Lexus;32009;320093;2. nesil;1997;2004;9;10;2 generation
+Lexus;32009;320094;1. nesil;1993;1997;2;2;1 generation
+Lexus;32010;320101;3. nesil;2007;2020;3;6;3 generation
+Lexus;32010;320102;2. nesil;1998;2006;2;2;2 generation
+Lexus;32010;320103;1. nesil;1996;1998;1;1;1 generation
+Lexus;32011;320111;2. nesil;2001;2011;3;4;2 generation
+Lexus;32011;320112;1. nesil;1994;2001;4;4;1 generation
+Lexus;32012;320121;1. nesil;2013;2020;4;7;1 generation
+Lexus;32013;320131;2. nesil;2009;2020;1;4;2 generation
+Lexus;32013;320132;1. nesil;2002;2009;2;2;1 generation
+Lexus;32014;320141;1. nesil;2010;2018;1;2;1 generation
+Lexus;32015;320151;1. nesil;2008;2013;1;1;1 generation
+Lexus;32016;320161;1. nesil;2016;;1;1;1 generation
+Lexus;32017;320171;1. nesil;2019;;1;1;1 generation
+Lotus;33004;330041;5. nesil;1996;1998;7;7;5 generation
+Lotus;33004;330042;4. nesil;1991;1993;1;1;4 generation
+Lotus;33004;330043;3. nesil;1981;1987;1;1;3 generation
+Lotus;33004;330044;1. nesil;1976;1978;1;1;1 generation
+Lotus;33005;330051;2. nesil;1974;1982;2;6;2 generation
+Lotus;33005;330052;1. nesil;1957;1963;2;2;1 generation
+Lotus;33006;330061;Serie 3;2012;2016;1;2;Serie 3
+Lotus;33006;330062;Serie 2;2004;2011;3;3;Serie 2
+Lotus;33007;330071;1. nesil;2008;2020;2;4;1 generation
+Lotus;33008;330081;2. nesil;1989;1996;3;3;2 generation
+Lotus;33009;330091;2. nesil;2006;2010;2;2;2 generation
+MG;38007;380071;1. nesil;2001;2005;8;16;1 generation
+MG;38008;380081;1. nesil;2001;2005;5;5;1 generation
+Maserati;34007;340071;1. nesil;2010;2016;2;2;1 generation
+Maserati;34008;340081;1. nesil;2002;2007;1;1;1 generation
+Maserati;34009;340091;1. nesil;2001;2007;1;1;1 generation
+Mazda;35010;350101;GF;1997;2002;11;51;GF
+Mazda;35010;350102;GE;1991;1997;11;44;GE
+Mazda;35010;350103;GD;1987;1996;16;127;GD
+Mazda;35010;350104;GC;1982;1987;6;25;GC
+Mazda;35011;350111;BJ;1998;2003;10;33;BJ
+Mazda;35011;350112;BA;1994;2000;10;38;BA
+Mazda;35011;350113;BG;1989;1995;7;27;BG
+Mazda;35011;350114;BF;1985;1989;2;55;BF
+Mazda;35012;350121;LY;2006;2020;2;12;LY
+Mazda;35012;350122;LW;1999;2006;12;19;LW
+Mazda;35012;350123;LV;1988;1999;9;19;LV
+Mazda;35013;350131;2. nesil;2007;2011;6;14;2 generation
+Mazda;35013;350132;1. nesil;2000;2007;9;28;1 generation
+Mazda;35014;350141;DE;2007;2014;5;14;DE
+Mazda;35014;350142;DW;1996;2007;8;26;DW, DY
+Mazda;35015;350151;CW;2010;2015;3;3;CW
+Mazda;35015;350152;CR;2005;2010;4;8;CR
+Mazda;35015;350153;CP;1999;2005;8;22;CP
+Mazda;35016;350161;1. nesil;2003;2011;9;22;1 generation
+Mazda;35017;350171;HC (4. nesil);1987;1992;5;15;4 generation, HC
+Mazda;35018;350181;1. nesil;2006;2012;5;12;1 generation
+Mazda;35019;350191;3. nesil;1996;2000;4;9;3 generation
+Mazda;35019;350192;2. nesil;1990;1996;2;2;2 generation
+Mazda;35020;350201;2. nesil;2016;;2;4;2 generation
+Mazda;35020;350202;1. nesil;2007;2015;3;7;1 generation
+Mazda;35021;350211;1. nesil;1993;2002;7;11;1 generation
+Mazda;35022;350221;FD;1991;2000;3;5;FD
+Mazda;35023;350231;1. nesil;1991;1998;4;4;1 generation
+Mercedes-Benz;37024;370241;W639;2003;2015;11;93;W639
+Mercedes-Benz;37025;370251;W251;2005;2017;12;61;W251
+Mercedes-Benz;37026;370261;W414;2001;2005;5;8;W414
+Mercedes-Benz;37027;370271;C197/R197;2010;2014;2;4;C197/R197
+Mercedes-Benz;37028;370281;1. nesil;2018;;1;1;1 generation
+Mini;39006;390061;R61 (1. nesil);2012;2017;4;13;1 generation, R61
+Mitsubishi;40009;400091;9. nesil;2003;2013;5;11;9 generation
+Mitsubishi;40009;400092;8. nesil;1996;2006;15;49;8 generation
+Mitsubishi;40009;400093;7. nesil;1992;1998;13;58;7 generation
+Mitsubishi;40009;400094;6. nesil;1987;1993;17;37;6 generation
+Mitsubishi;40009;400095;5. nesil;1984;1988;5;7;5 generation
+Mitsubishi;40009;400096;4. nesil;1980;1984;4;11;4 generation
+Mitsubishi;40009;400097;3. nesil;1976;1984;11;12;3 generation
+Mitsubishi;40009;400098;1. nesil;1969;1975;7;14;1 generation
+Mitsubishi;40010;400101;4. nesil;2006;2020;4;14;4 generation
+Mitsubishi;40010;400102;3. nesil;1999;2006;8;45;3 generation
+Mitsubishi;40010;400103;2. nesil;1991;1999;6;40;2 generation
+Mitsubishi;40010;400104;1. nesil;1982;1991;9;28;1 generation
+Mitsubishi;40011;400111;6. nesil;2012;2020;3;9;6 generation
+Mitsubishi;40011;400112;5. nesil;1995;2002;6;29;5 generation
+Mitsubishi;40011;400113;3. nesil;1987;1992;10;40;3 generation
+Mitsubishi;40011;400114;1. nesil;1978;1983;4;15;1 generation
+Mitsubishi;40012;400121;4G;2006;2011;2;20;4G
+Mitsubishi;40012;400122;3G;2000;2005;3;12;3G
+Mitsubishi;40012;400123;2G;1995;1999;5;22;2G
+Mitsubishi;40012;400124;1G;1989;1994;6;24;1G
+Mitsubishi;40013;400131;1. nesil;1995;2004;12;56;1 generation
+Mitsubishi;40014;400141;X;2008;2020;3;5;X
+Mitsubishi;40014;400142;IX;2005;2007;7;11;IX
+Mitsubishi;40014;400143;VIII;2003;2005;9;11;VIII
+Mitsubishi;40014;400144;VII;2001;2003;4;5;VII
+Mitsubishi;40014;400145;VI;1998;2000;4;7;V, VI
+Mitsubishi;40014;400146;IV;1996;1998;1;1;IV
+Mitsubishi;40014;400147;II;1994;1996;2;2;II, III
+Mitsubishi;40014;400148;I;1992;1994;1;1;I
+Mitsubishi;40015;400151;3. nesil;2016;;2;6;3 generation
+Mitsubishi;40015;400152;2. nesil;2008;2016;5;10;2 generation
+Mitsubishi;40015;400153;1. nesil;1996;2008;5;13;1 generation
+Mitsubishi;40016;400161;2. nesil;1997;2002;3;7;2 generation
+Mitsubishi;40016;400162;1. nesil;1991;1997;4;15;1 generation
+Mitsubishi;40017;400171;1. nesil;1994;2007;7;12;1 generation
+Mitsubishi;40018;400181;1. nesil;1998;2006;4;11;1 generation
+Mitsubishi;40019;400191;2. nesil;1999;2002;2;4;2 generation
+Mitsubishi;40019;400192;1. nesil;1991;1999;3;5;1 generation
+Mitsubishi;40020;400201;4. nesil;1991;1996;3;6;4 generation
+Mitsubishi;40021;400211;1. nesil;2003;2011;3;4;1 generation
+Mitsubishi;40022;400221;1. nesil;2010;2016;1;1;1 generation
+Nissan;41016;410161;Classic;2009;2020;3;5;B17, Classic
+Nissan;41016;410162;N17;2006;2012;1;2;N17
+Nissan;41016;410163;N16;2000;2009;7;9;N16
+Nissan;41016;410164;B15;1998;2004;7;16;B15
+Nissan;41016;410165;B14;1994;1998;6;14;B14
+Nissan;41016;410166;N14;1990;2000;15;74;B13, N14, Y10
+Nissan;41016;410167;B12;1985;1990;20;118;B12, N13
+Nissan;41016;410168;B11;1981;1985;11;42;B11
+Nissan;41016;410169;B310;1979;1981;4;24;B310
+Nissan;41017;410171;G11;2005;2012;2;3;G11
+Nissan;41017;410172;G10;2000;2005;3;10;G10
+Nissan;41017;410173;U14;1996;2001;5;14;U14
+Nissan;41017;410174;U13;1991;1997;5;12;U13
+Nissan;41017;410175;U12;1987;1991;9;63;U12
+Nissan;41017;410176;T12/T72;1985;1992;6;13;T12/T72
+Nissan;41017;410177;U11;1983;1991;12;48;U11
+Nissan;41017;410178;910;1979;1993;7;16;910
+Nissan;41017;410179;810;1976;1979;3;12;810
+Nissan;41018;410181;D10 (3. nesil);2014;2020;4;16;3 generation (D10), 5 generation
+Nissan;41018;410182;R50;1995;2004;4;29;R50
+Nissan;41018;410183;R20 (2. nesil);1993;2006;11;62;2 generation, R20
+Nissan;41018;410184;WD21;1987;1995;6;34;WD21
+Nissan;41018;410185;1. nesil;1985;1995;6;18;1 generation
+Nissan;41019;410191;V37;2013;2020;2;3;V37
+Nissan;41019;410192;V36;2006;2014;4;11;V36
+Nissan;41019;410193;V35;2001;2007;4;10;V35
+Nissan;41019;410194;R34;1998;2002;4;17;R34
+Nissan;41019;410195;R33;1993;1998;5;12;R33
+Nissan;41019;410196;R32;1989;1994;6;14;R32
+Nissan;41019;410197;R31;1985;1989;11;19;R31
+Nissan;41019;410198;R30;1982;1985;12;25;R30
+Nissan;41019;410199;C210;1977;1981;4;9;C210
+Nissan;41020;410201;C13 (6. nesil);2014;2018;3;4;6 generation (C13)
+Nissan;41020;410202;N16;2000;2005;2;10;N16
+Nissan;41020;410203;N15;1995;2000;7;54;N15
+Nissan;41020;410204;N14;1990;1995;6;29;N14
+Nissan;41020;410205;N13;1986;1990;5;17;N13
+Nissan;41020;410206;N12;1982;1986;3;13;N12
+Nissan;41020;410207;N10;1978;1982;3;5;N10
+Nissan;41021;410211;C35;1997;2002;5;5;C35
+Nissan;41021;410212;C34;1993;1997;5;14;C34
+Nissan;41021;410213;C33;1989;1993;5;19;C33
+Nissan;41021;410214;C32;1984;1993;4;18;C32
+Nissan;41021;410215;C31;1980;1984;4;11;C31
+Nissan;41021;410216;C230;1977;1980;5;20;C230, C231
+Nissan;41021;410217;C130;1972;1977;4;12;C130
+Nissan;41021;410218;C30;1968;1972;3;4;C30
+Nissan;41022;410221;S15;1999;2002;2;4;S15
+Nissan;41022;410222;S14;1995;2000;3;12;S14, S14a
+Nissan;41022;410223;S13;1988;1994;6;24;S13
+Nissan;41022;410224;S12;1984;1988;2;8;S12
+Nissan;41022;410225;S110;1979;1985;3;9;S110
+Nissan;41022;410226;S10;1975;1979;2;4;S10
+Nissan;41022;410227;CSP311;1964;1968;1;1;CSP311
+Nissan;41023;410231;C27;2016;;1;2;C27
+Nissan;41023;410232;C26;2010;2016;2;4;C26
+Nissan;41023;410233;C25;2005;2010;4;7;C25
+Nissan;41023;410234;C24;1999;2005;4;7;C24
+Nissan;41023;410235;S23;1994;2000;4;18;S23
+Nissan;41023;410236;C23;1991;1993;9;22;C23
+Nissan;41024;410241;S20;1994;1999;2;4;S20
+Nissan;41024;410242;C22 (2. nesil);1985;1994;7;38;2 generation, C22
+Nissan;41024;410243;C120 (1. nesil);1978;1989;4;16;1 generation, C120
+Nissan;41025;410251;Y61 (5. nesil);1997;2013;8;24;5 generation, Y61
+Nissan;41025;410252;161 (4. nesil);1987;1997;5;23;161, 4 generation
+Nissan;41025;410253;160;1980;1985;4;10;160
+Nissan;41026;410261;L33;2013;2020;2;3;L33
+Nissan;41026;410262;L32;2007;2012;4;18;L32
+Nissan;41026;410263;L31;2002;2006;4;10;L31
+Nissan;41026;410264;L30;1997;2001;2;4;L30
+Nissan;41026;410265;U13;1993;1997;1;4;U13
+Nissan;41027;410271;E51;2002;2010;3;24;E51
+Nissan;41027;410272;E50;1997;2002;3;10;E50
+Nissan;41028;410281;Z52;2016;;2;3;Z52
+Nissan;41028;410282;Z51;2008;2015;6;27;Z51
+Nissan;41028;410283;Z50;2002;2008;3;3;Z50
+Nissan;41029;410291;R52;2013;2019;2;3;R52
+Nissan;41029;410292;R51;2004;2014;4;7;R51
+Nissan;41029;410293;R50;1996;2004;6;11;R50
+Nissan;41029;410294;WD21;1987;1995;3;9;WD21
+Nissan;41030;410301;A36;2015;;2;6;A36
+Nissan;41030;410302;A35;2008;2014;1;1;A35
+Nissan;41030;410303;A34;2003;2008;1;4;A34
+Nissan;41030;410304;A33;2000;2005;3;6;A33
+Nissan;41030;410305;A32;1995;2000;3;10;A32
+Nissan;41030;410306;J30;1988;1994;2;2;J30
+Nissan;41031;410311;2. nesil;2011;2020;1;8;2 generation
+Nissan;41031;410312;1. nesil;2006;2012;3;20;1 generation
+Nissan;41032;410321;M35;2001;2007;4;13;M35
+Nissan;41032;410322;WC34;1996;2001;3;11;WC34
+Nissan;41033;410331;B13 (1. nesil);1990;1996;6;19;1 generation, B13
+Nissan;41034;410341;Z32;1990;1995;2;6;Z32
+Nissan;41034;410342;Z31;1984;1989;4;12;Z31
+Nissan;41035;410351;C13;2015;2016;1;2;C13
+Nissan;41035;410352;C11;2004;2014;4;16;C11
+Nissan;41036;410361;1. nesil;2008;2013;7;17;1 generation
+Nissan;41037;410371;3. nesil;2008;2014;1;2;3 generation
+Nissan;41037;410372;2. nesil;2002;2008;2;10;2 generation
+Nissan;41037;410373;1. nesil;1998;2003;3;4;1 generation
+Nissan;41038;410381;N12;1982;1986;3;4;N12
+Nissan;41038;410382;F10;1974;1978;3;4;F10
+Nissan;41038;410383;E10;1970;1974;4;4;E10
+Nissan;41039;410391;S15;1999;2002;2;4;S15
+Nissan;41039;410392;S14;1993;2000;1;2;S14
+Nissan;41039;410393;S13;1988;1993;1;2;S13
+Nissan;41040;410401;1. nesil;2002;2014;5;8;1 generation
+Nissan;41041;410411;V10;2000;2006;6;7;V10
+Nissan;41042;410421;2. nesil;2014;2020;1;1;2 generation
+Nissan;41042;410422;1. nesil;2007;2013;1;4;1 generation
+Nissan;41043;410431;1. nesil;2008;2013;1;2;1 generation
+Opel;42014;420141;E;1984;1993;25;254;E
+Opel;42014;420142;D;1979;1984;13;123;D
+Opel;42014;420143;C;1973;1979;8;63;C
+Opel;42014;420144;B;1965;1973;7;64;B
+Opel;42014;420145;A;1962;1965;3;8;A
+Opel;42015;420151;B;1994;2003;13;52;B
+Opel;42015;420152;A;1986;1994;16;65;A
+Opel;42016;420161;C;2003;2008;14;31;C
+Opel;42017;420171;2. nesil;2008;2015;5;10;2 generation
+Opel;42017;420172;1. nesil;2000;2007;5;14;1 generation
+Opel;42018;420181;1. nesil;1990;1997;5;16;1 generation
+Opel;42019;420191;1. nesil;2006;2015;7;13;1 generation
+Opel;42020;420201;2. nesil;2004;2009;3;8;2 generation
+Opel;42020;420202;1. nesil;1994;2000;2;3;1 generation
+Opel;42021;420211;1. nesil;2015;;1;8;1 generation
+Opel;42022;420221;2. nesil;1988;1993;4;8;2 generation
+Opel;42023;420231;1. nesil;2013;2020;5;7;1 generation
+Opel;42024;420241;B;1975;1988;3;6;B
+Opel;42024;420242;A;1970;1975;1;1;A
+Opel;42025;420251;B;1975;1981;5;5;B
+Opel;42026;420261;Ampera-e;2017;;1;1;Ampera-e
+Opel;42026;420262;1. nesil;2012;2015;1;1;1 generation
+Opel;42027;420271;1. nesil;2000;2005;2;2;1 generation
+Opel;42028;420281;2. nesil;2006;2009;1;1;2 generation
+Peugeot;43019;430191;1. nesil;1993;2002;23;90;1 generation
+Peugeot;43020;430201;1. nesil;1983;1998;31;77;1 generation
+Peugeot;43021;430211;1. nesil;2001;2008;17;74;1 generation
+Peugeot;43022;430221;1. nesil;1995;2004;22;50;1 generation
+Peugeot;43023;430231;1. nesil;2004;2010;16;49;1 generation
+Peugeot;43024;430241;1. nesil;1979;1993;18;41;1 generation
+Peugeot;43025;430251;1. nesil;1987;1996;17;34;1 generation
+Peugeot;43026;430261;1. nesil;1991;2003;12;23;1 generation
+Peugeot;43027;430271;1. nesil;1989;1993;13;17;1 generation
+Peugeot;43028;430281;1. nesil;2005;2009;6;16;1 generation
+Peugeot;43029;430291;1. nesil;1989;1999;12;14;1 generation
+Peugeot;43030;430301;1. nesil;2000;2008;7;12;1 generation
+Peugeot;43031;430311;221;1994;2002;9;10;221
+Peugeot;43032;430321;1. nesil;2010;2014;4;7;1 generation
+Peugeot;43033;430331;1. nesil;2007;2012;2;6;1 generation
+Peugeot;43034;430341;1. nesil;2002;2007;5;6;1 generation
+Peugeot;43035;430351;1. nesil;2012;2017;1;2;1 generation
+Porsche;44008;440081;982;2016;;3;6;982
+Porsche;44008;440082;981;2012;2015;3;6;981
+Porsche;44008;440083;987;2004;2012;10;26;987
+Porsche;44008;440084;986;1996;2004;9;10;986
+Porsche;44009;440091;982;2016;;3;6;982
+Porsche;44009;440092;981C;2008;2016;6;20;981C, 987C
+Porsche;44009;440093;987C (1. nesil);2005;2009;3;6;1 generation (987C)
+Porsche;44010;440101;1. nesil;1992;1995;2;3;1 generation
+Porsche;44011;440111;1. nesil;1969;1976;2;2;1 generation
+Porsche;44012;440121;1. nesil;2013;2015;1;2;1 generation
+Porsche;44013;440131;GTS;1992;1995;1;1;GTS
+Renault;46022;460221;Supercinq (2. nesil);1984;2002;10;67;2 generation, Supercinq
+Renault;46022;460222;1. nesil;1972;1985;16;29;1 generation
+Renault;46023;460231;5. nesil;2015;;6;10;5 generation
+Renault;46023;460232;4. nesil;2002;2014;15;44;4 generation
+Renault;46023;460233;3. nesil;1996;2002;9;17;3 generation
+Renault;46023;460234;2. nesil;1991;1996;3;3;2 generation
+Renault;46023;460235;1. nesil;1984;1991;5;10;1 generation
+Renault;46024;460241;2. nesil;1992;2000;13;26;2 generation
+Renault;46024;460242;1. nesil;1988;1992;9;36;1 generation
+Renault;46025;460251;1. nesil;1986;1995;14;41;1 generation
+Renault;46026;460261;2. nesil;2007;2012;7;22;2 generation
+Renault;46026;460262;1. nesil;2004;2012;7;19;1 generation
+Renault;46027;460271;3. nesil;2010;2020;3;3;3 generation
+Renault;46027;460272;2. nesil;2008;2010;2;2;2 generation
+Renault;46027;460273;1. nesil;1992;2000;18;29;1 generation
+Renault;46028;460281;2. nesil;2008;2012;5;5;2 generation
+Renault;46028;460282;1. nesil;2002;2008;8;22;1 generation
+Renault;46029;460291;1. nesil;1980;1995;8;21;1 generation
+Renault;46030;460301;1. nesil;2002;2009;10;18;1 generation
+Renault;46031;460311;1. nesil;1965;1980;6;15;1 generation
+Renault;46032;460321;2. nesil;1986;1988;6;6;2 generation
+Renault;46032;460322;1. nesil;1981;1986;7;9;1 generation
+Renault;46033;460331;1. nesil;1969;1980;4;9;1 generation
+Renault;46034;460341;1. nesil;1962;1973;7;8;1 generation
+Renault;46035;460351;1. nesil;1962;1991;4;4;1 generation
+Renault;46036;460361;1. nesil;2001;2003;3;4;1 generation
+Renault;46037;460371;1. nesil;2012;2020;2;2;1 generation
+Renault;46038;460381;1. nesil;2010;2013;2;2;1 generation
+Rolls-Royce;47005;470051;4. nesil;1994;1996;1;1;4 generation
+Rolls-Royce;47005;470052;3. nesil;1992;1994;1;1;3 generation
+Rolls-Royce;47005;470053;2. nesil;1989;1993;1;1;2 generation
+Rolls-Royce;47006;470061;1. nesil;2015;;2;2;1 generation
+Rolls-Royce;47007;470071;2. nesil;2013;2020;1;2;2 generation
+Rolls-Royce;47008;470081;5. nesil;2000;2003;1;1;5 generation
+Saab;48003;480031;2. nesil;1993;1998;7;21;2 generation
+Saab;48003;480032;1. nesil;1984;1998;19;56;1 generation
+Saab;48004;480041;2. nesil;1993;1998;4;16;2 generation
+Saab;48004;480042;1. nesil;1978;1994;11;32;1 generation
+Saab;48005;480051;1. nesil;1967;1984;12;19;1 generation
+Saab;48006;480061;1. nesil;1960;1980;4;8;1 generation
+Saab;48007;480071;1. nesil;1959;1977;2;3;1 generation
+Saab;48008;480081;1. nesil;1984;1987;1;2;1 generation
+Seat;49009;490091;2. nesil;2010;2020;8;18;2 generation
+Seat;49009;490092;1. nesil;1996;2010;8;12;1 generation
+Seat;49010;490101;1. nesil;2000;2004;6;7;1 generation
+Seat;49010;490102;6H;1997;2004;6;10;6H
+Seat;49011;490111;1. nesil;2009;2012;6;14;1 generation
+Seat;49012;490121;1. nesil;2011;2020;3;10;1 generation
+Seat;49013;490131;1. nesil;1985;1993;6;6;1 generation
+Seat;49014;490141;1. nesil;1986;1993;2;2;1 generation
+Smart;51005;510051;1. nesil;2003;2006;4;7;1 generation
+SsangYong (KGM);52006;520061;1. nesil;2005;2015;4;16;1 generation
+SsangYong (KGM);52007;520071;1. nesil;2004;2007;2;4;1 generation
+Subaru;53009;530091;5. nesil;2016;;2;6;5 generation
+Subaru;53009;530092;4. nesil;2007;2011;1;1;4 generation
+Subaru;53009;530093;3 (G3X;2003;2007;3;3;3 (G3X)
+Subaru;53009;530094;MS (2. nesil);1994;2003;2;8;2 generation, MS)
+Subaru;53009;530095;1. nesil;1987;1995;3;5;1 generation
+Subaru;53009;530096;1 (KAD;1984;1994;4;38;1 (KAD)
+Subaru;53010;530101;2. nesil;2017;;3;4;2 generation
+Subaru;53010;530102;1. nesil;2011;2017;2;8;1 generation
+Subaru;53011;530111;1. nesil;1992;1997;3;3;1 generation
+Subaru;53012;530121;1. nesil;2005;2014;2;2;1 generation
+Suzuki;54009;540091;1. nesil;2001;2007;5;23;1 generation
+Suzuki;54010;540101;HA25;2009;2014;2;7;HA25
+Suzuki;54010;540102;FT (5. nesil);1997;2020;4;12;5 generation, FT
+Suzuki;54010;540103;1. nesil;1979;1984;1;2;1 generation
+Suzuki;54011;540111;SJ20;1981;1998;7;9;SJ20
+Suzuki;54012;540121;1. nesil;2008;2015;3;7;1 generation
+Suzuki;54013;540131;EL;1995;1997;2;6;EL
+Suzuki;54014;540141;FR (1. nesil);2009;2015;1;5;1 generation, FR
+Suzuki;54015;540151;1. nesil;1991;1995;1;4;1 generation
+Suzuki;54016;540161;1. nesil;2014;2020;1;2;1 generation
+Tofaş;57006;570061;1. nesil;1985;1996;1;1;1 generation
+Toyota;59023;590231;S220;2018;;3;3;S220
+Toyota;59023;590232;S210;2012;2020;4;18;S210
+Toyota;59023;590233;S200;2008;2012;6;25;S200
+Toyota;59023;590234;S180;2003;2008;4;21;S180
+Toyota;59023;590235;S170;1999;2007;5;27;S170
+Toyota;59023;590236;S150;1995;2001;7;24;S150
+Toyota;59023;590237;S140;1991;1995;5;19;S140
+Toyota;59023;590238;S130;1987;1999;16;43;S130
+Toyota;59023;590239;S110;1979;1982;3;8;S110
+Toyota;59024;590241;T210;1996;2001;7;16;T210
+Toyota;59024;590242;T190/ST200 (9. nesil);1992;1998;9;38;9 generation (T190), T190/ST200
+Toyota;59024;590243;T170/ST180 (8. nesil);1987;1993;11;68;8 generation (T170), T170/ST180
+Toyota;59024;590244;T150/ST160;1982;1987;10;36;T140, T150/ST160
+Toyota;59024;590245;T20;1960;1964;3;10;T20
+Toyota;59024;590246;T10;1957;1960;2;2;T10
+Toyota;59025;590251;T210;1996;1998;5;11;T210
+Toyota;59025;590252;T190 (1. nesil);1992;1998;15;62;1 generation, T190
+Toyota;59025;590253;T170;1988;1992;11;37;T170
+Toyota;59025;590254;T150;1984;1986;4;13;T150
+Toyota;59025;590255;A40;1977;1979;1;7;A40
+Toyota;59025;590256;A10;1970;1977;7;8;A10
+Toyota;59026;590261;7. nesil;1999;2006;4;24;7 generation
+Toyota;59026;590262;6. nesil;1993;1999;11;45;6 generation
+Toyota;59026;590263;5. nesil;1989;1993;6;12;5 generation
+Toyota;59026;590264;4. nesil;1985;1989;6;13;4 generation
+Toyota;59026;590265;3. nesil;1981;1985;6;17;3 generation
+Toyota;59026;590266;2. nesil;1978;1981;4;10;2 generation
+Toyota;59026;590267;1. nesil;1973;1977;4;4;1 generation
+Toyota;59027;590271;6. nesil;2008;2020;1;4;6 generation
+Toyota;59027;590272;5. nesil;1996;2007;7;22;5 generation
+Toyota;59027;590273;4. nesil;1992;1996;3;37;4 generation
+Toyota;59027;590274;3. nesil;1986;1992;5;60;3 generation
+Toyota;59028;590281;2. nesil;2005;2015;4;68;2 generation
+Toyota;59028;590282;1. nesil;1995;2004;3;51;1 generation
+Toyota;59029;590291;L50;1994;2000;5;38;L50
+Toyota;59029;590292;L40;1990;1994;7;32;L40
+Toyota;59029;590293;L30;1986;1990;5;21;L30
+Toyota;59029;590294;L20;1982;1989;6;26;L20
+Toyota;59030;590301;X100;1996;2001;7;18;X100
+Toyota;59030;590302;X90;1992;1996;6;43;X90
+Toyota;59030;590303;X80;1988;1992;11;36;X80
+Toyota;59031;590311;2. nesil;2007;2020;7;60;2 generation
+Toyota;59031;590312;1. nesil;2000;2006;4;22;1 generation
+Toyota;59032;590321;A90;2019;;3;3;A90
+Toyota;59032;590322;Mark IV;1993;2002;4;23;Mark IV
+Toyota;59032;590323;Mark III;1986;1992;7;36;Mark III
+Toyota;59032;590324;Mark II;1982;1986;5;9;Mark II
+Toyota;59032;590325;Mark I;1979;1981;2;4;Mark I
+Toyota;59033;590331;H200;2004;2020;2;15;H200, H300
+Toyota;59033;590332;XH20;1999;2012;6;18;XH20
+Toyota;59033;590333;XH10;1995;2005;5;14;XH10
+Toyota;59033;590334;H100;1989;2004;7;14;H100
+Toyota;59033;590335;H50 H60 H70;1982;1989;2;12;H50, H50 H60 H70
+Toyota;59034;590341;90 Series;1996;1999;3;14;90 Series
+Toyota;59034;590342;80 series;1989;1996;4;20;80 series
+Toyota;59035;590351;W30;2000;2007;1;4;W30
+Toyota;59035;590352;W20;1989;2000;7;11;W20
+Toyota;59035;590353;W10;1984;1989;6;12;W10
+Toyota;59036;590361;XR50;2007;2020;3;4;XR50
+Toyota;59036;590362;XR30/XR40;2001;2006;3;12;XR30/XR40
+Toyota;59036;590363;XR10/XR20;1990;1999;3;7;XR10/XR20
+Toyota;59037;590371;X80;1988;1991;2;3;X80
+Toyota;59037;590372;X70;1984;1988;4;6;X70
+Toyota;59037;590373;X60;1980;1984;4;6;X60
+Toyota;59037;590374;X30;1977;1980;2;6;X30
+Toyota;59038;590381;3. nesil;2013;2020;3;8;3 generation
+Toyota;59038;590382;2. nesil;2003;2013;4;7;2 generation
+Toyota;59038;590383;1. nesil;1997;2003;3;6;1 generation
+Toyota;59039;590391;2. nesil;2014;2020;2;4;2 generation
+Toyota;59039;590392;1. nesil;2005;2014;2;14;1 generation
+Toyota;59040;590401;S16;1997;2004;3;7;S16, S160
+Toyota;59040;590402;S14;1991;1997;4;10;S14, S140
+Toyota;59041;590411;L50 (2. nesil);1996;1999;2;11;2 generation, 2 generation (L50)
+Toyota;59041;590412;L40 (1. nesil);1991;1996;2;6;1 generation, 1 generation (L40)
+Toyota;59042;590421;3. nesil;2010;2020;3;6;3 generation
+Toyota;59042;590422;2. nesil;2004;2010;3;8;2 generation
+Toyota;59042;590423;1. nesil;1997;2003;2;2;1 generation
+Toyota;59043;590431;3. nesil;2018;;1;1;3 generation
+Toyota;59043;590432;GZG50 (2. nesil);1997;2020;1;3;2 generation, GZG50
+Toyota;59043;590433;VG40/45;1987;1997;1;3;VG40/45
+Toyota;59043;590434;VG40 (1. nesil);1982;1997;1;3;1 generation, VG40
+Toyota;59043;590435;VG20/30/35;1967;1982;3;5;VG20/30/35
+Toyota;59044;590441;4. nesil;2015;2018;2;2;4 generation
+Toyota;59044;590442;XX40;2012;2015;2;2;XX40
+Toyota;59044;590443;XX30;2004;2012;2;4;XX30
+Toyota;59044;590444;XX20;2000;2004;2;3;XX20
+Toyota;59044;590445;XX10;1994;1999;3;3;XX10
+Toyota;59045;590451;1. nesil;2006;2020;2;9;1 generation
+Toyota;59046;590461;1. nesil;2010;2020;2;8;1 generation
+Toyota;59047;590471;1. nesil;1995;2002;2;6;1 generation
+Toyota;59048;590481;1. nesil;2008;2020;4;6;1 generation
+Toyota;59049;590491;1. nesil;2003;2015;2;6;1 generation
+Toyota;59050;590501;1. nesil;2008;2020;5;6;1 generation
+Toyota;59051;590511;1. nesil;2008;2015;3;6;1 generation
+Toyota;59052;590521;1. nesil;1996;2001;2;3;1 generation
+Volkswagen;60025;600251;T6;2016;;9;33;T6
+Volkswagen;60025;600252;T5;2003;2015;16;39;T5
+Volkswagen;60025;600253;T4;1996;2003;9;24;T4
+Volkswagen;60025;600254;T3;1984;1992;6;17;T3
+Volkswagen;60026;600261;T6;2015;;9;22;T6
+Volkswagen;60026;600262;T5;2003;2020;12;28;T5
+Volkswagen;60026;600263;T4;1991;2003;9;37;T4
+Volkswagen;60027;600271;2. nesil;2010;2020;9;18;2 generation
+Volkswagen;60027;600272;1. nesil;1995;2010;10;37;1 generation
+Volkswagen;60028;600281;2. nesil;2006;2009;1;4;2 generation
+Volkswagen;60028;600282;1. nesil;1975;1985;8;31;1 generation
+Volkswagen;60029;600291;1. nesil;2002;2016;9;34;1 generation
+Volkswagen;60030;600301;Type 145;1970;1976;1;1;Type 145
+Volkswagen;60030;600302;Type 34;1961;1969;3;6;Type 34
+Volkswagen;60030;600303;Type 14;1955;1974;5;25;Type 14
+Volkswagen;60031;600311;3. nesil;2009;2020;2;8;3 generation
+Volkswagen;60031;600312;2. nesil;2003;2009;5;11;2 generation
+Volkswagen;60031;600313;1. nesil;1987;2011;1;11;1 generation
+Volkswagen;60032;600321;1. nesil;2006;2020;9;28;1 generation
+Volkswagen;60033;600331;1. nesil;1992;1998;12;18;1 generation
+Volkswagen;60034;600341;6X;1998;2005;9;12;6X
+Volkswagen;60035;600351;3. nesil;1995;2000;1;1;3 generation
+Volkswagen;60035;600352;2. nesil;1981;1985;4;6;2 generation
+Volkswagen;60035;600353;1. nesil;1977;1981;3;4;1 generation
+Volkswagen;60036;600361;1. nesil;1988;1995;5;9;1 generation
+Volvo;61012;610121;3. nesil;2007;2020;22;70;3 generation
+Volvo;61012;610122;2. nesil;2000;2008;13;57;2 generation
+Volvo;61012;610123;1. nesil;1997;2000;9;22;1 generation
+Volvo;61013;610131;2. nesil;2006;2020;24;74;2 generation
+Volvo;61013;610132;1. nesil;1998;2006;10;24;1 generation
+Volvo;61014;610141;2. nesil;2004;2012;13;38;2 generation
+Volvo;61014;610142;1. nesil;1996;2004;16;30;1 generation
+Volvo;61015;610151;3. nesil;2007;2020;18;35;3 generation
+Volvo;61015;610152;2. nesil;2000;2007;4;12;2 generation
+Volvo;61015;610153;1. nesil;1998;2007;1;8;1 generation
+Volvo;61016;610161;1. nesil;1992;1997;10;51;1 generation
+Volvo;61017;610171;1. nesil;1974;1993;12;45;1 generation
+Volvo;61018;610181;1. nesil;2006;2013;12;37;1 generation
+Volvo;61019;610191;1. nesil;1983;1992;12;36;1 generation
+Volvo;61020;610201;1. nesil;1990;1998;10;34;1 generation
+Volvo;61021;610211;2. nesil;2005;2013;3;4;2 generation
+Volvo;61021;610212;1. nesil;1997;2005;8;26;1 generation
+Volvo;61022;610221;1. nesil;1997;2000;9;21;1 generation
+Volvo;61023;610231;1. nesil;1986;1995;6;14;1 generation
+Volvo;61024;610241;1. nesil;1990;1996;4;12;1 generation
+Volvo;61025;610251;1. nesil;1988;1996;10;10;1 generation
+Volvo;61026;610261;1. nesil;1988;1996;9;9;1 generation
+Volvo;61027;610271;1. nesil;2003;2011;8;8;1 generation
+Volvo;61028;610281;1. nesil;1985;1990;2;2;1 generation

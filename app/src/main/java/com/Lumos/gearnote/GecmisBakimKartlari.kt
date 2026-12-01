@@ -27,8 +27,11 @@ class GecmisBakimKartlari(private val kayitlar: List<GecmisBakim>) :
 
     override fun onBindViewHolder(holder: GecmisKarti, position: Int) {
         val kayit = kayitlar[position]
-        holder.tvIslem.text = "✓ ${kayit.islem}"
-        holder.tvTarihKm.text = "${kayit.tarih.format(tarihBicimi)} • ${kayit.km.binlikNokta()} km"
+        // "✓ Fren balatası" + "Kontrol edildi • 12.03.2026 • 145.000 km"
+        val (kalem, kontrol) = islemiAyir(kayit.islem)
+        holder.tvIslem.text = "✓ $kalem"
+        val durum = if (kontrol) "Kontrol edildi" else "Değiştirildi"
+        holder.tvTarihKm.text = "$durum • ${kayit.tarih.format(tarihBicimi)} • ${kayit.km.binlikNokta()} km"
 
         // "Yetkili Servis • 2.500 ₺" — ikisi de boşsa satır gizlenir
         val servisTutar = listOfNotNull(

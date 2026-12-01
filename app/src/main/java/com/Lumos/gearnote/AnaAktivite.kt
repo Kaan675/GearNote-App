@@ -6,7 +6,6 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -30,8 +29,11 @@ class AnaAktivite : AppCompatActivity() {
     private lateinit var menuKitapciklar: TextView
     private lateinit var menuAyarlar: TextView
     private lateinit var menuAracEkle: TextView
+    private lateinit var menuVeriKaynaklari: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Kayıtlı görünüm (koyu / açık / sistem) ekran çizilmeden önce uygulanır
+        Gorunum.uygula(this)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.ana_aktivite)
@@ -67,6 +69,16 @@ class AnaAktivite : AppCompatActivity() {
             } catch (e: Exception) {
                 Log.e("GearNote", "Katalog yüklenemedi", e)
             }
+            // Genel kontrol listesi değişince (GenelBakimlar.SURUM) daha önce eklenmiş araçlara eksikler bir kez eklenir
+            try {
+                val ayarlar = getSharedPreferences("bakim", MODE_PRIVATE)
+                if (ayarlar.getInt("genel_kontrol_surumu", 0) < GenelBakimlar.SURUM) {
+                    BakimHesaplayici.genelOnerileriTamamla(Veritabani.getir(applicationContext))
+                    ayarlar.edit().putInt("genel_kontrol_surumu", GenelBakimlar.SURUM).apply()
+                }
+            } catch (e: Exception) {
+                Log.e("GearNote", "Genel öneriler eklenemedi", e)
+            }
         }
 
         // Garajda araç varsa uygulama doğrudan Garajım ile açılsın (sadece ilk açılışta, döndürmede değil)
@@ -100,6 +112,7 @@ class AnaAktivite : AppCompatActivity() {
         menuKitapciklar = findViewById(R.id.menuKitapciklar)
         menuAyarlar = findViewById(R.id.menuAyarlar)
         menuAracEkle = findViewById(R.id.menuAracEkle)
+        menuVeriKaynaklari = findViewById(R.id.menuVeriKaynaklari)
 
         findViewById<ImageButton>(R.id.btnMenu).setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.START)
@@ -107,12 +120,17 @@ class AnaAktivite : AppCompatActivity() {
         findViewById<ImageButton>(R.id.btnMenuKapat).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
         }
+        // Geri oku: telefonun geri tuşuyla aynı işi yapar
+        findViewById<ImageButton>(R.id.btnGeri).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
 
         menuGarajim.setOnClickListener { menudenAc { anaEkraniDegistir(GarajEkrani()) } }
         menuYaklasanBakimlar.setOnClickListener { menudenAc { anaEkraniDegistir(YaklasanBakimlarEkrani()) } }
-        menuKitapciklar.setOnClickListener { menudenAc { yakinda("Kitapçıklar") } }
-        menuAyarlar.setOnClickListener { menudenAc { yakinda("Ayarlar") } }
+        menuKitapciklar.setOnClickListener { menudenAc { ekranAc(KitapciklarEkrani()) } }
+        menuAyarlar.setOnClickListener { menudenAc { ekranAc(AyarlarEkrani()) } }
         menuAracEkle.setOnClickListener { menudenAc { ekranAc(AracEkleEkrani()) } }
+        menuVeriKaynaklari.setOnClickListener { menudenAc { ekranAc(VeriKaynaklariEkrani()) } }
 
         // Menü açıkken geri tuşu önce menüyü kapatsın
         val menuyuKapatGeri = object : OnBackPressedCallback(false) {
@@ -130,16 +148,19 @@ class AnaAktivite : AppCompatActivity() {
         islem()
     }
 
-    private fun yakinda(ekranAdi: String) {
-        Toast.makeText(this, "$ekranAdi yakında eklenecek", Toast.LENGTH_SHORT).show()
-    }
-
     // Açık olan ekranın menü maddesini kırmızı yapar, diğerlerini normal bırakır.
+    // Geri dönülecek ekran varsa (Araç Ekle, Araç Detay, Parçalar ...) geri okunu da gösterir.
     private fun seciliMaddeyiGuncelle() {
+        findViewById<ImageButton>(R.id.btnGeri).visibility =
+            if (supportFragmentManager.backStackEntryCount > 0) View.VISIBLE else View.GONE
+
         val seciliMadde = when (val ekran = supportFragmentManager.findFragmentById(R.id.fragmentContainer)) {
             is GarajEkrani, is AracDetayEkrani, is ParcalarEkrani, is ParcaEkleEkrani -> menuGarajim
             is YaklasanBakimlarEkrani -> menuYaklasanBakimlar
             is AracEkleEkrani -> if (ekran.guncellemeModu) menuGarajim else menuAracEkle
+            is VeriKaynaklariEkrani -> menuVeriKaynaklari
+            is KitapciklarEkrani -> menuKitapciklar
+            is AyarlarEkrani -> menuAyarlar
             else -> null
         }
         val normalYazi = ContextCompat.getColor(this, R.color.gn_yazi)
@@ -149,7 +170,7 @@ class AnaAktivite : AppCompatActivity() {
             theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true)
         }.resourceId
 
-        for (madde in listOf(menuGarajim, menuYaklasanBakimlar, menuKitapciklar, menuAyarlar, menuAracEkle)) {
+        for (madde in listOf(menuGarajim, menuYaklasanBakimlar, menuKitapciklar, menuAyarlar, menuAracEkle, menuVeriKaynaklari)) {
             if (madde == seciliMadde) {
                 madde.setBackgroundResource(R.drawable.menu_secili)
                 madde.setTextColor(seciliYazi)

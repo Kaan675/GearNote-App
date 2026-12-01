@@ -1,0 +1,621 @@
+Marka;Model;Kasa id;Kasa;Bijon;Merkez delik (mm);Fabrika jantı;ANKUSI satırı
+BMW;3 Serisi;50031;G20 (7. nesil);5x112;66.6;ön 18x7.5J · arka 18x8.5J, 18x8.0J ET34;11
+Honda;Civic;210011;11. nesil (FE);5x114.3 / 5x120;64.1;18x8.0J ET45, 19x9.5J ET60;2
+Nissan;GT-R;410081;R35;5x114.3;66.1;ön 20x9.5J · arka 20x10.5J, F 20x9.5J ET45 / R 20x10.5J ET25, ön 20x10.0J · arka 20x10.5J;21
+Peugeot;3008;430111;2. nesil (P84);5x108;65.1;19x7.5J ET44;2
+Skoda;Octavia;500031;4. nesil (NX);5x112;57.1;19x7.5J ET46, 18x7.5J ET48, 18x7.5J ET46;9
+Skoda;Octavia;500032;3. nesil (5E);5x112;57.1;18x7.5J ET51, 19x7.5J ET41, 19x7.5J ET51;6
+Toyota;Hilux;590011;8. nesil (AN120/AN130);6x139.7;106.1;"17x7.5J (265/65R17); 18x7.5J (265/60R18) ET30, 18x7.5J F/R ET30, 17x7.5J ET30";29
+Toyota;Corolla;590021;12. nesil (E210);5x114.3 / 5x100;60.1;16x7J (205/55R16) ET40, 16x6.5J ET40, 16x7.0J ET40;15
+Toyota;Corolla;590022;11. nesil (E170/E180);5x100 / 5x114.3;54.1;16x6.5J ET39, 16x6.5J ET40;3
+Toyota;C-HR;590041;2. nesil (AX20);5x114.3;60.1;18x7.5J ET40;1
+Toyota;C-HR;590042;1. nesil (AX10);5x114.3;60.1;17x7.0J ET45, 19x7.5J ET45;5
+Volkswagen;Polo;600011;Mk6 (AW);5x100;57.1;15x6J ET43, 15x5.5J ET40;9
+Volkswagen;Golf;600021;Mk8 (CD);5x112;57.1;16x7J ET48, 18x7.5J ET51, 19x8J ET51;9
+Volkswagen;Golf;600022;Mk7 (5G);5x112;57.1;16x7J ET48;1
+Volkswagen;Passat;600041;B8 (3G);5x112;57.1;16x7J ET42;9
+Chrysler;300C;100011;2. nesil;5x115;71.5;18x7.5J;1
+Chrysler;300C;100012;1. nesil;5x115;71.5;18x7.5J, 20x9J, 20x9.0J;9
+Chrysler;Pacifica;100021;2. nesil;5x127;71.5;20x7.5J, 18x7.5J;3
+Chrysler;Pacifica;100022;1. nesil;5x127;71.5;17x7.0J, 17x7J;2
+Chrysler;PT Cruiser;100031;1. nesil;5x100;57.1;15x6J, 16x6J;2
+Alfa Romeo;Giulia;10011;952;5x110;65.1;ön 19x8.5J · arka 19x10.0J, 18x8.0J, 16x7.0J;10
+Alfa Romeo;Giulia;10012;105;4x108;63.4;14x5.0J, 15x4.5J;4
+Alfa Romeo;Giulietta;10021;940;5x110;65.1;16x7.0J, 18x7.5J, 17x7.5J;6
+Alfa Romeo;Giulietta;10022;116;4x98;58.6;14x6.0J;1
+Alfa Romeo;Giulietta;10023;750/101;4x98;58.6;15x4.5J;1
+Alfa Romeo;Stelvio;10031;949;5x110;65.1;ön 20x9.0J · arka 20x10.0J, 18x8.0J, 19x8.0J;8
+Alfa Romeo;MiTo;10051;955;4x98;58.1;16x6.5J, 17x7.0J;6
+Alfa Romeo;159;10061;1. nesil;5x110;65.1;17x7.5J, 16x7.0J;5
+Alfa Romeo;147;10071;2. nesil;5x98;58.1;15x6.0J, 16x6.5J, 17x7.0J;3
+Alfa Romeo;147;10072;1. nesil;5x98;58.1;15x6.0J, 17x7.5J, 17x7.0J;4
+Citroën;C1;110011;2. nesil;4x100;54.1;15x4.5J;1
+Citroën;C1;110012;1. nesil;4x100;54.1;14x4.5J;4
+Citroën;C3;110021;3. nesil;4x108;65.1;16x6.5J;3
+Citroën;C3;110022;2. nesil;4x108;65.1;16x6.0J, 15x6.0J, 16x6.5J;6
+Citroën;C3;110023;1. nesil;4x108;65.1;15x6.0J, 16x6.0J;5
+Citroën;C3 Aircross;110031;1. nesil;4x108;65.1;17x6.5J;3
+Citroën;C4;110041;2. nesil;4x108 / 5x108;65.1;17x7.0J, 17x6.5J, 18x7.0J;9
+Citroën;C4;110042;1. nesil;4x108;65.1;16x6.5J, 17x6.5J, 15x6.0J;9
+Citroën;C5 Aircross;110061;1. nesil;5x108;65.1;18x7.5J;4
+Citroën;C-Elysée;110081;2. nesil;4x108;65.1;15x6.0J, 16x6.0J;2
+Citroën;Berlingo;110091;3. nesil;5x108;65.1;16x6.5J;1
+Citroën;Berlingo;110092;2. nesil;4x108;65.1;16x6.5J;2
+Dacia;Sandero;130011;2. nesil;4x100;60.1;15x6.0J;2
+Dacia;Sandero;130012;1. nesil;4x100;60.1;15x6.0J;1
+Dacia;Logan;130031;2. nesil;4x100;60.1;15x6.0J, 16x6.0J;5
+Dacia;Logan;130032;1. nesil;4x100;60.1;15x6.0J, 14x5.5J;7
+Daewoo;Lanos;140012;T100;4x100;56.6;12x5J;2
+Daewoo;Nubira;140021;J200;4x114.3;56.6;15x6.0J;1
+Daewoo;Matiz;140031;M250;4x100;56.6;14x4.5J;1
+Daewoo;Leganza;140041;1. nesil;5x114.3;56.6;15x6J;2
+Daihatsu;Terios;150011;2. nesil;5x114.3;66.6;16x6.0J;2
+Daihatsu;Terios;150012;1. nesil;5x114.3;66.6;15x5.5J;2
+Daihatsu;Sirion;150021;2. nesil;4x100;54.1;14x5.0J;1
+Daihatsu;Sirion;150022;1. nesil;4x100;54.1;14x5.0J;1
+Daihatsu;Cuore;150032;L251 (6. nesil);4x100;54.1;13x4.5J;1
+Daihatsu;Cuore;150034;L500;4x110;66.1;12x4.0J;1
+Dodge;Challenger;160011;3. nesil;5x115;71.5;20x8.0J, 20x9.0J ET24, 18x7.5J;24
+Dodge;Charger;160021;LD;5x115;71.5;18x7.5J, 20x8.0J ET24, 20x9.0J;17
+Dodge;Charger;160022;LX-1;5x115;71.5;18x7.5J, ön 20x9.0J · arka 20x9.5J, 18x7.5J ET24;6
+Dodge;Durango;160031;3. nesil;5x127;71.5;18x8.0J ET35, 20x8.0J ET35, 20x10.0J ET34.5;4
+Dodge;Durango;160032;2. nesil;5x139.7;77.8;17x7.5J ET25.4, 17x7.5J;4
+Dodge;Durango;160033;1. nesil;6x114.3;71.6;15x7.0J ET25.4;1
+Dodge;RAM;160041;4. nesil;5x139.7;77.8;17x7.0J ET19.05, 20x9.0J ET19.05;2
+Dodge;RAM;160042;3. nesil;5x139.7 / 8x165.1;77.8;17x7.0J ET19.05, 17x8.0J ET25, ön 22x10.0J · arka 22x10.0J;11
+Dodge;Journey;160051;1. nesil;5x127;71.5;19x7.0J ET40, 17x6.5J ET40;3
+Ferrari;SF90 Stradale;180031;1. nesil;5x114.3;67.1;ön 20x9.5J · arka 20x11.5J;1
+Ferrari;812 Superfast;180041;1. nesil;5x114.3;67.1;ön 20x10.0J · arka 20x11.5J;1
+Ferrari;F8 Tributo;180051;1. nesil;5x114.3;67.1;ön 20x9.0J · arka 20x11.0J;1
+Ferrari;Portofino;180071;1. nesil;5x114.3;67.1;ön 20x8.0J · arka 20x10.0J;2
+Fiat;500;190031;2. nesil;4x98;58.1;15x5.5J ET35, 16x6.5J;14
+Fiat;500L;190051;1. nesil;5x98;58.1;16x6.5J;1
+Ford;Fiesta;200011;7. nesil;4x108;63.4;17x7.0J, 15x6.0J, 18x7.5J;8
+Ford;Fiesta;200012;6. nesil;4x108;63.4;15x6J ET47.5, 14x5.5J ET47.5, 16x6.5J ET55.5;4
+Ford;Focus;200021;4. nesil;5x108;63.4;19x8.0J, 16x6.5J, 17x7.0J;15
+Ford;Focus;200022;3. nesil;5x108;63.4;16x6.5J, 17x7J ET50, 18x8.0J;10
+Ford;Focus;200023;2. nesil;4x108 / 5x108;63.4;15x6J ET52.5, 14x5.5J ET52.5, 17x7J ET52.5;6
+Ford;Focus;200024;1. nesil;4x108;63.4;16x6.5J ET50;1
+Ford;Mondeo;200031;5. nesil;5x108;63.4;16x6.5J, 18x8.0J;5
+Ford;Mondeo;200032;4. nesil;5x108;63.4;16x6.5J ET55;1
+Ford;Mondeo;200033;3. nesil;5x108;63.4;18x7.5J ET52.5, 17x7J ET52.5, 16x6.5J ET55;6
+Ford;Kuga;200041;2. nesil;5x108;63.4;17x7.5J, 18x7.5J;2
+Ford;EcoSport;200061;2. nesil;4x108;63.4;16x6.5J, 17x7.0J;4
+Ford;Ranger;200071;4. nesil;6x139.7;93.1;16x7.0J;1
+Ford;Mustang;200081;6. nesil;5x114.3;70.5;ön 19x9.0J · arka 19x9.5J, ön 19x10.5J · arka 19x11.0J, ön 18x8.0J · arka 18x8.5J;25
+Ford;Mustang;200082;5. nesil;5x114.3;70.5;ön 19x9.5J · arka 20x10.0J, 17x7.0J, ön 18x9.5J · arka 18x9.5J;39
+Ford;Mustang;200083;4. nesil;5x114.3;70.5;16x7.0J, 17x8.0J, ön 17x9.0J · arka 17x9.0J;16
+Aston Martin;DB11;20011;1. nesil;5x128;75.1;ön 20x9.0J · arka 20x11.0J;6
+Ford;Tourneo Custom;200151;1. nesil;5x160;65.1;16x6.5J;1
+Ford;C-Max;200161;2. nesil;5x108;63.4;17x7J ET50, 16x6.5J ET50;3
+Ford;S-Max;200171;1. nesil;5x108;63.4;17x7.5J;1
+Ford;Explorer;200191;6. nesil;5x114.3;70.5;20x8.5J, 21x9.0J, 18x8.0J;7
+Ford;Explorer;200192;5. nesil;5x114.3;63.4;18x8.0J, 20x9.0J, 20x8.5J;3
+Ford;Explorer;200193;4. nesil;5x114.3;70.5;18x7.5J ET42;1
+Ford;Ka;200201;3. nesil;4x108;63.4;14x5.5J, 15x6.0J;3
+Ford;Ka;200202;2. nesil;4x108;63.4;;1
+Aston Martin;Vantage;20031;4. nesil;5x128 / 5x114.3;75.1;ön 20x9.0J · arka 20x10.5J, ön 21x9.5J · arka 21x11.0J, ön 19x8.5J · arka 19x10.0J;20
+Aston Martin;Vantage;20032;3. nesil;5x114.3;68.1;ön 19x9.5J · arka 19x11.0J, ön 19x8.5J · arka 19x10.0J;3
+Aston Martin;DBS;20051;3. nesil;5x128;75.1;ön 21x9.0J · arka 21x10.5J;9
+Aston Martin;DBS;20052;2. nesil;5x114.3;68.1;ön 20x8.5J · arka 20x11.0J;7
+Honda;Civic;210014;8. nesil;Purpose-built racing hub / 5x114.3;64.1;18x7.5J ET60;2
+Honda;Jazz;210031;4. nesil;4x100;56.1;16x6J ET50, 16x6J ET45;7
+Honda;Jazz;210032;3. nesil;4x100;56.1;16x6J ET45;2
+Honda;Jazz;210033;2. nesil;4x100;56.1;15x5.5J ET45, 16x6J ET53;3
+Honda;HR-V;210041;2. nesil;5x114.3;64.1;17x6.5J ET50;1
+Honda;CR-V;210051;5. nesil;5x114.3 / Purpose-built racing hub;64.1;18x7.5J ET45, 18x7.5J ET40;10
+Honda;NSX;210091;2. nesil;5x114.3;64.1;16x7J (215/45R16) ET55;5
+Honda;NSX;210092;1. nesil;5x114.3;64.1;16x7J (215/45R16) ET55;8
+Hyundai;i20;220021;2. nesil;4x100 / 5x114.3;54.1;16x6J ET45, 18x7.5J ET45, 17x7J ET45;4
+Hyundai;i20;220022;IB (2. nesil);4x100;54.1;16x6J ET45;1
+Hyundai;i20;220023;PB;4x100;54.1;15x5.5J ET45;2
+Hyundai;i30;220031;PD (3. nesil);5x114.3;67.1;19x8J ET55, 17x7J ET50, 18x7.5J ET50;11
+Hyundai;i30;220032;2. nesil;5x114.3;67.1;18x7.5J ET50;1
+Hyundai;i30;220033;GD;5x114.3;67.1;17x7J ET50;1
+Hyundai;i30;220035;FD;5x114.3;67.1;16x6J ET45;1
+Hyundai;Accent;220041;RB (5. nesil);4x100;54.1;17x6.5J ET45;1
+Hyundai;Accent;220042;LC;4x100;54.1;16x6.5J ET45;1
+Hyundai;Elantra;220061;AD;5x114.3;67.1;18x7.5J ET50, 19x8J ET55, 17x7J ET45;7
+Hyundai;Elantra;220062;MD;5x114.3;67.1;17x7J ET45, 15x5.5J ET45;3
+Hyundai;Elantra;220063;HD;5x114.3;67.1;16x6.5J ET45;1
+Hyundai;Tucson;220091;4. nesil;5x114.3;67.1;19x7.5J ET45;3
+Hyundai;Tucson;220094;1. nesil;5x114.3;67.1;16x6.5J ET45;1
+Hyundai;Santa Fe;220101;DM;5x114.3;67.1;18x7.5J ET46, 19x7.5J ET45;4
+Hyundai;Getz;220131;1. nesil;4x100;54.1;14x5J ET45;1
+Hyundai;ix35;220141;1. nesil;5x114.3;67.1;17x6.5J ET51;1
+Infiniti;Q30;230011;1. nesil;5x112;66.6;18x7J;1
+Infiniti;Q50;230021;1. nesil;5x114.3;66.1;17x7.5J, 18x7.5J;2
+Infiniti;QX50;230031;2. nesil;5x114.3;66.1;19x7.5J, 20x8.5J;2
+Infiniti;QX50;230032;J50;5x114.3;66.1;18x8J;1
+Isuzu;D-Max;240011;2. nesil;6x139.7;100.1;17x7J ET33;1
+Jaguar;XE;250011;X760;5x108;63.4;F 19x8J ET46 / R 19x9J ET55, F 18x7.5J ET53 / R 18x8.5J ET55;4
+Jaguar;XF;250021;2. nesil;5x108;63.4;19x8J ET49;2
+Jaguar;XF;250022;X260;5x108;63.4;17x7.5J ET49, 18x8J ET49;2
+Jaguar;XF;250023;1. nesil;5x108;63.4;20x8.5J ET49;1
+Jaguar;F-Pace;250031;? (1. nesil);5x108;63.4;F 22x9J ET45 / R 22x10J ET40, 19x8.5J ET45, 20x8.5J ET45;4
+Jaguar;E-Pace;250041;1. nesil;5x108;63.4;18x8J ET45;1
+Jaguar;I-Pace;250051;1. nesil;5x108;63.4;20x8J ET52;1
+Jaguar;F-Type;250061;1. nesil;5x108;63.4;F 20x9J ET55 / R 20x10.5J ET38, F 19x8.5J ET55 / R 19x9.5J ET38, F 20x9J ET55 / R 20x11J ET38;9
+Jeep;Renegade;260011;1. nesil;5x110;65.1;17x7J ET40, 17x7J;14
+Jeep;Compass;260021;2. nesil;5x110;65.1;18x7J, 19x7.5J;3
+Jeep;Compass;260022;1. nesil;5x114.3;67.1;17x6.5J, 18x7J;2
+Jeep;Cherokee;260031;KL;5x110;65.1;18x7J;1
+Jeep;Cherokee;260032;KK;5x114.3;71.5;16x7J;1
+Jeep;Cherokee;260034;KJ;5x114.3;71.5;16x7J;1
+Jeep;Cherokee;260035;XJ (2. nesil);5x114.3;71.5;15x7J;1
+Jeep;Grand Cherokee;260041;WK2;5x127;71.5;20x10J ET50, 20x8J, 20x10J;5
+Jeep;Grand Cherokee;260042;WK;5x127;71.5;17x7.5J ET50, 17x7.5J, 18x7.5J ET50;5
+Jeep;Grand Cherokee;260043;WJ;5x127;71.5;16x7J;1
+Jeep;Grand Cherokee;260044;ZJ (1. nesil);5x114.3;71.5;15x7J;1
+Jeep;Wrangler;260051;JL;5x127;71.5;17x7.5J, 18x7.5J, 17x8J;11
+Jeep;Wrangler;260052;JK;5x127;71.5;17x7.5J ET44, 17x7.5J, 18x7.5J;12
+Jeep;Wrangler;260053;TJ;5x114.3;71.5;15x7J, 15x8J;2
+Kia;Picanto;270011;3. nesil;4x100;54.1;16x6.0J;7
+Kia;Picanto;270012;2. nesil;4x100;54.1;15x5.5J;3
+Kia;Rio;270021;4. nesil;4x100;54.1;17x6.5J;7
+Kia;Rio;270022;3. nesil;4x100;54.1;17x6.5J;3
+Kia;Ceed;270031;3. nesil;5x114.3;67.1;16x6.5J ET51, 17x7.0J, 18x7.5J;11
+Kia;Ceed;270032;2. nesil;5x114.3;67.1;17x7.0J, 18x7.5J;7
+Kia;Stonic;270051;1. nesil;4x100;54.1;17x6.5J;4
+Kia;Niro;270061;DE;5x114.3;67.1;18x7.5J, 16x6.5J;6
+Kia;Sportage;270071;4. nesil;5x114.3;67.1;19x7.5J;11
+Kia;Sportage;270072;3. nesil;5x114.3;67.1;18x7.0J;1
+Kia;Sorento;270081;Prme (3. nesil);5x114.3;67.1;20x8.5J, 19x7.5J;8
+Kia;Sorento;270082;3. nesil;5x114.3;67.1;19x7.5J;1
+Kia;Sorento;270083;2. nesil;5x114.3;67.1;19x7.5J;3
+Kia;Cerato;270112;3. nesil;5x114.3;67.1;17x7.0J;1
+Kia;Stinger;270121;1. nesil;5x114.3;67.1;ön 19x8.0J · arka 19x8.5J;8
+Kia;Soul;270131;3. nesil;5x114.3;67.1;18x7.5J, 17x7.0J;3
+Kia;Soul;270132;2. nesil;5x114.3;67.1;18x7.5J, 16x6.5J;4
+Kia;Soul;270133;1. nesil;5x114.3;67.1;18x7.0J;1
+Lada;Vesta;280021;1. nesil;4x100;60.1;16x6J F/R ET50;5
+Lamborghini;Huracán;290011;1. nesil;5x112;57.1;F 20x8.5J ET42 / R 20x11J ET40, F 19x8.5J ET42 / R 19x11J ET40;9
+Lamborghini;Urus;290021;1. nesil;5x130;71.5;F 21x9.5J ET20 / R 21x10.5J ET22, F 22x10J ET20 / R 22x11.5J ET22, F 23x10J ET20 / R 23x11.5J ET22;8
+Lamborghini;Aventador;290041;1. nesil;5x112 front / 5x120 rear;57.1;;5
+Lancia;Ypsilon;300011;Type 843 (2. nesil);4x98;58.1;15x6J ET35;4
+Lancia;Delta;300021;3. nesil;4x98;58.1;18x7.5J ET31, 17x7J ET35;2
+Lancia;Delta;300023;1. nesil;4x98 / 5x98;58.1;14x5.5J ET43, 15x7.5J ET37;3
+Audi;A1;30011;2. nesil;5x100;57.1;17x7.0J;3
+Audi;A1;30012;8X;5x100;57.1;17x7.0J, 18x8.0J;3
+Audi;A3;30021;8Y (4. nesil);5x112;57.1;17x7.5J;4
+Audi;A3;30022;8V;5x112;57.1;17x7.5J, 18x8.0J;5
+Audi;A3;30023;8P/8PA;5x112;57.1;17x7.5J;7
+Audi;A3;30024;8L;5x100;57.1;15x6.0J;1
+Audi;A4;30031;B9;5x112;66.5;18x8.0J, 19x8.5J;4
+Audi;A4;30032;B8/8K;5x112;57.1;17x7.5J;1
+Audi;A4;30033;B7;5x112;57.1;17x7.5J;1
+Audi;A4;30034;B6;5x112;57.1;16x7.0J;1
+Audi;A4;30035;B5;5x112;57.1;15x7.0J;1
+Audi;A5;30041;F5 (2. nesil);5x112;66.5;18x8.0J, 19x8.5J;14
+Audi;A5;30042;2. nesil;5x112;66.5;18x8.0J;1
+Audi;A5;30043;8T;5x112;66.5;18x8.5J;1
+Audi;A6;30051;C8;5x112;66.5;19x8.5J, F 20x9J ET35 / R 20x10J ET40, 18x8.0J;14
+Audi;A6;30052;4G/C7;5x112;66.5;20x8.5J, 18x8.0J;2
+Audi;A6;30053;4F/C6;5x112;57.1;17x7.5J;1
+Audi;A6;30054;4B/C5;5x112;57.1;17x8.0J;1
+Audi;A7;30061;C8 (2. nesil);5x112;66.5;19x8.5J, 20x8.5J;3
+Audi;A7;30062;4G;5x112;66.5;20x8.5J;1
+Audi;A8;30071;D5;5x112;66.5;20x9.0J, 19x8.5J;6
+Audi;A8;30072;D4/4H;5x112;66.5;19x8.5J;3
+Audi;A8;30073;D3/4E (2. nesil);5x112;57.1;18x8.5J, 17x8.0J, 19x8.5J;9
+Audi;A8;30074;D2/4D;5x112;57.1;16x7.5J, 18x8.0J;2
+Audi;Q2;30081;1. nesil;5x112;57.1;17x7.0J;1
+Audi;Q3;30091;F3 (2. nesil);5x112;57.1;19x8.5J;9
+Audi;Q5;30111;FY (2. nesil);5x112;66.5;19x8.0J;7
+Audi;Q5;30112;8R;5x112;66.5;19x8.0J;1
+Audi;Q7;30121;4M;5x112;66.5;20x9.0J, 21x9.5J;5
+Audi;Q7;30122;4L;5x130;71.6;21x10.0J;1
+Audi;Q8;30131;1. nesil;5x112;66.5;21x10.0J, 20x9J ET35, 22x10.0J;10
+Audi;TT;30151;8S;5x112;57.1;19x9.0J, 20x9.0J;7
+Audi;TT;30152;8J;5x112;57.1;17x8.0J, 19x9.0J, 18x9.0J;5
+Audi;TT;30153;8N;5x100;57.1;17x7.5J, 18x8.0J;4
+Audi;R8;30161;2. nesil;5x112;57.1;ön 20x8.5J · arka 20x11.0J, ön 19x8.5J · arka 19x11.0J, F 19x8.5J ET42 / R 19x11J ET50;24
+Audi;R8;30162;1. nesil;5x112;57.1;ön 19x8.5J · arka 19x11.0J;8
+Land Rover;Defender;310011;1. nesil;5x165.1;114.3;16x7J;4
+Land Rover;Discovery;310021;5. nesil;5x120;72.6;20x8.5J, 21x9.5J;4
+Land Rover;Discovery;310022;4. nesil;5x120;72.6;19x8J, 18x8J, 20x8.5J;4
+Land Rover;Discovery Sport;310031;1. nesil;5x108;63.4;20x8J ET45, 19x8J, 20x8J;4
+Land Rover;Range Rover;310041;4. nesil;5x120;72.6;21x9.5J ET42, 22x9.5J ET42, 20x8.5J;7
+Land Rover;Range Rover;310042;3. nesil;5x120;72.6;19x8J, 20x8.5J ET53, 20x8.5J ET67;3
+Land Rover;Range Rover;310043;2. nesil;5x120;70.1;16x8J;1
+Land Rover;Range Rover;310044;1. nesil;5x165.1;114.3;16x6J, 16x6J ET33;2
+Land Rover;Range Rover Sport;310051;2. nesil;5x120;72.6;21x9.5J ET42, 20x9.5J, 21x9.5J ET54;4
+Land Rover;Range Rover Sport;310052;1. nesil;5x120;72.6;19x9J, 20x9.5J ET53, 18x8J;3
+Land Rover;Range Rover Velar;310061;1. nesil;5x108;63.4;20x8.5J, 21x8.5J, 21x9J;3
+Land Rover;Range Rover Evoque;310071;L551;5x108;63.4;20x8J, 20x8J ET30;2
+Land Rover;Range Rover Evoque;310072;L538;5x108;63.4;20x8J ET45, 19x8J, 19x8J ET45;7
+Land Rover;Freelander;310081;2. nesil;5x108;63.4;18x8J, 19x8J, 17x7.5J;3
+Land Rover;Freelander;310082;1. nesil;5x114.3;64.1;16x6J, 17x7J, 15x5.5J;6
+Lexus;UX;320011;1. nesil;5x114.3;60.1;17x6.5J ET40, 18x7J ET40;2
+Lexus;RX;320031;4. nesil;5x114.3;60.1;18x8J ET30, 20x8J ET30, 19x8J ET40;7
+Lexus;ES;320041;7. nesil;5x114.3;60.1;18x8J ET45, 17x7.5J ET45, 19x8J ET45;4
+Lexus;ES;320043;5. nesil;5x114.3;60.1;17x7J ET45;1
+Lexus;LS;320051;5. nesil;5x120;60.1;19x8J ET25, F 20x8.5J ET25 / R 20x9.5J ET25, 20x8.5J ET25;4
+Lexus;LS;320052;4. nesil;5x120;60.1;19x8J ET35, 18x7.5J ET35;5
+Lotus;Elise;330031;2. nesil;4x100;56.6;F 16x5.5J ET10 / R 17x7.5J ET38, F 16x6J ET31 / R 17x8J ET38;10
+Maserati;Ghibli;340011;3. nesil;5x114.3;67.1;F 19x8.5J ET53 / R 19x10J ET43;2
+Maserati;Levante;340021;1. nesil;5x114.3;67.1;19x8.5J ET40, F 21x9J ET40 / R 21x10.5J ET40, F 22x9J ET40 / R 22x10.5J ET40;4
+Maserati;Quattroporte;340031;6. nesil;5x114.3;67.1;F 20x8.5J ET54 / R 20x10.5J ET45;1
+Maserati;Quattroporte;340032;5. nesil;5x114.3;67.1;F 20x8.5J ET45 / R 20x10.5J ET50;6
+Maserati;GranTurismo;340061;1. nesil;5x114.3;67.1;F 20x8.5J ET52 / R 20x10.5J ET52;4
+Mazda;CX-5;350061;2. nesil;5x114.3;67.1;19x7.0J ET45;5
+Mazda;MX-5;350081;NC;5x114.3;67.1;17x7J ET55;7
+Mazda;MX-5;350082;NB;4x100;54.1;14x5.5J (185/60R14) ET45;1
+Mazda;MX-5;350083;NA;4x100;54.1;14x5.5J (185/60R14) ET45, 14x5.5J ET45, 14x6J ET45;10
+Mercedes-Benz;A Serisi;370011;W177/V177;5x112;66.6;17x7.5J;7
+Mercedes-Benz;A Serisi;370012;W176;5x112;66.6;16x6.5J, 18x7.5J;4
+Mercedes-Benz;A Serisi;370013;W169;5x112;66.6;15x6.0J, 17x7.0J, 16x6.5J ET46;4
+Mercedes-Benz;B Serisi;370021;W247;5x112;66.6;16x6.5J;2
+Mercedes-Benz;B Serisi;370022;W246;5x112;66.6;16x6.5J;4
+Mercedes-Benz;B Serisi;370023;W245;5x112;66.6;16x6.5J, 16x6.5J ET46;2
+Mercedes-Benz;C Serisi;370031;W205/S205/C205;5x112;66.6;ön 18x7.5J · arka 18x8.5J;9
+Mercedes-Benz;C Serisi;370032;W204/S204/C204;5x112;66.6;ön 17x7.5J · arka 17x8.5J, ön 18x8.0J · arka 18x9.0J;5
+Mercedes-Benz;C Serisi;370033;W204/S204;5x112;66.6;ön 17x7.5J · arka 17x8.5J;2
+Mercedes-Benz;C Serisi;370034;W203/S203/CL203;5x112;66.6;ön 15x6.5J · arka 15x7.0J;1
+Mercedes-Benz;C Serisi;370035;W202/S202;5x112;66.6;ön 15x6.5J · arka 15x7.0J;4
+Mercedes-Benz;E Serisi;370041;W213, S213, C238 (5. nesil);5x112;66.6;18x8.0J, 19x8.5J;10
+Mercedes-Benz;E Serisi;370042;W213/S213/C238/A238;5x112;66.6;18x8.0J, ön 18x8.0J · arka 18x9.0J;6
+Mercedes-Benz;E Serisi;370043;W212/S212/C207/A207;5x112;66.6;17x8.0J, 18x8.0J, ön 18x8.0J · arka 18x9.0J;10
+Mercedes-Benz;E Serisi;370044;W211/S211;5x112;66.6;16x7.5J, ön 18x8.5J · arka 18x9.5J;5
+Mercedes-Benz;E Serisi;370045;W210;5x112;66.6;15x6.5J;1
+Mercedes-Benz;E Serisi;370046;W124;5x112;66.6;15x6.5J, ön 15x6.5J · arka 15x6.5J;3
+Mercedes-Benz;S Serisi;370051;W222/C217/A217;5x112;66.6;ön 19x8.5J · arka 19x9.5J, ön 20x8.5J · arka 20x9.5J, ön 20x9.0J · arka 20x10.0J;12
+Mercedes-Benz;S Serisi;370052;W221;5x112;66.6;ön 18x8.5J · arka 18x9.5J, ön 20x8.5J · arka 20x9.5J;4
+Mercedes-Benz;S Serisi;370053;W220;5x112;66.6;ön 16x7.5J · arka 16x8.5J, ön 17x7.5J · arka 17x8.5J;3
+Mercedes-Benz;CLA;370061;C118;5x112;66.6;18x7.5J, 18x8.0J;9
+Mercedes-Benz;CLA;370062;C117;5x112;66.6;17x7.5J, 18x7.5J;4
+Mercedes-Benz;CLS;370071;C257;5x112;66.6;ön 18x8.0J · arka 18x9.0J;2
+Mercedes-Benz;CLS;370072;C218;5x112;66.6;ön 18x8.0J · arka 18x9.0J;2
+Mercedes-Benz;CLS;370073;C218/X218;5x112;66.6;ön 18x8.0J · arka 18x9.0J;2
+Mercedes-Benz;CLS;370074;C219;5x112;66.6;ön 18x8.5J · arka 18x9.5J, ön 19x8.5J · arka 19x9.5J, ön 17x8.0J · arka 17x8.5J;5
+Mercedes-Benz;GLA;370081;H247;5x112;66.6;18x7.5J;2
+Mercedes-Benz;GLA;370082;X156;5x112;66.6;17x6.5J, 18x7.5J;3
+Mercedes-Benz;GLC;370101;X253/C253 (1. nesil);5x112;66.6;ön 18x8.0J · arka 18x9.0J, ön 19x8.0J · arka 19x9.0J, 19x8.0J;12
+Mercedes-Benz;GLE;370111;W166 (1. nesil);5x112;66.6;ön 20x9.0J · arka 20x10.0J, 19x8.5J;4
+Mercedes-Benz;GLE;370112;W166/C292 (1. nesil);5x112;66.6;19x8.5J, ön 21x10.0J · arka 21x11.0J, ön 20x9.0J · arka 20x10.0J;3
+Mercedes-Benz;GLS;370121;X167;5x112;66.6;22x9.5J, 20x8.5J;3
+Mercedes-Benz;GLS;370122;X166;5x112;66.6;19x8.5J;1
+Mercedes-Benz;G Serisi;370131;W463 (2. nesil);5x130;84.1;18x7.5J, 18x8.0J, 19x8.5J;3
+Mercedes-Benz;G Serisi;370132;W461;5x130;84.1;18x7.5J, 18x8.0J;5
+Mercedes-Benz;Vito;370182;W639;5x112;66.6;16x6.5J, 16x6.5J ET50;2
+Mercedes-Benz;V Serisi;370191;W447;5x112;66.6;17x7.0J;2
+Mercedes-Benz;Citan;370211;W415;5x108;60.1;15x6.0J;1
+Mercedes-Benz;AMG GT;370221;C190;5x112;66.6;ön 19x9.0J · arka 20x11.0J, ön 19x10.0J · arka 20x12.0J, F 19x9J ET58 / R 20x11J ET68;19
+Mercedes-Benz;SL;370231;R231;5x112;66.6;ön 18x8.5J · arka 18x9.5J, ön 19x8.5J · arka 19x9.5J;3
+Mercedes-Benz;SL;370232;R230;5x112;66.6;ön 17x8.5J · arka 17x9.5J, ön 18x8.5J · arka 18x9.5J, ön 19x8.5J · arka 19x9.5J;9
+Mercedes-Benz;SL;370233;R129;5x112;66.6;ön 16x8.0J · arka 16x8.0J;2
+Mini;Cooper;390011;F56;5x112;66.6;15x5.5J, 16x6.5J, 17x7J;5
+Mini;Cooper;390012;R56;4x100;56.1;15x5.5J, 17x7J, 15x5.5J ET42;8
+Mini;Cooper;390013;R50;4x100;56.1;17x7J ET42, 16x6.5J;3
+Mini;Countryman;390021;F60;5x112;66.6;18x7.5J, 17x7.5J, 18x7.5J ET46;8
+Mini;Countryman;390022;R60;5x120;72.6;18x7.5J, 16x6.5J, 17x7J;4
+Mini;Clubman;390031;F54 (2. nesil);5x112;66.6;16x6.5J, 17x7.5J, 18x8J;3
+Mini;Clubman;390032;1. nesil;4x100;56.1;17x7J, 15x5.5J;3
+Mitsubishi;L200;400011;5. nesil;6x139.7;67.1;18x7.5J ET38;1
+Mitsubishi;L200;400012;4. nesil;6x139.7;67.1;16x7J ET38;1
+Mitsubishi;Outlander;400031;3. nesil;5x114.3;67.1;18x7J ET38;1
+Mitsubishi;Outlander;400032;XL (2. nesil);5x114.3;67.1;16x6.5J ET38, 18x7J ET38;4
+Mitsubishi;Outlander;400033;1. nesil;5x114.3;67.1;16x6.5J ET38;1
+Mitsubishi;Eclipse Cross;400041;1. nesil;5x114.3;67.1;16x6.5J ET38, 18x7J ET38;10
+Mitsubishi;Lancer;400061;X;5x114.3;67.1;16x6.5J ET46, 18x8.5J ET38, 18x7J ET46;20
+Mitsubishi;Lancer;400062;IX;5x114.3;67.1;17x8J ET38, 17x7.5J ET38, 15x6J ET46;6
+Mitsubishi;Pajero;400072;4. nesil;6x139.7;67.1;18x7.5J (265/60R18) ET38, 17x7.5J ET46, 16x8J ET30;8
+Mitsubishi;Pajero;400073;3. nesil;6x139.7;67.1;16x7J (265/70R16) ET38;7
+Mitsubishi;Pajero;400074;2. nesil;6x139.7;107.1;16x7J (265/70R16) ET38;8
+Mitsubishi;Colt;400081;Z30 (6. nesil);4x114.3;67.1;15x6J ET46, 16x6.5J ET46;4
+Bentley;Bentayga;40011;1. nesil;5x130;71.5;22x10.0J, 20x9.0J, 21x9.0J;17
+Bentley;Continental GT;40021;3. nesil;5x130;71.6;ön 22x10.0J · arka 22x11.5J, ön 21x9.0J · arka 21x10.5J;19
+Bentley;Continental GT;40022;2. nesil;5x112;57.1;ön 20x9.0J · arka 20x10.5J, ön 21x9.5J · arka 21x11.0J;15
+Bentley;Continental GT;40023;1. nesil;5x112;57.1;ön 19x9.0J · arka 19x9.0J, ön 20x9.5J · arka 20x9.5J;3
+Bentley;Flying Spur;40031;1. nesil;5x112 / 5x130;57.1;ön 19x9.0J · arka 19x10.5J, ön 20x9.0J · arka 20x10.5J, ön 21x9.0J · arka 21x10.5J;6
+Nissan;Micra;410011;K14;4x100;60.1;17x6.5J ET38;3
+Nissan;Micra;410012;K13 (4. nesil);4x100;60.1;15x5.5J ET45;4
+Nissan;Micra;410013;K12C;4x100;60.1;15x5.5J ET45;1
+Nissan;Micra;410014;K12;4x100;60.1;14x5.0J ET45, 16x6.0J ET45, 15x5.5J ET45;4
+Nissan;Juke;410021;YF15 (2. nesil);5x114.3;66.1;17x7.0J ET47, 18x7.5J ET47, 19x7.5J ET35;7
+Nissan;Qashqai;410031;2. nesil;5x114.3;66.1;19x7.0J ET40;2
+Nissan;Qashqai;410032;1. nesil;5x114.3;66.1;18x6.5J ET40, 16x6.5J ET40, 17x6.5J ET40;4
+Nissan;X-Trail;410041;T32;5x114.3;66.1;18x7.0J ET45, 19x7.0J ET45;2
+Nissan;X-Trail;410042;T31;5x114.3;66.1;17x7.0J ET45, 18x7.0J ET45;2
+Nissan;Navara;410051;D40;6x114.3;66.1;17x7.0J ET45;1
+Nissan;Leaf;410061;2. nesil;5x114.3;66.1;17x6.5J ET40;5
+Nissan;370Z;410091;Z34 (1. nesil);5x114.3;66.1;ön 18x8.0J · arka 18x9.0J, ön 19x9.0J · arka 19x10.0J, ön 19x9.5J · arka 19x10.5J;11
+Nissan;Note;410111;E12 (2. nesil);4x100;60.1;16x6.0J ET40;1
+Nissan;Note;410112;E11;4x100;60.1;15x5.5J ET45;2
+Nissan;Almera;410121;G15 (3. nesil);4x100;60.1;15x5.5J ET40;1
+Nissan;Almera;410122;N16;5x114.3;66.1;15x6.0J ET40;1
+Nissan;Primera;410131;P12;5x114.3;66.1;16x6.5J ET40;1
+Nissan;Patrol;410141;Y62;6x139.7;78.1;20x8.0J ET35;2
+Nissan;Patrol;410142;Y61;6x139.7;110.1;16x8.0J ET10;1
+Opel;Corsa;420011;D _ (2. nesil);4x100 / 5x110;56.6;15x6J ET39, 18x8J ET44;5
+Opel;Corsa;420012;D;4x100 / 4x108;56.6;15x6J ET39, 17x7J ET32, 17x7J ET44;11
+Opel;Astra;420021;J;5x110 / 5x115;65.1;16x6.5J ET37, 18x7.5J ET41, 20x8.5J ET41;5
+Opel;Astra;420022;H;5x110;65.1;16x6.5J ET37;8
+Opel;Insignia;420031;2. nesil;5x115;70.3;18x8.5J ET49;1
+Opel;Insignia;420032;A;5x120 / 5x115;67.1;20x8.5J ET41, 18x8J ET41, 18x8.5J ET41;8
+Opel;Mokka;420061;X;4x108 / 5x105;65.1;18x7J ET32, 19x7.5J ET32, 18x7J ET38;4
+Opel;Mokka;420062;1. nesil;5x105;56.6;18x7J ET38;1
+Opel;Combo;420071;D;5x98 / 5x108;58.1;16x6.5J ET44;2
+Opel;Zafira;420091;C;5x115 / 5x108;70.3;17x7J ET44, 17x7J ET46;3
+Opel;Zafira;420093;B;5x110;65.1;16x6.5J ET37, 18x8J ET43;2
+Opel;Meriva;420101;2. nesil;5x110;65.1;16x6.5J ET37;1
+Opel;Meriva;420102;1. nesil;5x110;65.1;17x7J ET43;1
+Opel;Vectra;420111;C;5x110;65.1;16x6.5J ET41, 18x8J ET41, 17x7J ET41;5
+Opel;Adam;420121;1. nesil;4x100;56.6;18x7.5J ET44, 17x7J ET44;4
+Peugeot;107;430011;1. nesil;4x100;54.1;14x4.5J ET35;2
+Peugeot;108;430021;1. nesil;4x100;54.1;15x4.5J ET35;1
+Peugeot;206;430031;2. nesil;4x108;65.1;14x5.5J ET27;1
+Peugeot;206;430032;1. nesil;4x108;65.1;14x5.5J ET27, 15x6J ET27, 14x5.5J ET34;6
+Peugeot;207;430041;1. nesil;4x108;65.1;15x6J ET25, 17x7J ET25, 16x6J ET25;6
+Peugeot;208;430051;Peugeot 208 (1. nesil);4x108;65.1;17x7J ET32, 17x7J ET33, 18x7.5J ET20;3
+Peugeot;301;430061;2. nesil;4x108;65.1;16x6J ET25;1
+Peugeot;308;430071;T9;5x108;65.1;18x8J ET44, 19x8J ET44;3
+Peugeot;308;430072;T7;4x108;65.1;17x7.5J ET25;2
+Peugeot;508;430091;2. nesil;5x108;65.1;19x8J ET34, 20x8.5J ET44;4
+Peugeot;508;430092;1. nesil;5x108;65.1;17x7J ET44, 18x8J ET44;2
+Peugeot;2008;430101;1. nesil;4x108;65.1;18x7J ET32;1
+Peugeot;3008;430112;1. nesil;4x108;65.1;17x7.5J ET25;1
+Peugeot;5008;430121;2. nesil;5x108;65.1;19x7.5J ET44;1
+Peugeot;Partner;430131;2. nesil;4x108;65.1;15x6.5J ET27, 16x6.5J ET27;2
+Peugeot;Rifter;430141;1. nesil;5x108;65.1;17x7J ET44;1
+Peugeot;Traveller;430181;1. nesil;5x108;65.1;17x7J ET46;1
+Porsche;911;440011;992;Centerlock / 5x130;71.6;ön 20x8.5J · arka 21x11.5J, ön 20x9.5J · arka 21x12J, ön 19x8J · arka 20x11.5J;87
+Porsche;911;440012;991;5x130 / Centerlock;71.6;ön 19x8.5J · arka 19x11J, ön 20x8.5J · arka 20x11J, ön 20x9J · arka 20x12J;33
+Porsche;911;440013;997;5x130 / Centerlock;71.6;ön 19x8J · arka 19x11J, ön 18x8J · arka 18x11J, ön 18x8J · arka 18x10J;41
+Porsche;911;440014;996;5x130;71.6;ön 17x7J · arka 17x9J, ön 18x8J · arka 18x11J, ön 18x8J · arka 18x10J;20
+Porsche;911;440015;993;5x130;71.6;ön 18x8J · arka 18x10J, ön 17x7J · arka 17x9J, ön 16x6J · arka 16x8J;7
+Porsche;911;440016;964;5x130;71.6;ön 16x6J · arka 16x8J, ön 18x8J · arka 18x10J;2
+Porsche;Cayenne;440041;1. nesil;5x130;71.6;ön 20x9J · arka 20x10.5J, ön 21x9.5J · arka 21x11J, ön 19x8.5J · arka 19x9.5J;23
+Porsche;Cayenne;440042;PO536 (3. nesil);5x130;71.6;ön 19x8.5J · arka 19x9.5J, ön 21x9.5J · arka 21x11J;2
+Porsche;Cayenne;440043;958;5x130;71.6;20x9.5J, 18x8J, 20x9J;5
+Porsche;Cayenne;440044;957;5x130;71.6;17x7.5J, 21x10J, 18x8J;6
+Porsche;Cayenne;440045;955;5x130;71.6;19x9J, 18x8J, 17x7.5J;7
+Porsche;Macan;440051;1. nesil;5x112;66.5;ön 20x9J · arka 20x10J, ön 18x8J · arka 18x9J;6
+Porsche;Panamera;440061;2. nesil;5x130;71.6;ön 21x9.5J · arka 21x11.5J, ön 19x9J · arka 19x10.5J, ön 20x9.5J · arka 20x11.5J;15
+Porsche;Panamera;440062;971;5x130;71.6;ön 19x9J · arka 19x10.5J, ön 21x9.5J · arka 21x11.5J, ön 20x9.5J · arka 20x11.5J;6
+Porsche;Panamera;440063;1. nesil;5x130;71.6;ön 18x8J · arka 18x9J, ön 19x9J · arka 19x10J, ön 20x9.5J · arka 20x11J;4
+Porsche;Panamera;440064;970;5x130;71.6;ön 18x8J · arka 18x9J, ön 19x9J · arka 19x10J, ön 20x9.5J · arka 20x11J;5
+Proton;Persona;450021;3. nesil;4x114.3;67.1;15x6J;2
+Renault;Clio;460011;5. nesil;4x100;60.1;17x7J ET40;1
+Renault;Clio;460012;4. nesil;4x100 / 5x114.3;60.1;18x7.5J ET55, 15x6J ET36, 16x6.5J ET40;5
+Renault;Clio;460013;3. nesil;4x100;60.1;15x6J ET36, 15x6J ET50, 17x7.5J ET55;12
+Renault;Clio;460014;Campus (2. nesil);4x100;60.1;15x6J ET36, 14x5.5J ET36, 15x6J ET43;12
+Renault;Clio;460015;1. nesil;4x100;60.1;14x5.5J ET36, 13x5J ET36;10
+Renault;Megane;460021;4. nesil;5x114.3;66.1;17x7J ET43, 19x8.5J ET64, 18x8J ET54;7
+Renault;Megane;460022;3. nesil;5x114.3 / 5x108;66.1;17x7J ET47, 18x7.5J ET47, 19x8.5J ET65;12
+Renault;Megane;460023;2. nesil;4x100 / 5x108;60.1;16x6.5J ET45, 15x6.5J ET45, 18x8J ET78;9
+Renault;Megane;460024;1. nesil;4x100;60.1;15x6J ET43, 14x5.5J ET43;2
+Renault;Symbol;460051;3. nesil;4x100;60.1;15x5.5J ET40;1
+Renault;Fluence;460061;1. nesil;5x114.3;66.1;16x6.5J ET47;2
+Renault;Kadjar;460081;1. nesil;5x114.3;66.1;18x7J ET40;1
+Renault;Arkana;460101;1. nesil;5x114.3;66.1;18x7J ET40;1
+Renault;Koleos;460111;2. nesil;5x114.3;66.1;18x7J ET40;1
+Renault;Kangoo;460121;2. nesil;5x108;60.1;16x6J ET44;1
+Renault;Trafic;460131;3. nesil;5x114.3;66.1;16x6J;2
+Renault;Trafic;460132;2. nesil;5x118;71.1;16x6J;3
+Renault;Zoe;460151;1. nesil;4x100;60.1;16x6.5J ET44;1
+Renault;Twingo;460161;3. nesil;4x100;60.1;F 15x5J ET38 / R 15x5.5J ET38, F 16x6J ET38 / R 16x7J ET38;3
+Renault;Twingo;460162;2. nesil;4x100;60.1;16x7J ET55;1
+Renault;Twingo;460163;1. nesil;4x100;60.1;13x4.5J ET36;1
+Renault;Scenic;460171;4. nesil;5x114.3;66.1;20x6.5J ET33, 20x8J ET50;2
+Renault;Scenic;460172;3. nesil;5x114.3;66.1;16x6.5J ET47;1
+Renault;Scenic;460173;2. nesil;4x100;60.1;16x6.5J ET43, 15x6.5J ET33;2
+Renault;Scenic;460174;1. nesil;4x100;60.1;16x6.5J ET45, 15x6J ET43;2
+Renault;Laguna;460181;3. nesil;5x114.3;66.1;17x7J ET47, 18x7.5J ET47;4
+Renault;Laguna;460182;2. nesil;5x108;60.1;16x6.5J ET50, 17x7J ET50;2
+Renault;Laguna;460183;1. nesil;5x108 / 4x100;60.1;15x6.5J ET50, 16x6.5J ET40, 14x5.5J ET50;3
+Renault;Latitude;460191;1. nesil;5x114.3;66.1;17x7J ET47;1
+Rolls-Royce;Ghost;470011;2. nesil;5x120;72.6;21x8.5J, 20x8.5J;7
+Rolls-Royce;Ghost;470012;1. nesil;5x120;72.6;20x8.5J;5
+Rolls-Royce;Phantom;470021;8. nesil;5x112;66.6;22x8.5J;8
+Rolls-Royce;Phantom;470022;7. nesil;5x120;72.6;21x8J;14
+Rolls-Royce;Cullinan;470031;1. nesil;5x112;66.6;22x8.5J;7
+Seat;Ibiza;490012;4. nesil;5x100;57.1;15x5.5J ET38;1
+Seat;Leon;490021;3. nesil;5x112;57.1;17x7.0J ET46;1
+Seat;Leon;490022;2. nesil;5x112;57.1;19x8.0J ET51;2
+Seat;Leon;490023;1. nesil;5x100;57.1;18x7.5J ET38;1
+Seat;Tarraco;490051;1. nesil;5x112;57.1;21x9J ET48, 20x6.5J ET43;7
+Seat;Altea;490071;1. nesil;5x112;57.1;15x6.0J;10
+Skoda;Fabia;500011;NJ (3. nesil);5x100;57.1;15x6J ET40, 17x7J ET40, 16x6J ET40;3
+Skoda;Fabia;500012;2. nesil;5x100;57.1;17x7J ET41, 16x6.5J ET40;4
+Skoda;Fabia;500013;5J;5x100;57.1;14x5.5J ET40;2
+Skoda;Fabia;500014;1. nesil;5x100;57.1;14x6J ET47;1
+Skoda;Fabia;500015;6Y;5x100;57.1;14x6J ET47;1
+Skoda;Scala;500021;1. nesil;5x100;57.1;17x6.5J ET40;1
+Skoda;Octavia;500033;A5 (2. nesil);5x112;57.1;16x6.5J ET60;1
+Skoda;Octavia;500034;A4 (1. nesil);5x100;57.1;15x6.5J ET38, 16x6.5J ET38, 17x7J ET38;7
+Skoda;Superb;500041;3. nesil;5x112;57.1;18x8J ET44, 19x8J ET44;7
+Skoda;Superb;500042;2. nesil;5x112;57.1;17x7.5J ET45, 16x7J ET45;3
+Skoda;Kamiq;500051;1. nesil;5x100;57.1;17x6.5J ET40;1
+Skoda;Karoq;500061;1. nesil;5x112;57.1;18x7J ET45, 19x8J ET45;3
+Skoda;Kodiaq;500071;1. nesil;5x112;57.1;18x7J F/R ET43, 19x7.5J ET43, 19x7.5J ET41;7
+Skoda;Rapid;500091;1. nesil;5x100;57.1;15x6J ET40, 16x6J ET38;2
+Skoda;Rapid;500092;3. nesil;5x100;57.1;15x6J ET40, 16x6J ET38;2
+BMW;1 Serisi;50011;F40 (3. nesil);5x112;66.6;17x7.5J, 18x8.0J;4
+BMW;1 Serisi;50012;F20-F21;5x120 / 5x112;72.6;ön 17x7.5J · arka 17x8.0J, 17x7.5J;2
+BMW;1 Serisi;50013;F20/F21;5x120;72.6;ön 17x7.5J · arka 17x8.0J, ön 19x9.0J · arka 19x10.0J, ön 16x7.0J · arka 16x7.0J;13
+BMW;1 Serisi;50014;E81/E82/E87/E88;5x120;72.6;ön 17x7.0J · arka 17x7.5J, ön 16x7.0J · arka 16x7.0J;5
+Skoda;Roomster;500101;1. nesil;5x100;57.1;15x6J ET40, 16x6.5J ET33;2
+BMW;2 Serisi;50021;F22/F23;5x112 / 5x120;66.6;16x7.0J, ön 17x7.5J · arka 17x8.0J, 17x7.5J;12
+BMW;3 Serisi;50032;F30/F31/F34 (6. nesil);5x120;72.6;ön 17x7.5J · arka 17x8.0J, ön 17x8.0J · arka 17x8.5J, ön 18x8.0J · arka 18x8.5J;10
+BMW;3 Serisi;50033;E90/E91/E92/E93;5x120;72.6;ön 17x8.0J · arka 17x8.5J, ön 16x7.0J · arka 16x7.0J;4
+BMW;3 Serisi;50034;E46;5x120;72.6;15x6.5J, 16x7.0J;5
+BMW;3 Serisi;50035;E36;5x120;72.6;15x6.5J;2
+BMW;3 Serisi;50036;E30;4x100;57.1;14x5.5J;1
+BMW;3 Serisi;50037;E21;4x100 / 5x120;57.1;13x5.0J, 13x5.5J, 14x6.5J;3
+BMW;4 Serisi;50041;G22, G23;5x112;66.6;18x7.5J, ön 18x7.5J · arka 18x8.5J;11
+BMW;4 Serisi;50042;F32/F33/F36;5x120;72.6;ön 17x7.5J · arka 17x8.0J, ön 18x8.0J · arka 18x8.5J, ön 19x8.0J · arka 19x8.5J;7
+BMW;5 Serisi;50051;G30;5x112;66.6;ön 18x8.0J · arka 18x9.0J, ön 19x8.5J · arka 19x9.5J, ön 20x8.0J · arka 20x9.0J;7
+BMW;5 Serisi;50052;F07/F10/F11;5x120;72.6;ön 17x8.0J · arka 17x8.0J, ön 18x8.0J · arka 18x9.0J, ön 18x8.5J · arka 18x9.0J;9
+BMW;5 Serisi;50053;E60/E61;5x120;72.6;ön 16x7.0J · arka 16x7.0J, ön 17x7.5J · arka 17x7.5J;3
+BMW;5 Serisi;50054;E39;5x120;74.1;15x7.0J, 16x7.0J;3
+BMW;5 Serisi;50055;E34;5x120;72.6;15x7.0J;1
+BMW;5 Serisi;50056;E28;5x120;72.6;14x6.0J;1
+BMW;5 Serisi;50057;E12;5x120;72.6;14x6.0J;1
+BMW;7 Serisi;50061;G11/G12;5x112;66.6;ön 19x8.5J · arka 19x9.5J, ön 20x9.0J · arka 20x10.5J;5
+BMW;7 Serisi;50062;F01/F02;5x120;72.6;ön 18x8.0J · arka 18x8.0J, ön 19x8.5J · arka 19x9.5J;5
+BMW;7 Serisi;50063;E65/E66;5x120;72.6;ön 18x8.0J · arka 18x8.0J;1
+BMW;7 Serisi;50066;E23;5x120;72.6;14x6.5J;1
+BMW;8 Serisi;50071;G14/G15/G16;5x112;66.6;ön 20x8.0J · arka 20x9.0J;7
+BMW;8 Serisi;50072;E31;5x120;72.6;16x7.5J;1
+BMW;X1;50081;F48;5x112;66.6;18x7.5J, 19x8.0J;8
+BMW;X1;50082;E84;5x120;72.6;F: 17x7.5J, 17x7.5J, ön 18x8.0J · arka 18x9.0J;3
+BMW;X2;50091;F39;5x112;66.6;19x8.0J, 18x7.5J;7
+BMW;X3;50101;F97;5x112;66.6;ön 20x8.5J · arka 20x9.5J, ön 19x7.5J · arka 19x7.5J, ön 21x9.5J · arka 21x10.0J;7
+BMW;X3;50102;G01;5x112;66.6;ön 19x7.5J · arka 19x7.5J, ön 20x8.0J · arka 20x9.5J;2
+BMW;X3;50103;F25;5x120;72.6;17x7.5J, ön 18x8.0J · arka 18x8.0J, ön 18x8.0J · arka 18x9.0J;4
+BMW;X3;50104;E83;5x120;72.6;17x7.0J, ön 18x8.0J · arka 18x9.0J, F: F: 17x7.0J R: F: 17x7.0J;5
+BMW;X4;50111;G02;5x112;66.6;ön 21x9.5J · arka 21x10.0J, ön 20x8.0J · arka 20x9.5J, ön 19x7.5J · arka 19x7.5J;5
+BMW;X4;50112;F26;5x120;72.6;ön 18x8.0J · arka 18x8.0J, ön 19x8.5J · arka 19x9.5J;2
+BMW;X5;50121;G05 (3. nesil);5x112;66.6;ön 20x9.0J · arka 20x10.5J, ön 21x10.5J · arka 22x11.5J, 20x9.0J;7
+BMW;X5;50122;F15;5x120;74.1;ön 19x9.0J · arka 19x9.0J, ön 20x10.0J · arka 20x11.0J, ön 18x8.5J · arka 18x8.5J;6
+BMW;X5;50123;E70;5x120;74.1;ön 18x8.5J · arka 18x8.5J, ön 19x9.0J · arka 19x10.0J, ön 20x10.0J · arka 20x11.0J;6
+BMW;X5;50124;E53;5x120;72.6;ön 20x9.5J · arka 20x10.5J, 17x7.5J, 18x8.5J;5
+BMW;X6;50131;G06 (3. nesil);5x112;66.6;ön 21x10.5J · arka 22x11.5J, ön 21x9.5J · arka 21x10.5J, ön 20x9.0J · arka 20x10.5J;5
+BMW;X6;50132;F16;5x120;74.1;ön 20x10.0J · arka 20x11.0J, ön 19x9.0J · arka 19x9.0J;4
+BMW;X6;50133;E71;5x120;74.1;ön 19x9.0J · arka 19x9.0J, ön 20x10.0J · arka 20x11.0J;2
+BMW;X6;50134;E71/E72;5x120;74.1;ön 20x10.0J · arka 20x11.0J, ön 19x9.0J · arka 19x9.0J;4
+BMW;X7;50141;G07;5x112;66.6;ön 21x9.5J · arka 21x10.5J, ön 22x9.5J · arka 22x10.5J;9
+BMW;Z4;50181;G29;5x112;66.6;ön 19x9.0J · arka 19x10.0J, ön 18x8.5J · arka 18x9.0J;5
+BMW;Z4;50182;E89 (2. nesil);5x120;72.6;ön 17x8.0J · arka 17x8.5J;1
+BMW;Z4;50183;E89;5x120;72.6;ön 17x8.0J · arka 17x8.5J;3
+BMW;Z4;50184;E85/E86;5x120;72.6;ön 18x8.0J · arka 18x9.0J, ön 17x8.0J · arka 17x8.5J;5
+BMW;Z4;50185;E85;5x120;72.6;16x7.0J;2
+BMW;M2;50191;F87;5x112 / 5x120;66.6;ön 19x9.5J · arka 20x10.5J, ön 19x9.0J · arka 19x10.0J, F 19x9.5J ET20 / R 20x10.5J ET20;15
+BMW;M3;50201;F80 (6. nesil);5x120;72.6;ön 20x9.0J · arka 20x10.0J, ön 19x9.0J · arka 20x10.0J, ön 18x9.0J · arka 18x10.0J;5
+BMW;M3;50202;E90/E92/E93;5x120;72.6;ön 18x8.5J · arka 18x9.5J, ön 19x9.0J · arka 19x10.0J, ön 19x8.5J · arka 19x9.5J;13
+BMW;M3;50203;E46;5x120;72.6;ön 18x8.0J · arka 18x9.0J, ön 19x8.0J · arka 19x9.5J, ön 19x8.5J · arka 19x9.5J;4
+BMW;M3;50204;E36;5x120;72.6;ön 17x7.5J · arka 17x8.5J, ön 17x7.5J · arka 17x7.5J;4
+BMW;M3;50205;E30;5x120;72.6;ön 16x7.5J · arka 16x7.5J, 15x7.0J;4
+BMW;M4;50211;G82;5x112 / 5x120;66.6;ön 19x9.5J · arka 20x10.5J, F 19x9.5J ET20 / R 20x10.5J ET20, 20x9.0J;14
+BMW;M4;50212;F82/F83;5x120;72.6;20x9.0J, ön 20x9.0J · arka 20x10.0J, ön 18x9.0J · arka 18x10.0J;18
+Smart;ForTwo;510011;3. nesil;4x100;60.1;F 15x5J ET32 / R 15x5.5J ET42;4
+Smart;ForTwo;510012;2. nesil;3x112;57.1;F 15x4.5J ET27 / R 15x5.5J ET22;2
+Smart;ForTwo;510013;1. nesil;3x112;57.1;F 15x4J ET27 / R 15x5.5J ET-1;2
+Smart;ForFour;510021;2. nesil;4x100;60.1;F 15x5J ET32 / R 15x5.5J ET38;2
+SsangYong (KGM);Tivoli;520011;1. nesil;5x112;66.6;16x6J ET45;2
+SsangYong (KGM);Korando;520021;3. nesil;5x112 / 5x130;66.6;17x7J ET40, 16x6.5J ET43;2
+SsangYong (KGM);Rexton;520031;Y400;5x130;84.1;18x7.5J ET43;1
+SsangYong (KGM);Rexton;520032;Y250;5x130;84.1;18x8J ET43;1
+SsangYong (KGM);Musso;520041;1. nesil;6x139.7;107.1;15x7J ET35;1
+Subaru;Impreza;530011;5. nesil;5x114.3;56.1;17x7J ET55;1
+Subaru;Impreza;530014;2. nesil;5x100;56.1;16x7J (205/55R16) ET50;1
+Subaru;Impreza;530015;1. nesil;5x100;56.1;16x7J (205/55R16) ET50;8
+Subaru;Forester;530031;5. nesil;5x114.3;56.1;17x7J ET48, 18x7J ET48;11
+Subaru;Outback;530041;6. nesil;5x114.3;56.1;18x7.0J ET48, 17x7J ET55;2
+Subaru;Legacy;530071;7. nesil;5x114.3;56.1;18x7.5J ET55;1
+Suzuki;Swift;540011;5. nesil;4x100 / 5x114.3;54.1;16x6J ET40, 17x6.5J ET50;2
+Suzuki;Vitara;540021;2. nesil;5x114.3;60.1;17x6.5J ET50;2
+Suzuki;Jimny;540041;4. nesil;5x139.7;108.1;15x5.5J ET5;1
+Suzuki;SX4;540061;S-Cross (2. nesil);5x114.3;60.1;16x6J, 15x6J, 16x6.5J;4
+Suzuki;SX4;540062;1. nesil;5x114.3;60.1;14x5.5J, 15x6J;3
+Suzuki;Grand Vitara;540071;3. nesil;5x114.3;60.1;17x6.5J, 16x6.5J;2
+Suzuki;Grand Vitara;540072;2. nesil;5x114.3;60.1;17x6.5J;1
+Suzuki;Baleno;540081;2. nesil;4x100;54.1;15x5J, 16x4J;6
+Tesla;Model S;560031;1. nesil;5x120;64.1;19x8.0J ET35, 19x8.5J ET35;3
+Toyota;Hilux;590012;7. nesil;6x139.7;106.1;"15x6J (205/70R15) ET30, 17x7.5J ET30, 17x7.5J (265/65R17); 18x7.5J (265/60R18) ET30";15
+Toyota;Hilux;590013;6. nesil;6x139.7;106.1;16x7J (265/70R16) ET30, 15x6J (205/70R15) ET30;7
+Toyota;Hilux;590014;5. nesil;6x139.7;106.1;16x7J (265/70R16) ET30;2
+Toyota;Corolla;590023;E140/E150;5x100;54.1;16x6.5J ET39;1
+Toyota;Corolla;590025;E140;5x100;54.1;15x6.0J ET39;1
+Toyota;Corolla;590026;E120/E130;4x100 / 5x114.3;54.1;15x6.0J ET39, 16x6.5J ET45;3
+Toyota;Corolla Cross;590031;1. nesil;5x114.3;60.1;17x6.5J ET40;4
+Toyota;Yaris;590051;XP150;4x100;54.1;15x5.5J ET45, 15x6.0J ET45, 16x6.0J ET45;9
+Toyota;Yaris;590052;XP130 (3. nesil);4x100;54.1;15x5.5J ET45;2
+Toyota;Yaris;590053;XP9 (2. nesil);4x100;54.1;14x5.5J ET39, 15x5.5J ET39, 16x6.0J ET42;4
+Toyota;Yaris;590054;P1 (1. nesil);4x100;54.1;14x5.0J ET39, 13x4.5J ET39, 15x5.5J ET38;4
+Toyota;Auris;590071;2. nesil;5x114.3;60.1;16x6.5J ET45;1
+Toyota;Auris;590072;1. nesil;5x114.3;60.1;16x6.5J ET45, 15x6.0J ET45;2
+Toyota;Avensis;590081;3. nesil;5x114.3;60.1;17x7.0J ET45;1
+Toyota;Avensis;590082;2. nesil;5x100;54.1;15x6.0J ET45, 16x6.5J ET45;2
+Toyota;RAV4;590091;XA50 (5. nesil);5x114.3;60.1;19x7.5J ET40, 17x7.0J ET40, 18x7.0J ET40;9
+Toyota;RAV4;590092;XA40 (4. nesil);5x114.3;60.1;17x7.0J ET40, 16x6.5J ET40;3
+Toyota;RAV4;590093;XA30 (3. nesil);5x114.3;60.1;17x7.0J ET45;3
+Toyota;RAV4;590094;XA20 (2. nesil);5x114.3;60.1;16x6.5J ET45;1
+Toyota;RAV4;590095;XA10 (1. nesil);5x114.3;60.1;16x6.5J ET45;1
+Toyota;Land Cruiser;590101;200 Series;6x139.7 / 5x150;95.2;18x8J F/R ET56, 18x7.5J F/R ET60, 18x7.5J ET55;20
+Toyota;Land Cruiser;590102;J200;5x150;110.1;18x8J F/R ET56, 16x8J (275/70R16) ET60, 18x8.0J ET60;11
+Toyota;Land Cruiser;590103;100 Series 1;5x150 / 6x139.7;110.1;16x8J (275/70R16) ET60, 16x8.0J ET60, 16x7.0J ET15;6
+Toyota;Land Cruiser;590104;J100;5x150;110.1;16x8J (275/70R16) ET60;5
+Toyota;Land Cruiser Prado;590111;150 Series;6x139.7;106.1;18x7.5J F/R ET25, 19x7.5J ET25, 18x8J (265/65R18) ET60;13
+Toyota;Land Cruiser Prado;590112;J150;6x139.7;106.1;18x7.5J F/R ET25, 18x7.5J ET25, 19x7.5J ET25;22
+Toyota;Land Cruiser Prado;590113;120 Series;6x139.7;106.1;17x7.5J ET30;6
+Toyota;Camry;590121;XV70;5x114.3;60.1;17x7.5J ET40, 18x8.0J ET40, 19x8.5J ET40;6
+Toyota;Camry;590122;XV50;5x114.3;60.1;17x7.0J ET45;2
+Toyota;Camry;590123;XV40;5x114.3;60.1;17x7.0J ET45;1
+Toyota;Prius;590131;4. nesil;5x114.3 / 5x100;54.1;15x5.0J ET39, 15x6.5J ET39, 15x6.5J ET40;10
+Toyota;Prius;590132;3. nesil;5x100 / 5x114.3;54.1;15x6.5J ET45, 15x5.0J ET39, 15x6.0J ET45;6
+Toyota;Prius;590134;2. nesil;4x100;54.1;15x6.0J ET45;1
+Toyota;Prius;590135;XW10 (1. nesil);4x100;54.1;14x5.0J ET45;1
+Toyota;Verso;590211;1. nesil;5x114.3 / 5x100;60.1;16x6.5J ET45, 16x5.5J ET39;5
+Toyota;Highlander;590221;3. nesil;5x114.3;60.1;18x7.5J ET35, 18x8.0J ET35;3
+Toyota;Highlander;590222;2. nesil;5x114.3;60.1;17x7.5J ET35, 19x7.5J ET35;4
+Toyota;Highlander;590223;1. nesil;5x114.3;60.1;17x6.5J ET35;1
+Volkswagen;Polo;600012;5. nesil;5x100;57.1;15x6J ET43;8
+Volkswagen;Golf;600026;3. nesil;4x100;57.1;15x6J ET35;2
+Volkswagen;Golf;600027;2. nesil;4x100;57.1;15x6J ET35, 13x5.5J ET38;9
+Volkswagen;Golf;600028;1. nesil;4x100;57.1;13x5.5J ET38;9
+Volkswagen;Jetta;600031;7. nesil;5x112;57.1;16x6.5J ET46, 18x7.5J ET49;10
+Volkswagen;Passat;600042;B7 (1. nesil);5x112;57.1;16x7J ET42;5
+Volkswagen;Passat;600043;B6;5x112;57.1;16x7J ET42;5
+Volkswagen;Arteon;600051;1. nesil;5x112;57.1;17x7.5J, 16x6.5J;3
+Volkswagen;T-Cross;600061;1. nesil;5x100;57.1;16x6J, 17x6.5J;4
+Volkswagen;T-Roc;600071;1. nesil;5x112;57.1;17x7J ET43;11
+Volkswagen;Tiguan;600091;2. nesil;5x112;57.1;17x7J ET40, 18x7.5J ET43, 20x8.5J ET28;12
+Volkswagen;Touareg;600101;3. nesil;5x112;66.6;18x8J ET25;8
+Volkswagen;Caddy;600141;4. nesil;5x112;57.1;16x6.5J, 15x5.5J;3
+Volkswagen;Caddy;600142;3. nesil;5x112;57.1;15x6J;2
+Volkswagen;Transporter;600151;T6;5x120 / 6x120;65.1;16x6.5J, 17x7J, 17x6.5J;4
+Volkswagen;Transporter;600152;T5;5x120;65.1;16x6.5J;3
+Volkswagen;Amarok;600171;1. nesil;5x120;65.1;16x6.5J;2
+Volkswagen;Scirocco;600191;3. nesil;5x112;57.1;17x7J;3
+Volkswagen;Beetle;600201;3. nesil;5x112;57.1;16x6.5J;1
+Volkswagen;Beetle;600202;A4;5x100;57.1;15x6J;2
+Volkswagen;Up!;600211;1. nesil;4x100;57.1;14x5J, 14x4J;3
+Volkswagen;Touran;600221;2. nesil;5x112;57.1;16x6.5J, 17x7J;4
+Volkswagen;Touran;600222;1. nesil;5x112;57.1;16x6.5J;2
+Volkswagen;Bora;600231;1. nesil;5x100;57.1;15x6J;1
+Volvo;S60;610011;3. nesil;5x108;63.4;17x7.5J, 19x8J;2
+Volvo;S60;610012;2. nesil;5x108;63.4;16x7J, 18x7.5J, 18x8J;3
+Volvo;S60;610013;1. nesil;5x108;65.1;15x6.5J, 16x6.5J, 17x8J;4
+Volvo;S90;610021;2. nesil;5x108;63.4;18x8J, 17x7.5J;3
+Volvo;V40;610031;2. nesil;5x108;63.4;16x7J, 16x6.5J, 17x7J;4
+Volvo;V40;610032;1. nesil;4x114.3;67.1;15x6J;1
+Volvo;V60;610041;2. nesil;5x108;63.4;17x7.5J, 18x7.5J;2
+Volvo;V60;610042;1. nesil;5x108;63.4;16x7J, 17x7.5J, 18x8J;4
+Volvo;V90;610051;2. nesil;5x108;63.4;17x7.5J, 19x7.5J, 18x8J;4
+Volvo;XC40;610061;1. nesil;5x108;63.4;17x7.5J ET40, 17x7.5J, 19x7.5J;13
+Volvo;XC60;610071;2. nesil;5x108;63.4;18x7.5J, 19x8J, 20x8.5J;3
+Volvo;XC60;610072;1. nesil;5x108;63.4;17x7.5J, 18x7.5J;2
+Volvo;XC90;610081;2. nesil;5x108;63.4;20x8.5J, 19x8J;4
+Volvo;XC90;610082;1. nesil;5x108;67.1;18x7J, 16x7J, 17x7J;5
+Geely;Emgrand;620011;1. nesil;5x114.3;54.1;16x6.5J, 17x7J, 17x6.5J;66
+Genesis;G70;680011;1. nesil;5x114.3;67.1;F 19x8.0J ET34 / R 19x8.5J ET46, F 19x8J ET34 / R 19x8.5J ET46;2
+Genesis;G80;680021;1. nesil;5x114.3;67.1;18x8J ET39, 19x8.5J ET43, F 19x8.5J ET40 / R 19x9J ET43;9
+Cadillac;Escalade;70011;5. nesil;6x139.7 / 8x165.1;78.1;24x9.5J, 22x9.5J, 22x9.0J;6
+Cadillac;Escalade;70012;4. nesil;6x139.7;78.1;22x9.0J;2
+Cadillac;Escalade;70013;3. nesil;6x139.7;78.1;18x8J, 22x9J;5
+Cadillac;Escalade;70014;2. nesil;6x139.7;78.1;17x7.5J, 20x8.5J;7
+Cadillac;Escalade;70015;1. nesil;6x139.7;78.1;16x7J;1
+Cadillac;CT5;70021;1. nesil;5x120;66.9;19x8.5J, ön 19x10.0J · arka 19x11.0J, 18x8J;8
+Cadillac;XT4;70031;1. nesil;5x120;66.9;18x8.0J, 18x8J;2
+Chery;Tiggo 7 Pro;80021;1. nesil;5x108;60.1;19x7.5J, 18x6.5J (225/60R18) ET33, 18x6.5J;9
+Chevrolet;Aveo;90011;T300 (3. nesil);4x100;56.6;15x6.0J ET45;2
+Chevrolet;Aveo;90012;T250;4x100;56.6;15x5.5J ET45, 14x5.0J ET45;2
+Chevrolet;Aveo;90013;T200;4x100;56.6;14x5.0J, 14x5.0J ET45;2
+Chevrolet;Cruze;90021;3. nesil;5x105;56.6;17x7.0J ET39, 18x7.5J ET39;4
+Chevrolet;Cruze;90022;J300;5x105;56.6;16x6.5J ET39, 17x7.0J ET39;4
+Chevrolet;Captiva;90031;1. nesil;5x115;70.3;17x7.0J ET45, 18x7.0J ET45;3
+Chevrolet;Spark;90041;M300;4x100;56.6;14x5.0J ET45, 15x6.0J, 15x6.0J ET45;3
+Chevrolet;Camaro;90061;6. nesil;5x120;66.9;ön 20x8.5J · arka 20x9.5J, ön 20x10.0J · arka 20x11.0J, F 20x10.0J ET20 / R 20x11.0J ET43;10
+Chevrolet;Camaro;90062;5. nesil;5x120;66.9;ön 20x8.0J · arka 20x9.0J, ön 20x10.0J · arka 20x11.0J, 18x7.5J ET38;19
+Chevrolet;Camaro;90063;4. nesil;5x120.65;70.3;16x8.0J ET50, 16x8.0J;5
+Chevrolet;Camaro;90064;3. nesil;5x120.65;70.3;15x7.0J ET16;2
+Chevrolet;Camaro;90065;2. nesil;5x120.65;70.3;14x6.0J ET0;2
+Chevrolet;Camaro;90066;1. nesil;5x120.65;70.3;14x5.0J ET0, 15x6.0J ET0;2
+Chevrolet;Corvette;90071;C7;5x120.65 / 5x120;70.3;ön 19x10.0J · arka 20x12.0J, 18x8.5J (245/40R18) ET60, ön 19x8.5J · arka 20x10.0J;23
+Chevrolet;Corvette;90072;C6;5x120.65;70.3;18x8.5J (245/40R18) ET60, ön 18x8.5J · arka 19x10.0J, ön 18x9.5J · arka 19x12.0J;19
+Chevrolet;Corvette;90073;C5;5x120.65;70.3;ön 17x8.5J · arka 18x9.5J, ön 17x9.5J · arka 18x10.5J;7
+Chevrolet;Corvette;90075;C3;5x120.65;70.3;15x7.0J ET-12;1
+Chevrolet;Corvette;90076;C2;5x120.65;70.3;15x5.5J ET0;1
+Chevrolet;Corvette;90077;C1;5x120.65;70.3;15x5.0J ET0;1

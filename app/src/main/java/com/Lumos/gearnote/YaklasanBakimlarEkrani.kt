@@ -34,7 +34,7 @@ class YaklasanBakimlarEkrani : Fragment(R.layout.ekran_yaklasan_bakimlar) {
                 // Tamamlanınca bakım listeden çıkar, aracın geçmişine geçer
                 val arac = araclar[bakim.aracId]
                 BakimTamamlaPenceresi.goster(this@YaklasanBakimlarEkrani, bakim,
-                    arac?.modelAdi.orEmpty(), arac?.km ?: 0) { listeyiDoldur() }
+                    arac?.gorunenAd.orEmpty(), arac?.km ?: 0) { listeyiDoldur() }
             }
 
             val bos = bakimlar.isEmpty()

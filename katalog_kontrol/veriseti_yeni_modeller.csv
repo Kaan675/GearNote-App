@@ -1,0 +1,477 @@
+Marka;Model id;Model
+Alfa Romeo;1009;156
+Alfa Romeo;1010;Spider
+Alfa Romeo;1011;155
+Alfa Romeo;1012;145
+Alfa Romeo;1013;164
+Alfa Romeo;1014;33
+Alfa Romeo;1015;75
+Alfa Romeo;1016;166
+Alfa Romeo;1017;GTV
+Alfa Romeo;1018;GT
+Alfa Romeo;1019;Brera
+Alfa Romeo;1020;4C
+Aston Martin;2006;DB7
+Aston Martin;2007;Vanquish
+Aston Martin;2008;Virage
+Aston Martin;2009;DB9
+Aston Martin;2010;Rapide
+Aston Martin;2011;Cygnet
+Audi;3017;80
+Audi;3018;100
+Audi;3019;Coupe
+Audi;3020;200
+Audi;3021;S4
+Audi;3022;S6
+Audi;3023;S3
+Audi;3024;90
+Audi;3025;S5
+Audi;3026;S8
+Audi;3027;Allroad
+Audi;3028;A2
+Audi;3029;Cabriolet
+Audi;3030;Quattro
+Audi;3031;SQ5
+Audi;3032;SQ7
+Audi;3033;e-tron
+Audi;3034;S1
+Audi;3035;S7
+Audi;3036;SQ2
+Audi;3037;SQ8
+Audi;3038;V8
+BMW;5022;6 Serisi
+BMW;5023;Z3
+BMW;5024;M8
+BMW;5025;M5
+BMW;5026;M6
+BMW;5027;i3
+BMW;5028;i8
+BMW;5029;Z8
+BMW;5030;Z1
+Bentley;4004;Continental
+Bentley;4005;Arnage
+Bentley;4006;Azure
+Bentley;4007;Mulsanne
+Bentley;4008;Brooklands
+Bentley;4009;Continental Flying Spur
+Cadillac;7005;CTS
+Cadillac;7006;BLS
+Cadillac;7007;SRX
+Cadillac;7008;ATS
+Cadillac;7009;Seville
+Cadillac;7010;STS
+Cadillac;7011;CT6
+Cadillac;7012;XT5
+Cadillac;7013;De Ville
+Cadillac;7014;Allante
+Cadillac;7015;Brougham
+Cadillac;7016;XLR
+Cadillac;7017;XTS
+Chevrolet;9010;Silverado
+Chevrolet;9011;Impala
+Chevrolet;9012;Chevelle
+Chevrolet;9013;Caprice
+Chevrolet;9014;Nova
+Chevrolet;9015;Suburban
+Chevrolet;9016;Corvair
+Chevrolet;9017;Malibu
+Chevrolet;9018;Monte Carlo
+Chevrolet;9019;Tahoe
+Chevrolet;9020;Astro
+Chevrolet;9021;Nubira
+Chevrolet;9022;Blazer
+Chevrolet;9023;HHR
+Chevrolet;9024;Orlando
+Chevrolet;9025;Matiz
+Chevrolet;9026;Tacuma
+Chevrolet;9027;Trans Sport
+Chevrolet;9028;Alero
+Chevrolet;9029;Epica
+Chevrolet;9030;Evanda
+Chevrolet;9031;Volt
+Chrysler;10004;Voyager
+Chrysler;10005;Sebring
+Chrysler;10006;Neon
+Chrysler;10007;New Yorker
+Chrysler;10008;Crossfire
+Citroën;11014;C5
+Citroën;11015;Xantia
+Citroën;11016;C4 Picasso
+Citroën;11017;Xsara
+Citroën;11018;XM
+Citroën;11019;C8
+Citroën;11020;ZX
+Citroën;11021;Saxo
+Citroën;11022;C2
+Citroën;11023;BX
+Citroën;11024;Xsara Picasso
+Citroën;11025;DS3
+Citroën;11026;AX
+Citroën;11027;Evasion
+Citroën;11028;CX
+Citroën;11029;C3 Picasso
+Citroën;11030;C4 AirCross
+Citroën;11031;C6
+Citroën;11032;C4 Cactus
+Citroën;11033;SpaceTourer
+Citroën;11034;C-Crosser
+Citroën;11035;C4 Spacetourer
+Citroën;11036;DS5
+Citroën;11037;DS4
+Daewoo;14006;Lacetti
+Daewoo;14007;Nexia
+Daewoo;14008;Kalos
+Daewoo;14009;Tacuma
+Daihatsu;15004;Charade
+Daihatsu;15005;Move
+Daihatsu;15006;YRV
+Daihatsu;15007;Materia
+Daihatsu;15008;Feroza
+Daihatsu;15009;Gran Move
+Daihatsu;15010;Copen
+Daihatsu;15011;Trevis
+Dodge;16006;Caravan
+Dodge;16007;Caliber
+Dodge;16008;Avenger
+Dodge;16009;Magnum
+Dodge;16010;Nitro
+Dodge;16011;Viper
+Dodge;16012;Dart
+Ferrari;18008;F355
+Ferrari;18009;F430
+Ferrari;18010;458
+Ferrari;18011;360
+Ferrari;18012;488
+Ferrari;18013;599
+Ferrari;18014;California
+Ferrari;18015;GTC4Lusso
+Ferrari;18016;612 Scaglietti
+Ferrari;18017;612
+Ferrari;18018;812
+Ferrari;18019;FF
+Fiat;19021;Stilo
+Fiat;19022;Ulysse
+Fiat;19023;Croma
+Fiat;19024;Multipla
+Fiat;19025;Freemont
+Fiat;19026;Idea
+Fiat;19027;Qubo
+Fiat;19028;Sedici
+Fiat;19029;Brava
+Fiat;19030;Coupe
+Fiat;19031;126
+Fiat;19032;Cinquecento
+Fiat;19033;Seicento
+Fiat;19034;Barchetta
+Ford;20021;Escort
+Ford;20022;Scorpio
+Ford;20023;Sierra
+Ford;20024;Escape
+Ford;20025;Taurus
+Ford;20026;F-150
+Ford;20027;Thunderbird
+Ford;20028;Edge
+Ford;20029;Fusion
+Ford;20030;Probe
+Ford;20031;Maverick
+Ford;20032;Tourneo
+Ford;20033;Bronco
+Ford;20034;Crown Victoria
+Ford;20035;Cougar
+Ford;20036;GT
+Ford;20037;Shelby
+Genesis;68006;G90
+Honda;21010;Integra
+Honda;21011;Odyssey
+Honda;21012;Prelude
+Honda;21013;Stream
+Honda;21014;Logo
+Honda;21015;Legend
+Honda;21016;S2000
+Honda;21017;Element
+Honda;21018;CR-Z
+Honda;21019;Pilot
+Honda;21020;Insight
+Honda;21021;FR-V
+Honda;21022;CR-X
+Honda;21023;Shuttle
+Hyundai;22017;Sonata
+Hyundai;22018;Galloper
+Hyundai;22019;Grandeur
+Hyundai;22020;Genesis
+Hyundai;22021;i40
+Hyundai;22022;Coupe
+Hyundai;22023;Pony
+Hyundai;22024;Atos
+Hyundai;22025;ix20
+Hyundai;22026;Terracan
+Hyundai;22027;Grand Starex
+Hyundai;22028;Matrix
+Hyundai;22029;Trajet
+Hyundai;22030;Veracruz
+Hyundai;22031;Veloster
+Hyundai;22032;ix55
+Hyundai;22033;Ioniq
+Infiniti;23005;Q60
+Infiniti;23006;QX30
+Isuzu;24002;Trooper
+Jaguar;25007;XJ
+Jaguar;25008;X-Type
+Jaguar;25009;XK
+Jaguar;25010;S-Type
+Jaguar;25011;XJR
+Jaguar;25012;XKR
+Jeep;26007;Commander
+Jeep;26008;Patriot
+Kia;27015;Pride
+Kia;27016;Optima
+Kia;27017;Carens
+Kia;27018;Clarus
+Kia;27019;Magentis
+Kia;27020;Carnival
+Kia;27021;Sedona
+Kia;27022;Shuma
+Kia;27023;Venga
+Kia;27024;Opirus
+Lada;28005;4x4
+Lada;28006;2106
+Lamborghini;29005;Gallardo
+Lamborghini;29006;Diablo
+Lamborghini;29007;Murcielago
+Lancia;30003;Lybra
+Lancia;30004;Kappa
+Lancia;30005;Musa
+Lancia;30006;Thema
+Lancia;30007;Thesis
+Lancia;30008;Beta
+Lancia;30009;Y
+Lancia;30010;Phedra
+Lexus;32008;IS
+Lexus;32009;GS
+Lexus;32010;LX
+Lexus;32011;SC
+Lexus;32012;RC
+Lexus;32013;GX
+Lexus;32014;CT
+Lexus;32015;IS F
+Lexus;32016;LC
+Lexus;32017;LM
+Lotus;33004;Esprit
+Lotus;33005;Elite
+Lotus;33006;Exige
+Lotus;33007;Evora
+Lotus;33008;Elan
+Lotus;33009;Europa
+MG;38007;ZT
+MG;38008;ZR
+Maserati;34007;GranCabrio
+Maserati;34008;Coupe
+Maserati;34009;Spyder
+Mazda;35010;626
+Mazda;35011;323
+Mazda;35012;MPV
+Mazda;35013;Tribute
+Mazda;35014;Demio
+Mazda;35015;Premacy
+Mazda;35016;RX-8
+Mazda;35017;929
+Mazda;35018;CX-7
+Mazda;35019;121
+Mazda;35020;CX-9
+Mazda;35021;Xedos 9
+Mazda;35022;RX-7
+Mazda;35023;MX-3
+Mercedes-Benz;37024;Viano
+Mercedes-Benz;37025;R Serisi
+Mercedes-Benz;37026;Vaneo
+Mercedes-Benz;37027;SLS AMG
+Mercedes-Benz;37028;EQC
+Mini;39006;Paceman
+Mitsubishi;40009;Galant
+Mitsubishi;40010;Montero
+Mitsubishi;40011;Mirage
+Mitsubishi;40012;Eclipse
+Mitsubishi;40013;Carisma
+Mitsubishi;40014;Lancer Evolution
+Mitsubishi;40015;Pajero Sport
+Mitsubishi;40016;RVR
+Mitsubishi;40017;Space Gear
+Mitsubishi;40018;Pajero Pinin
+Mitsubishi;40019;Space Runner
+Mitsubishi;40020;Sigma
+Mitsubishi;40021;Grandis
+Mitsubishi;40022;i-MiEV
+Nissan;41016;Sunny
+Nissan;41017;Bluebird
+Nissan;41018;Terrano
+Nissan;41019;Skyline
+Nissan;41020;Pulsar
+Nissan;41021;Laurel
+Nissan;41022;Silvia
+Nissan;41023;Serena
+Nissan;41024;Vanette
+Nissan;41025;Safari
+Nissan;41026;Altima
+Nissan;41027;Elgrand
+Nissan;41028;Murano
+Nissan;41029;Pathfinder
+Nissan;41030;Maxima
+Nissan;41031;Versa
+Nissan;41032;Stagea
+Nissan;41033;100NX
+Nissan;41034;300ZX
+Nissan;41035;Tiida
+Nissan;41036;Qashqai+2
+Nissan;41037;Cube
+Nissan;41038;Cherry
+Nissan;41039;200SX
+Nissan;41040;Primastar
+Nissan;41041;Almera Tino
+Nissan;41042;Rogue
+Nissan;41043;Pixo
+Opel;42014;Kadett
+Opel;42015;Omega
+Opel;42016;Signum
+Opel;42017;Agila
+Opel;42018;Calibra
+Opel;42019;Antara
+Opel;42020;Tigra
+Opel;42021;Karl
+Opel;42022;Senator
+Opel;42023;Cascada
+Opel;42024;Manta
+Opel;42025;Ascona
+Opel;42026;Ampera
+Opel;42027;Speedster
+Opel;42028;GT
+Peugeot;43019;306
+Peugeot;43020;205
+Peugeot;43021;307
+Peugeot;43022;406
+Peugeot;43023;407
+Peugeot;43024;505
+Peugeot;43025;405
+Peugeot;43026;106
+Peugeot;43027;309
+Peugeot;43028;1007
+Peugeot;43029;605
+Peugeot;43030;607
+Peugeot;43031;806
+Peugeot;43032;RCZ
+Peugeot;43033;4007
+Peugeot;43034;807
+Peugeot;43035;4008
+Porsche;44008;Boxster
+Porsche;44009;Cayman
+Porsche;44010;968
+Porsche;44011;914
+Porsche;44012;918
+Porsche;44013;928
+Renault;46022;5
+Renault;46023;Espace
+Renault;46024;19
+Renault;46025;21
+Renault;46026;Modus
+Renault;46027;Safrane
+Renault;46028;Thalia
+Renault;46029;Fuego
+Renault;46030;Vel Satis
+Renault;46031;16
+Renault;46032;9
+Renault;46033;12
+Renault;46034;8
+Renault;46035;4
+Renault;46036;Avantime
+Renault;46037;Talisman
+Renault;46038;Wind
+Rolls-Royce;47005;Silver Spur
+Rolls-Royce;47006;Dawn
+Rolls-Royce;47007;Wraith
+Rolls-Royce;47008;Corniche
+Saab;48003;9000
+Saab;48004;900
+Saab;48005;99
+Saab;48006;96
+Saab;48007;95
+Saab;48008;90
+Seat;49009;Alhambra
+Seat;49010;Arosa
+Seat;49011;Exeo
+Seat;49012;Mii
+Seat;49013;Malaga
+Seat;49014;Marbella
+Smart;51005;Roadster
+SsangYong (KGM);52006;Kyron
+SsangYong (KGM);52007;Rodius
+Subaru;53009;Justy
+Subaru;53010;XV
+Subaru;53011;SVX
+Subaru;53012;Tribeca
+Suzuki;54009;Liana
+Suzuki;54010;Alto
+Suzuki;54011;Samurai
+Suzuki;54012;Splash
+Suzuki;54013;X-90
+Suzuki;54014;Kizashi
+Suzuki;54015;Cappuccino
+Suzuki;54016;Celerio
+Tofaş;57006;Serçe
+Toyota;59023;Crown
+Toyota;59024;Corona
+Toyota;59025;Carina
+Toyota;59026;Celica
+Toyota;59027;Lite Ace
+Toyota;59028;Tacoma
+Toyota;59029;Tercel
+Toyota;59030;Chaser
+Toyota;59031;Tundra
+Toyota;59032;Supra
+Toyota;59033;Hiace
+Toyota;59034;Starlet
+Toyota;59035;MR2
+Toyota;59036;Previa
+Toyota;59037;Cressida
+Toyota;59038;Harrier
+Toyota;59039;Aygo
+Toyota;59040;Aristo
+Toyota;59041;Paseo
+Toyota;59042;Sienna
+Toyota;59043;Century
+Toyota;59044;Avalon
+Toyota;59045;FJ Cruiser
+Toyota;59046;Verso-S
+Toyota;59047;Granvia
+Toyota;59048;iQ
+Toyota;59049;Sienta
+Toyota;59050;Urban Cruiser
+Toyota;59051;Venza
+Toyota;59052;Picnic
+Volkswagen;60025;Multivan
+Volkswagen;60026;California
+Volkswagen;60027;Sharan
+Volkswagen;60028;Rabbit
+Volkswagen;60029;Phaeton
+Volkswagen;60030;Karmann-Ghia
+Volkswagen;60031;Fox
+Volkswagen;60032;Eos
+Volkswagen;60033;Vento
+Volkswagen;60034;Lupo
+Volkswagen;60035;Derby
+Volkswagen;60036;Corrado
+Volvo;61012;V70
+Volvo;61013;S80
+Volvo;61014;S40
+Volvo;61015;XC70
+Volvo;61016;850
+Volvo;61017;240
+Volvo;61018;C30
+Volvo;61019;740
+Volvo;61020;940
+Volvo;61021;C70
+Volvo;61022;S70
+Volvo;61023;480
+Volvo;61024;960
+Volvo;61025;440
+Volvo;61026;460
+Volvo;61027;V50
+Volvo;61028;760

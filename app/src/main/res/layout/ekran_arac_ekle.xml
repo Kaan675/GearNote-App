@@ -113,6 +113,55 @@
                 android:popupBackground="@color/gn_kutu_arkaplan" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Şanzıman: Otomatik / Manuel. Yıl ile birlikte motor listesini daraltır. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Şanzıman"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="15sp" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/tgSanziman"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOtomatik"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Otomatik"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnManuel"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Manuel"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Şanzıman seçilmediyse ya da bu yıl/şanzımanda motor yoksa -->
+        <TextView
+            android:id="@+id/tvSanzimanUyari"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/gn_menu_secili_yazi"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
         <!-- Motor: katalogda varsa liste, yoksa elle -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilMotor"
@@ -181,7 +230,7 @@
             android:backgroundTint="@color/gn_kirmizi"
             android:text="Kaydet"
             android:textAllCaps="false"
-            android:textColor="@color/gn_yazi"
+            android:textColor="@color/gn_dugme_yazi"
             android:textSize="18sp"
             app:cornerRadius="30dp" />
 

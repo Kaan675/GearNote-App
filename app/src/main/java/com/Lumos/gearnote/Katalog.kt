@@ -21,7 +21,10 @@ object AracTipleri {
 data class Marka(
     @PrimaryKey val id: Int,
     val ad: String,
-    val tip: String // AracTipleri
+    val tip: String, // AracTipleri
+    // true ise araç adı motor rozetinden oluşur: "BMW 330d", "Mercedes-Benz C 200" ("BMW 3 Serisi" değil).
+    // Motor bilinmiyorsa yine "Marka Model" yazılır.
+    @ColumnInfo(name = "rozet_adi", defaultValue = "0") val rozetAdi: Boolean = false
 )
 
 @Entity(
@@ -50,7 +53,11 @@ data class Kasa(
     @ColumnInfo(name = "baslangic_yili") val baslangicYili: Int,
     @ColumnInfo(name = "bitis_yili") val bitisYili: Int?,             // null: hâlâ üretiliyor
     val gorsel: String?,                                               // drawable adı, örn. "hilux_8"
-    @ColumnInfo(name = "fren_hidroligi") val frenHidroligi: String?    // "DOT 4"
+    @ColumnInfo(name = "fren_hidroligi") val frenHidroligi: String?,   // "DOT 4"
+    // Jant bilgileri (kaynak: ANKUSI Wheel Fitment Dataset, CC BY 4.0)
+    @ColumnInfo(name = "bijon_duzeni") val bijonDuzeni: String? = null,       // "5x112"
+    @ColumnInfo(name = "merkez_delik_mm") val merkezDelikMm: Double? = null,  // 57.1
+    @ColumnInfo(name = "fabrika_janti") val fabrikaJanti: String? = null      // "16x7J ET48, 17x7.5J ET49"
 )
 
 // Donanım paketi (Standart, AMG Line, M Sport ...). Motoru değiştirmez ama lastik/jant ölçüsünü değiştirir.
@@ -68,7 +75,7 @@ data class Paket(
     @ColumnInfo(name = "lastik_basinci") val lastikBasinci: String?    // "ön 2,4 bar · arka 2,7 bar"
 )
 
-// Motor ve motora bağlı teknik bilgiler (yağ, antifriz, şanzıman).
+// Motor ve motora bağlı teknik bilgiler (yağ, antifriz). Şanzıman bilgisi "sanzimanlar" tablosundadır.
 // Elektrikli araçlarda yağ/antifriz boş, batarya dolu olur.
 @Entity(
     tableName = "motorlar",
@@ -85,8 +92,40 @@ data class Motor(
     @ColumnInfo(name = "motor_yagi_lt") val motorYagiLt: Double?,
     @ColumnInfo(name = "motor_yagi_tipi") val motorYagiTipi: String?,  // "0W-20"
     @ColumnInfo(name = "antifriz_lt") val antifrizLt: Double?,
-    @ColumnInfo(name = "sanziman_yagi") val sanzimanYagi: String?,
     @ColumnInfo(name = "batarya_kwh") val bataryaKwh: Double?          // Sadece elektrikli
+)
+
+object SanzimanTipleri {
+    const val OTOMATIK = "OTOMATIK" // Tork konvertörlü, DSG/çift kavrama, CVT hepsi buraya girer
+    const val MANUEL = "MANUEL"
+
+    fun etiket(tip: String?) = when (tip) {
+        OTOMATIK -> "Otomatik"
+        MANUEL -> "Manuel"
+        else -> "Bilinmiyor"
+    }
+}
+
+// Bir kasada satılan şanzımanlar. Aynı kasada yıllara ve motora göre şanzıman değişebilir.
+//  motor_id boşsa kasadaki bütün motorlarda; baslangic/bitis yılı boşsa kasanın bütün yıllarında geçerlidir.
+// Kullanıcının seçtiği tip (Otomatik/Manuel) + yıl + motor ile eşleştirilir.
+@Entity(
+    tableName = "sanzimanlar",
+    foreignKeys = [ForeignKey(entity = Kasa::class, parentColumns = ["id"], childColumns = ["kasa_id"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("kasa_id"), Index("motor_id")]
+)
+data class Sanziman(
+    @PrimaryKey val id: Int,
+    @ColumnInfo(name = "kasa_id") val kasaId: Int,
+    @ColumnInfo(name = "motor_id") val motorId: Int?,
+    val tip: String,                                                   // SanzimanTipleri
+    val ad: String,                                                    // "ZF 8HP 8 ileri otomatik"
+    @ColumnInfo(name = "baslangic_yili") val baslangicYili: Int?,
+    @ColumnInfo(name = "bitis_yili") val bitisYili: Int?,
+    @ColumnInfo(name = "yag_tipi") val yagTipi: String?,
+    @ColumnInfo(name = "yag_lt") val yagLt: Double?,
+    @ColumnInfo(name = "degisim_km") val degisimKm: Int?,              // Şanzıman yağı değişim aralığı
+    @ColumnInfo(name = "degisim_ay") val degisimAy: Int?
 )
 
 // Bir kasada hangi çekiş seçenekleri var (Hilux: "4x2 Arkadan İtiş", "4x4")

@@ -21,6 +21,9 @@ class BakimKartlari(
         val tvArac: TextView = view.findViewById(R.id.tvBakimArac)
         val tvIslem: TextView = view.findViewById(R.id.tvBakimIslem)
         val tvTarih: TextView = view.findViewById(R.id.tvBakimTarih)
+        val tvGenel: TextView = view.findViewById(R.id.tvBakimGenel)
+        val tvAralik: TextView = view.findViewById(R.id.tvBakimAralik)
+        val tvUyari: TextView = view.findViewById(R.id.tvBakimUyari)
         val btnTamamlandi: MaterialButton = view.findViewById(R.id.btnTamamlandi)
     }
 
@@ -32,8 +35,20 @@ class BakimKartlari(
     override fun onBindViewHolder(holder: BakimKarti, position: Int) {
         val bakim = bakimlar[position]
         val arac = araclar[bakim.aracId]
-        holder.tvArac.text = arac?.modelAdi.orEmpty()
+        holder.tvArac.text = arac?.gorunenAd.orEmpty()
         holder.tvIslem.text = bakim.islem
+        // Genel kontrol: aralık, gerekiyorsa servis uyarısı ve "Genel öneri" etiketi
+        val genel = bakim.genelId?.let { GenelBakimlar.bul(it) }
+        holder.tvGenel.text = GenelBakimlar.ETIKET
+        holder.tvGenel.visibility = if (genel != null) View.VISIBLE else View.GONE
+        holder.tvAralik.text = genel?.aralik
+        holder.tvAralik.visibility = if (genel != null) View.VISIBLE else View.GONE
+        val uyari = arac?.let { GenelBakimlar.servisUyarisi(bakim, it.km) }
+        holder.tvUyari.text = uyari
+        holder.tvUyari.visibility = if (uyari != null) View.VISIBLE else View.GONE
+        // Kontrol hatırlatmasında "Kontrol edildi", değişimlerde (üretici planı, parça ömrü, şanzıman yağı) "Değiştirildi"
+        val kontrol = genel != null || islemiAyir(bakim.islem).second
+        holder.btnTamamlandi.text = if (kontrol) "✓ Kontrol edildi" else "✓ Değiştirildi"
 
         // "Son Tarih: 12.03.2027" ve/veya "Son Km: 60.000 (12.300 km kaldı)" — hangisi önce gelirse
         holder.tvTarih.text = listOfNotNull(

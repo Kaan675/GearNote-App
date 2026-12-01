@@ -12,10 +12,12 @@ object KatalogSecimi {
     fun genelCekisler(tip: String): List<String> =
         if (tip == AracTipleri.MOTOSIKLET) MOTOSIKLET_CEKISLERI else OTOMOBIL_CEKISLERI
 
-    // Modelin kasalarının kapsadığı yıllar, yeniden eskiye. Örn. 2015-2024 + 2025-... -> 2026, 2025, ..., 2015
+    // Modelin ilk kasasından bu yıla kadar bütün yıllar, yeniden eskiye. Örn. ilk kasa 2015 -> 2026, 2025, ..., 2015
+    // Kasası olmayan yıllar da listede (katalogda eksik nesil olabilir); o yıl seçilince motor elle yazılır.
     fun kasaYillari(kasalar: List<Kasa>): List<Int> {
         val buYil = LocalDate.now().year
-        return kasalar.flatMap { it.baslangicYili..(it.bitisYili ?: buYil) }.distinct().sortedDescending()
+        val ilk = kasalar.minOfOrNull { it.baslangicYili } ?: return emptyList()
+        return (buYil downTo ilk).toList()
     }
 
     val EN_ESKI_YIL = 1900

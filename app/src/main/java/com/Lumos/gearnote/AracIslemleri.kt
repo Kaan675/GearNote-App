@@ -43,7 +43,10 @@ interface AracIslemleri {
                    COALESCE(md.tip, a.elle_tip, 'OTOMOBIL') AS tip,
                    a.yil, a.km, a.kasa_id, a.motor_id,
                    COALESCE(mt.ad, a.elle_motor, '')       AS motor_adi,
-                   a.paket_id, a.cekis
+                   a.paket_id, a.cekis,
+                   COALESCE(mr.rozet_adi, 0)               AS rozet_adi,
+                   mt.ad                                   AS katalog_motor_adi,
+                   a.sanziman_tipi
             FROM araclarim a
             LEFT JOIN modeller md ON md.id = a.model_id
             LEFT JOIN markalar mr ON mr.id = md.marka_id
