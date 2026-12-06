@@ -3,6 +3,7 @@ package com.Lumos.gearnote
 import android.content.Context
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
@@ -13,6 +14,7 @@ import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.checkbox.MaterialCheckBox
@@ -56,6 +58,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
     // Güncelleme modunda veritabanından yüklenen parça ve aracının km'si
     private var guncellenen: Parca? = null
     private var aracKm: Int? = null
+    private var kaydediliyor = false // Kaydet'e basıldı, kayıt sürüyor (çift kaydı önler)
 
     private lateinit var kok: View
     private fun <T : View> bul(id: Int): T = kok.findViewById(id)
@@ -118,6 +121,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
     // ---------------- Kaydet ----------------
 
     private fun kaydet() {
+        if (kaydediliyor) return // Kayıt sürerken ikinci basış görmezden gelinir
         val ad = metin(R.id.etParcaAdi)
         val kategori = bul<MaterialAutoCompleteTextView>(R.id.actKategori).text.toString().trim()
         val tur = ParcaTuru.etiketten(bul<MaterialAutoCompleteTextView>(R.id.actTur).text.toString().trim())
@@ -163,16 +167,30 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
 
         klavyeyiKapat()
         val context = requireContext()
+        // Kayıt başladı: buton kapanır, ikinci basışta aynı parça bir daha eklenmez
+        val btnKaydet = bul<MaterialButton>(R.id.btnParcaKaydet)
+        kaydediliyor = true
+        btnKaydet.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
-            val kaydedilen = if (eski != null) {
-                db.parcalar().guncelle(parca); parca
-            } else {
-                parca.copy(id = db.parcalar().ekle(parca))
+            try {
+                val kaydedilen = if (eski != null) {
+                    db.parcalar().guncelle(parca); parca
+                } else {
+                    parca.copy(id = db.parcalar().ekle(parca))
+                }
+                // Ömür girildiyse bir sonraki değişim Yaklaşan Bakımlar'a düşer
+                BakimHesaplayici.parcaninBakiminiKur(db, kaydedilen)
+                Toast.makeText(context, if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
+                parentFragmentManager.popBackStack()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Kayıt başarısız: kullanıcıya söylenir, buton tekrar açılır
+                Log.e("GearNote", "Parça kaydedilemedi", e)
+                Toast.makeText(context, "Parça kaydedilemedi, tekrar deneyin.", Toast.LENGTH_LONG).show()
+                kaydediliyor = false
+                btnKaydet.isEnabled = true
             }
-            // Ömür girildiyse bir sonraki değişim Yaklaşan Bakımlar'a düşer
-            BakimHesaplayici.parcaninBakiminiKur(db, kaydedilen)
-            Toast.makeText(context, if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
-            parentFragmentManager.popBackStack()
         }
     }
 

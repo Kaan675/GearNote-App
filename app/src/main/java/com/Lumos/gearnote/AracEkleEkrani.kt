@@ -3,13 +3,17 @@ package com.Lumos.gearnote
 import android.content.Context
 import android.os.Bundle
 import android.text.Editable
+import android.text.InputType
 import android.text.TextWatcher
+import android.text.method.DigitsKeyListener
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.os.bundleOf
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
@@ -18,7 +22,10 @@ import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.util.Locale
+import kotlin.math.roundToInt
 
 // 2. ekran: Araç Bilgileri formu. Hem yeni araç eklemek hem de var olan aracı güncellemek için kullanılır.
 //
@@ -39,6 +46,14 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         private const val MOTOR_LISTEDE_YOK = "Listede yok, elle yazacağım"
         private const val BILMIYORUM = "Bilmiyorum"
         private const val MOTOR_IPUCU = "Emin değilseniz ruhsatınızdaki silindir hacmi ve motor gücüne bakın."
+
+        // Motor elle yazılırken: hacim sayı olarak, yakıt listeden. Kayıtta "1.6 Dizel" / "650 cc Benzin" / "Elektrik" olur.
+        private const val ELEKTRIK = "Elektrik"
+        private val YAKITLAR = listOf("Benzin", "Dizel", "LPG", "Hibrit", ELEKTRIK)
+        private val OTOMOBIL_HACIM_LT = 0.6..10.0   // litre
+        private val MOTOSIKLET_HACIM_CC = 50..3000  // cc
+        // Kayıtlı elle motoru güncelleme ekranında geri bölmek için: "1.6 Dizel", "650 cc Benzin", "Elektrik"
+        private val ELLE_MOTOR_DESENI = Regex("""^(?:(\d+(?:\.\d+)?)\s*(cc)?\s+)?(Benzin|Dizel|LPG|Hibrit|Elektrik)$""")
 
         // Ekran döndürülünce seçimleri geri yüklemek için
         private const val K_MARKA = "marka"; private const val K_MODEL = "model"
@@ -83,6 +98,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
     // Kod kutulara yazı yazarken "kullanıcı değiştirdi" sanıp seçimleri sıfırlamasın diye
     private var programatik = false
+    private var kaydediliyor = false        // Kaydet'e basıldı, kayıt sürüyor (çift kaydı önler)
 
     // ---------- Görünümler ----------
     private lateinit var kok: View
@@ -93,6 +109,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
     private val tgSanziman get() = kok.findViewById<MaterialButtonToggleGroup>(R.id.tgSanziman)
     private val actYil get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actYil)
     private val actMotor get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actMotor)
+    private val actYakit get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actYakit)
     private val actPaket get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actPaket)
     private val actCekis get() = kok.findViewById<MaterialAutoCompleteTextView>(R.id.actCekis)
     private val etKm get() = kok.findViewById<TextInputEditText>(R.id.etKm)
@@ -176,10 +193,14 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             if (model != null && it != model.ad) { secilenModel = null; yiliSifirla() }
         }
 
-        // Elle modda araç tipi değişince çekiş listesi değişir
+        // Elle modda araç tipi değişince çekiş listesi ve motor hacmi birimi (litre / cc) değişir
         tgElleTip.addOnButtonCheckedListener { _, _, secili ->
             if (secili && cbListedeYok.isChecked) cekisListesiniKur(KatalogSecimi.genelCekisler(aktifTip()))
+            if (secili && motorElle) motorElleAlanlari()
         }
+
+        // Yakıt "Elektrik" seçilince motor hacmi sorulmaz
+        actYakit.doAfterTextChanged { elektrikMi() }
 
         // Şanzıman değişince motor listesi o şanzımanda satılan motorlara göre yeniden kurulur
         tgSanziman.addOnButtonCheckedListener { _, _, _ ->
@@ -233,8 +254,9 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
     // Kodun kutulara yazdığı yazılar dinleyicileri tetiklemesin
     private inline fun programatikOlarak(islem: () -> Unit) {
+        val onceki = programatik // İç içe çağrılırsa (örn. yakıt dinleyicisi) dıştaki blok bozulmasın
         programatik = true
-        try { islem() } finally { programatik = false }
+        try { islem() } finally { programatik = onceki }
     }
 
     // =====================================================================
@@ -349,6 +371,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
         if (sanzimanBilgisiVar && tip == null) {
             motorlar = emptyList(); motorElle = false
+            motorListeAlanlari()
             listeKutusu(R.id.tilMotor, actMotor, AramaliListe(requireContext(), emptyList<Motor>(), { it.ad }), "Motor (önce şanzımanı seçin)")
             til(R.id.tilMotor).helperText = null
             return
@@ -366,6 +389,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             return
         }
         motorElle = false
+        motorListeAlanlari()
         listeKutusu(R.id.tilMotor, actMotor,
             AramaliListe(requireContext(), motorlar, { motorEtiketi(it) }, MOTOR_LISTEDE_YOK, BILMIYORUM), "Motor")
         til(R.id.tilMotor).helperText = MOTOR_IPUCU
@@ -387,9 +411,71 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         secilenMotor = null
         motorBilinmiyor = false
         motorElle = true
-        yaziKutusu(R.id.tilMotor, actMotor, "Motor (örn. 1.6 Dizel)")
-        programatikOlarak { actMotor.setText("") }
+        programatikOlarak { actMotor.setText(""); actYakit.setText("", false) }
+        motorElleAlanlari()
         actMotor.requestFocus()
+    }
+
+    // Motor katalog listesinden seçiliyor: yazı klavyesi, yakıt kutusu gizli
+    private fun motorListeAlanlari() {
+        actMotor.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS or
+            InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        til(R.id.tilMotor).isEnabled = true
+        til(R.id.tilYakit).visibility = View.GONE
+    }
+
+    // Motor elle yazılıyor: hacim (sayı klavyesi; otomobilde litre, motosiklette cc) + yakıt listesi
+    private fun motorElleAlanlari() {
+        val motosiklet = motorTipi() == AracTipleri.MOTOSIKLET
+        yaziKutusu(R.id.tilMotor, actMotor, if (motosiklet) "Motor hacmi (cc), örn. 650" else "Motor hacmi (L), örn. 1.6")
+        actMotor.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+        actMotor.keyListener = DigitsKeyListener.getInstance("0123456789.,") // "1,6" de yazılabilsin
+        til(R.id.tilYakit).visibility = View.VISIBLE
+        actYakit.setAdapter(AramaliListe(requireContext(), YAKITLAR, { it }))
+        elektrikMi()
+    }
+
+    // Elektrikli araçta motor hacmi yoktur: kutu kapanır ve boşaltılır
+    private fun elektrikMi() {
+        val elektrik = motorElle && actYakit.text.toString() == ELEKTRIK
+        til(R.id.tilMotor).isEnabled = !elektrik
+        if (elektrik) {
+            programatikOlarak { actMotor.setText("") }
+            til(R.id.tilMotor).error = null
+        }
+    }
+
+    // Motor hacmi birimi aracın tipine göre: listede yoksa seçilen tip, katalogdaysa modelin tipi
+    private fun motorTipi(): String =
+        if (cbListedeYok.isChecked) aktifTip() else secilenModel?.tip ?: AracTipleri.OTOMOBIL
+
+    // Hacim + yakıttan kaydedilecek motor yazısı. Geçersizse (0.0, aralık dışı, yakıt seçilmedi) null.
+    //   Otomobil: "1,6" + Dizel -> "1.6 Dizel"   Motosiklet: "650" + Benzin -> "650 cc Benzin   Elektrik -> "Elektrik"
+    private fun elleMotorYazisi(hacimYazi: String): String? {
+        val yakit = actYakit.text.toString()
+        if (yakit !in YAKITLAR) return null
+        if (yakit == ELEKTRIK) return ELEKTRIK
+        val hacim = hacimYazi.replace(',', '.').toDoubleOrNull() ?: return null
+        return if (motorTipi() == AracTipleri.MOTOSIKLET) {
+            val cc = hacim.roundToInt()
+            if (cc in MOTOSIKLET_HACIM_CC) "$cc cc $yakit" else null
+        } else {
+            if (hacim in OTOMOBIL_HACIM_LT) "${String.format(Locale.US, "%.1f", hacim)} $yakit" else null
+        }
+    }
+
+    // Kayıtlı elle motoru ("1.6 Dizel", "650 cc Benzin", "Elektrik") hacim ve yakıt kutularına böler.
+    // Eski biçimde serbest yazılmışsa ("1.6 Multijet") kutular boş kalır, eski yazı ipucu olarak gösterilir.
+    private fun elleMotoruDoldur(elleMotor: String?) {
+        motorElleAlanlari()
+        val parca = elleMotor?.let { ELLE_MOTOR_DESENI.find(it.trim()) }
+        programatikOlarak {
+            actMotor.setText(parca?.groupValues?.get(1).orEmpty())
+            actYakit.setText(parca?.groupValues?.get(3).orEmpty(), false)
+        }
+        elektrikMi()
+        til(R.id.tilMotor).helperText =
+            if (parca == null && !elleMotor.isNullOrBlank()) "Eski kayıt: \"$elleMotor\" – hacmi ve yakıtı yeniden girin" else null
     }
 
     // ---------- Sıfırlama: bir seçim değişince ondan sonrakiler temizlenir ----------
@@ -414,9 +500,9 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
     private fun motoruSifirla() {
         motorlar = emptyList(); secilenMotor = null; motorElle = true; motorBilinmiyor = false
-        yaziKutusu(R.id.tilMotor, actMotor, "Motor (örn. 1.6 Dizel)")
+        programatikOlarak { actMotor.setText(""); actYakit.setText("", false) }
+        motorElleAlanlari()
         til(R.id.tilMotor).helperText = null
-        programatikOlarak { actMotor.setText("") }
         paketler = emptyList(); secilenPaket = null
         til(R.id.tilPaket).visibility = View.GONE
         programatikOlarak { actPaket.setText("", false) }
@@ -499,7 +585,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             }
             else -> {
                 if (motorlar.isNotEmpty()) motoruElleYaz()
-                programatikOlarak { actMotor.setText(arac.elleMotor.orEmpty(), false) }
+                elleMotoruDoldur(arac.elleMotor)
             }
         }
         val paket = paketler.find { it.id == arac.paketId }
@@ -513,6 +599,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
     private suspend fun secimleriGeriYukle(durum: Bundle) {
         val yil = actYil.text.toString().toIntOrNull()
         val motorYazisi = actMotor.text.toString()
+        val yakitYazisi = actYakit.text.toString()
         val cekisYazisi = actCekis.text.toString()
 
         if (cbListedeYok.isChecked) {
@@ -547,11 +634,15 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             }
             secilenPaket = paketler.find { it.id == durum.getInt(K_PAKET, -1) }
         }
+        // Motor elle yazılıyorsa hacim/yakıt kutuları yeniden kurulur (görünürlük döndürmede korunmaz)
+        if (motorElle) motorElleAlanlari()
         programatikOlarak {
             actMotor.setText(motorYazisi, false)
+            if (motorElle) actYakit.setText(yakitYazisi, false)
             if (paketler.isNotEmpty()) actPaket.setText(secilenPaket?.ad ?: BILMIYORUM, false)
             if (cekisYazisi in cekisSecenekleri) actCekis.setText(cekisYazisi, false)
         }
+        elektrikMi()
     }
 
     // =====================================================================
@@ -559,6 +650,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
     // =====================================================================
 
     private fun kaydet() {
+        if (kaydediliyor) return // Kayıt sürerken ikinci basış görmezden gelinir
         val listedeYok = cbListedeYok.isChecked
         val markaYazi = actMarka.text.toString().trim()
         val modelYazi = actModel.text.toString().trim()
@@ -584,9 +676,22 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         val yilListede = kasalar.isEmpty() || (yil != null && yil in KatalogSecimi.kasaYillari(kasalar))
         kontrol(R.id.tilYil, yil != null && yil in yilAraligi && yilListede,
             if (kasalar.isNotEmpty()) "Listeden bir yıl seçin" else "${yilAraligi.first} ile ${yilAraligi.last} arası bir yıl girin")
-        // Liste varsa listeden (ya da "Bilmiyorum") seçilmeli; liste yoksa elle yazılmalı
-        kontrol(R.id.tilMotor, secilenMotor != null || motorBilinmiyor || (motorElle && motorYazi.isNotEmpty()),
-            if (motorElle) "Motoru yazın" else "Listeden seçin (emin değilseniz \"Bilmiyorum\")")
+        // Liste varsa listeden (ya da "Bilmiyorum") seçilmeli; liste yoksa hacim + yakıt elle girilmeli
+        val elleMotor = if (motorElle && secilenMotor == null && !motorBilinmiyor) elleMotorYazisi(motorYazi) else null
+        if (motorElle && secilenMotor == null && !motorBilinmiyor) {
+            val yakit = actYakit.text.toString()
+            kontrol(R.id.tilYakit, yakit in YAKITLAR, "Yakıt seçin")
+            if (yakit != ELEKTRIK) {
+                kontrol(R.id.tilMotor, elleMotor != null,
+                    if (motorTipi() == AracTipleri.MOTOSIKLET) "50 ile 3000 cc arası bir hacim yazın (örn. 650)"
+                    else "0,6 ile 10,0 litre arası bir hacim yazın (örn. 1.6)")
+            } else {
+                til(R.id.tilMotor).error = null
+            }
+        } else {
+            kontrol(R.id.tilMotor, secilenMotor != null || motorBilinmiyor,
+                "Listeden seçin (emin değilseniz \"Bilmiyorum\")")
+        }
         kontrol(R.id.tilCekis, cekis in cekisSecenekleri, "Çekiş seçin")
         val sanzimanTipi = secilenSanzimanTipi()
         if (sanzimanTipi == null) { sanzimanUyarisi("Şanzımanı seçin"); gecerli = false }
@@ -604,7 +709,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             km = km,
             kasaId = if (listedeYok) null else secilenKasa?.id,
             motorId = secilenMotor?.id,
-            elleMotor = if (secilenMotor == null && !motorBilinmiyor) motorYazi else null, // ikisi de boş = "Bilmiyorum"
+            elleMotor = elleMotor, // "1.6 Dizel" / "650 cc Benzin" / "Elektrik"; motor_id ile ikisi de boş = "Bilmiyorum"
             paketId = secilenPaket?.id,
             cekis = cekis,
             sanzimanTipi = sanzimanTipi
@@ -612,22 +717,36 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
 
         klavyeyiKapat()
         val aktivite = requireActivity() as AnaAktivite
+        // Kayıt başladı: buton kapanır, ikinci basışta aynı araç bir daha eklenmez
+        val btnKaydet = kok.findViewById<MaterialButton>(R.id.btnKaydet)
+        kaydediliyor = true
+        btnKaydet.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
-            if (guncellemeModu) {
-                val eski = db.araclar().kayit(kayit.id)
-                db.araclar().guncelle(kayit)
-                // Kasa ya da motor değiştiyse (örn. "Bilmiyorum" -> "320d") kitapçık bakımları yeniden hesaplanır
-                if (eski == null || eski.kasaId != kayit.kasaId || eski.motorId != kayit.motorId ||
-                    eski.sanzimanTipi != kayit.sanzimanTipi || eski.yil != kayit.yil) {
-                    BakimHesaplayici.aracinPlanlariniKur(db, kayit.id)
+            try {
+                if (guncellemeModu) {
+                    val eski = db.araclar().kayit(kayit.id)
+                    db.araclar().guncelle(kayit)
+                    // Kasa ya da motor değiştiyse (örn. "Bilmiyorum" -> "320d") kitapçık bakımları yeniden hesaplanır
+                    if (eski == null || eski.kasaId != kayit.kasaId || eski.motorId != kayit.motorId ||
+                        eski.sanzimanTipi != kayit.sanzimanTipi || eski.yil != kayit.yil) {
+                        BakimHesaplayici.aracinPlanlariniKur(db, kayit.id)
+                    }
+                    Toast.makeText(aktivite, "Araç güncellendi", Toast.LENGTH_SHORT).show()
+                    parentFragmentManager.popBackStack()
+                } else {
+                    val yeniId = db.araclar().ekle(kayit)
+                    BakimHesaplayici.aracinPlanlariniKur(db, yeniId) // Kitapçıktaki planlardan yaklaşan bakımlar
+                    Toast.makeText(aktivite, "Araç kaydedildi", Toast.LENGTH_SHORT).show()
+                    aktivite.anaEkraniDegistir(GarajEkrani())
                 }
-                Toast.makeText(aktivite, "Araç güncellendi", Toast.LENGTH_SHORT).show()
-                parentFragmentManager.popBackStack()
-            } else {
-                val yeniId = db.araclar().ekle(kayit)
-                BakimHesaplayici.aracinPlanlariniKur(db, yeniId) // Kitapçıktaki planlardan yaklaşan bakımlar
-                Toast.makeText(aktivite, "Araç kaydedildi", Toast.LENGTH_SHORT).show()
-                aktivite.anaEkraniDegistir(GarajEkrani())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Kayıt başarısız: kullanıcıya söylenir, buton tekrar açılır
+                Log.e("GearNote", "Araç kaydedilemedi", e)
+                Toast.makeText(aktivite, "Araç kaydedilemedi, tekrar deneyin.", Toast.LENGTH_LONG).show()
+                kaydediliyor = false
+                btnKaydet.isEnabled = true
             }
         }
     }

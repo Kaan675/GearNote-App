@@ -1,6 +1,7 @@
 package com.Lumos.gearnote
 
 import android.content.DialogInterface
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import com.google.android.material.button.MaterialButtonToggleGroup
@@ -9,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.room.withTransaction
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -102,16 +104,35 @@ object BakimTamamlaPenceresi {
             // Biri başarısız olursa hiçbiri yapılmaz.
             val db = Veritabani.getir(context)
             fragment.viewLifecycleOwner.lifecycleScope.launch {
-                // Kitapçık planından ya da parça ömründen geldiyse bir sonrakini hesapla
-                val sonraki = BakimHesaplayici.sonraki(db, bakim, km, tarih, degistirildi)
-                db.withTransaction {
-                    db.bakimlar().tamamla(bakim, kayit, sonraki)
-                    db.araclar().kmArtir(bakim.aracId, km)
+                try {
+                    // Kitapçık planından ya da parça ömründen geldiyse bir sonrakini hesapla
+                    val sonraki = BakimHesaplayici.sonraki(db, bakim, km, tarih, degistirildi)
+                    db.withTransaction {
+                        db.bakimlar().tamamla(bakim, kayit, sonraki)
+                        db.araclar().kmArtir(bakim.aracId, km)
+                    }
+                    // Eski kart silinip yerine bir sonraki geldiği için kullanıcı yeni tarihi görsün:
+                    // "Akü değişimi kaydedildi. Sonraki: 06.12.2027"
+                    Toast.makeText(context, tamamlamaMesaji(kayit.islem, sonraki), Toast.LENGTH_LONG).show()
+                    tamamlaninca()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e("GearNote", "Bakım kaydedilemedi", e)
+                    Toast.makeText(context, "Bakım kaydedilemedi, tekrar deneyin.", Toast.LENGTH_LONG).show()
                 }
-                Toast.makeText(context, "Bakım geçmişine eklendi", Toast.LENGTH_SHORT).show()
-                tamamlaninca()
             }
         }
+    }
+
+    // "Akü değişimi kaydedildi. Sonraki: 06.12.2027" / "... Sonraki: 06.12.2027 ya da 75.000 km"
+    // Bir sonraki yoksa (elle girilmiş tek seferlik bakım) sadece kaydedildiği söylenir.
+    private fun tamamlamaMesaji(islem: String, sonraki: Bakim?): String {
+        val ne = listOfNotNull(
+            sonraki?.sonTarih?.format(tarihBicimi),
+            sonraki?.sonKm?.let { "${it.binlikNokta()} km" }
+        ).joinToString(" ya da ")
+        return if (ne.isEmpty()) "$islem bakım geçmişine eklendi." else "$islem kaydedildi. Sonraki: $ne"
     }
 
     private fun tarihiCoz(metin: String): LocalDate? =

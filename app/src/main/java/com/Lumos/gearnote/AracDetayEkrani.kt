@@ -1,17 +1,22 @@
 package com.Lumos.gearnote
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -41,6 +46,44 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
         }
         view.findViewById<MaterialButton>(R.id.btnTumParcalar).setOnClickListener {
             (requireActivity() as AnaAktivite).ekranAc(ParcalarEkrani.yeni(aracId))
+        }
+        view.findViewById<MaterialButton>(R.id.btnAracSil).setOnClickListener { silmeyiSor() }
+    }
+
+    // ---------------- Aracı Sil ----------------
+
+    // Onay sorulur; "Sil" denirse araç silinir. Bakımları, bakım geçmişi ve parçaları veritabanındaki
+    // CASCADE kuralıyla kendiliğinden silinir; kitapçıklar (SET_NULL) "Araç seçilmedi" olarak kalır.
+    private fun silmeyiSor() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val arac = db.araclar().kayit(aracId) ?: return@launch
+            val ad = db.araclar().bilgileriyle(aracId)?.gorunenAd ?: "Araç"
+            val context = requireContext()
+            MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
+                .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
+                .setTitle("$ad silinsin mi?")
+                .setMessage("Aracın yaklaşan bakımları, bakım geçmişi ve parçaları da silinir. Bu işlem geri alınamaz.\n\n" +
+                    "Eklediğiniz kitapçıklar silinmez, \"Araç seçilmedi\" olarak kalır.")
+                .setNegativeButton("Vazgeç", null)
+                .setPositiveButton("Sil") { _, _ -> sil(arac) }
+                .show()
+        }
+    }
+
+    private fun sil(arac: AracKaydi) {
+        val aktivite = requireActivity() as AnaAktivite
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                db.araclar().sil(arac)
+                Toast.makeText(aktivite, "Araç silindi", Toast.LENGTH_SHORT).show()
+                // Garajım'a dön; geri tuşu silinmiş aracın detayına götürmesin diye geçmiş temizlenir
+                aktivite.anaEkraniDegistir(GarajEkrani())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("GearNote", "Araç silinemedi", e)
+                Toast.makeText(aktivite, "Araç silinemedi, tekrar deneyin.", Toast.LENGTH_LONG).show()
+            }
         }
     }
 

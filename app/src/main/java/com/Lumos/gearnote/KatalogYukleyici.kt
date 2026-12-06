@@ -24,11 +24,20 @@ object KatalogYukleyici {
 
     // Dosya okuma ve json çözme ekranı dondurmasın diye arka planda (IO) yapılır
     suspend fun yukleGerekirse(context: Context) = withContext(Dispatchers.IO) {
-        val json = JSONObject(context.assets.open(DOSYA).bufferedReader(Charsets.UTF_8).use { it.readText() })
-        val surum = json.getInt("surum")
-
         val ayarlar = context.getSharedPreferences(AYARLAR, Context.MODE_PRIVATE)
         val katalog = Veritabani.getir(context).katalog()
+
+        // Önce sadece dosyanın başındaki sürüm okunur; katalog zaten bu sürümle yüklüyse
+        // 3,4 MB'lık dosyanın tamamını okumadan hemen çıkılır.
+        val bastakiSurum = dosyaSurumu(context)
+        if (bastakiSurum != null && ayarlar.getInt(SURUM_ANAHTARI, -1) == bastakiSurum && katalog.markaSayisi() > 0) {
+            return@withContext
+        }
+
+        // Yükleme gerekiyor: dosyanın tamamı okunur
+        val json = JSONObject(context.assets.open(DOSYA).bufferedReader(Charsets.UTF_8).use { it.readText() })
+        val surum = json.getInt("surum")
+        // Baştan sürüm okunamadıysa (yedek yol) kontrol burada yapılır
         if (ayarlar.getInt(SURUM_ANAHTARI, -1) == surum && katalog.markaSayisi() > 0) return@withContext
 
         val markalar = mutableListOf<Marka>()
@@ -93,6 +102,17 @@ object KatalogYukleyici {
         "I" -> AracTipleri.IKISI
         else -> AracTipleri.OTOMOBIL
     }
+
+    // katalog.json'un ilk 200 karakterinden "surum" değerini okur ("surum": 7 dosyanın en başındadır).
+    // Bulamazsa null döner; o zaman dosyanın tamamı okunup sürüm oradan alınır.
+    private fun dosyaSurumu(context: Context): Int? {
+        val bas = CharArray(200)
+        val okunan = context.assets.open(DOSYA).bufferedReader(Charsets.UTF_8).use { it.read(bas) }
+        if (okunan <= 0) return null
+        return SURUM_DESENI.find(String(bas, 0, okunan))?.groupValues?.get(1)?.toIntOrNull()
+    }
+
+    private val SURUM_DESENI = Regex("\"surum\"\\s*:\\s*(\\d+)")
 
     // ---- json yardımcıları ----
     private fun JSONArray?.nesneler(): List<JSONObject> =

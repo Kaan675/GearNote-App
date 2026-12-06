@@ -1,19 +1,32 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Yedekleme kuralları (Android 12 ve üzeri).
+   Sadece burada adı geçen dosyalar yedeklenir; geri kalan her şey (önbellek, geçici dosyalar) dışarıda kalır.
+   Yedeklenenler: araç/bakım/parça/kitapçık veritabanı, kullanıcının eklediği kitapçık dosyaları ve ayarlar.
 -->
 <data-extraction-rules>
-    <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+
+    <!-- Google hesabına bulut yedeği: sadece uçtan uca şifreleme varsa (telefonda ekran kilidi açıksa).
+         Şifreleme yoksa veriler buluta hiç gönderilmez. -->
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="database" path="gearnote.db" />
+        <include domain="database" path="gearnote.db-wal" />
+        <include domain="database" path="gearnote.db-shm" />
+        <include domain="file" path="kitapciklar/" />
+        <include domain="sharedpref" path="ayarlar.xml" />
+        <include domain="sharedpref" path="bakim.xml" />
+        <include domain="sharedpref" path="katalog.xml" />
     </cloud-backup>
-    <!--
+
+    <!-- Yeni telefona doğrudan aktarım (kablo / Wi-Fi ile telefondan telefona) -->
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <include domain="database" path="gearnote.db" />
+        <include domain="database" path="gearnote.db-wal" />
+        <include domain="database" path="gearnote.db-shm" />
+        <include domain="file" path="kitapciklar/" />
+        <include domain="sharedpref" path="ayarlar.xml" />
+        <include domain="sharedpref" path="bakim.xml" />
+        <include domain="sharedpref" path="katalog.xml" />
     </device-transfer>
-    -->
+
 </data-extraction-rules>

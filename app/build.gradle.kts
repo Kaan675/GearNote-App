@@ -32,6 +32,11 @@ android {
     }
 }
 
+// Room veritabanı şemasının (her sürüm için bir JSON) yazılacağı klasör: app/schemas
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)

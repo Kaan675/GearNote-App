@@ -177,6 +177,20 @@
                 android:popupBackground="@color/gn_kutu_arkaplan" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Yakıt: sadece motor elle yazılırken görünür (hacim yukarıdaki kutuya sayı olarak yazılır) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilYakit"
+            style="@style/GearNote.AcilirListe"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actYakit"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Yakıt"
+                android:inputType="none"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- Paket: sadece kasanın paket bilgisi varsa görünür; "Bilmiyorum" seçilebilir -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPaket"

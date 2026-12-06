@@ -205,5 +205,21 @@
             android:textSize="18sp"
             app:cornerRadius="30dp" />
 
+        <!-- 6. Aracı Sil: yanlışlıkla basılmasın diye içi boş (çerçeveli) buton; basınca onay sorulur -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAracSil"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:text="Aracı Sil"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_menu_secili_yazi"
+            android:textSize="18sp"
+            app:cornerRadius="30dp"
+            app:strokeColor="@color/gn_kirmizi" />
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

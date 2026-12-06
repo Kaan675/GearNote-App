@@ -25,7 +25,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     // 7: yaklasan_bakimlar.takip_km / takip_tarihi / kontrol_sayisi (genel kontrol takibi)
     // 8: kitapciklar tablosu (kullanıcının eklediği servis kitapçıkları)
     version = 8,
-    exportSchema = false
+    // Her sürümün tablo yapısı app/schemas/ klasörüne JSON olarak yazılır (Git'e eklenmeli);
+    // böylece migration'lar önceki sürümün şemasıyla karşılaştırılıp test edilebilir.
+    exportSchema = true
 )
 @TypeConverters(Donusturuculer::class)
 abstract class Veritabani : RoomDatabase() {

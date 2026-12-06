@@ -6,6 +6,7 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -17,6 +18,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class AnaAktivite : AppCompatActivity() {
@@ -66,8 +68,13 @@ class AnaAktivite : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 KatalogYukleyici.yukleGerekirse(applicationContext)
+            } catch (e: CancellationException) {
+                throw e // Ekran kapanırken görev iptal edildi; bu bir hata değil, iptal devam etmeli
             } catch (e: Exception) {
                 Log.e("GearNote", "Katalog yüklenemedi", e)
+                // Katalog olmadan Araç Ekle'de marka listesi boş kalır; kullanıcı nedenini bilsin
+                Toast.makeText(this@AnaAktivite,
+                    "Araç kataloğu yüklenemedi. Uygulamayı kapatıp yeniden açın.", Toast.LENGTH_LONG).show()
             }
             // Genel kontrol listesi değişince (GenelBakimlar.SURUM) daha önce eklenmiş araçlara eksikler bir kez eklenir
             try {
@@ -76,6 +83,8 @@ class AnaAktivite : AppCompatActivity() {
                     BakimHesaplayici.genelOnerileriTamamla(Veritabani.getir(applicationContext))
                     ayarlar.edit().putInt("genel_kontrol_surumu", GenelBakimlar.SURUM).apply()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("GearNote", "Genel öneriler eklenemedi", e)
             }

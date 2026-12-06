@@ -1,13 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Yedekleme kuralları (Android 10 ve 11; Android 12+ data_extraction_rules.xml'i kullanır).
+   Sadece burada adı geçen dosyalar yedeklenir ve sadece yedek uçtan uca şifreleniyorsa
+   (requireFlags="clientSideEncryption", yani telefonda ekran kilidi varsa).
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <include domain="database" path="gearnote.db" requireFlags="clientSideEncryption" />
+    <include domain="database" path="gearnote.db-wal" requireFlags="clientSideEncryption" />
+    <include domain="database" path="gearnote.db-shm" requireFlags="clientSideEncryption" />
+    <include domain="file" path="kitapciklar/" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="ayarlar.xml" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="bakim.xml" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="katalog.xml" requireFlags="clientSideEncryption" />
 </full-backup-content>
