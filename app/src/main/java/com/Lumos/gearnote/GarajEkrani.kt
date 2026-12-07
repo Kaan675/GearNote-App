@@ -22,7 +22,9 @@ class GarajEkrani : Fragment(R.layout.ekran_garaj) {
     override fun onResume() {
         super.onResume()
         viewLifecycleOwner.lifecycleScope.launch {
-            val araclar = Veritabani.getir(requireContext()).araclar().hepsiBilgileriyle()
+            val araclar = guvenliOku("Araçlar yüklenemedi") {
+                Veritabani.getir(requireContext()).araclar().hepsiBilgileriyle()
+            } ?: return@launch
             val view = view ?: return@launch
             // Tip artık modelden kesin olarak gelir (elle eklenenlerde kullanıcının seçtiği tip)
             val motosikletler = araclar.filter { it.tip == AracTipleri.MOTOSIKLET }

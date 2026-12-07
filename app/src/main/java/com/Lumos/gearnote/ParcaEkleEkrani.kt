@@ -2,12 +2,10 @@ package com.Lumos.gearnote
 
 import android.content.Context
 import android.os.Bundle
-import android.text.InputType
 import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -35,6 +33,8 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
     companion object {
         private const val ARG_ARAC_ID = "aracId"
         private const val ARG_PARCA_ID = "parcaId"
+        private const val ARACLA_GELDI_UYARISI =
+            "Araçla gelen parçada değişim hatırlatması oluşmaz. Hatırlatma için işareti kaldırıp takıldığı km ve tarihi yazın."
 
         // Bu araca yeni parça ekler
         fun yeni(aracId: Long) = ParcaEkleEkrani().apply {
@@ -78,10 +78,12 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             et.addTextChangedListener(BinlikNoktaIzleyici(et))
         }
 
-        // "Araçla birlikte geldi" işaretliyse tarih ve km sorulmaz
+        // "Araçla birlikte geldi" işaretliyse tarih ve km sorulmaz. O zaman takıldığı km/tarih bilinmediği için
+        // ömür girilse bile değişim hatırlatması hesaplanamaz; kullanıcı bunu ömür kutusunun altında görür.
         val cbAraclaGeldi = bul<MaterialCheckBox>(R.id.cbAraclaGeldi)
         cbAraclaGeldi.setOnCheckedChangeListener { _, isaretli ->
             bul<LinearLayout>(R.id.llTakilmaBilgisi).visibility = if (isaretli) View.GONE else View.VISIBLE
+            bul<TextInputLayout>(R.id.tilOmurKm).helperText = if (isaretli) ARACLA_GELDI_UYARISI else null
         }
 
         // Tarih alanına dokununca takvim açılır
@@ -100,6 +102,17 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                 if (savedInstanceState == null) formuDoldur(parca)
                 sokulduButonunuKur(parca)
             }
+        } else {
+            // Yeni parça: takılma tarihi bugün olarak hazır gelir (ekran döndürülünce kullanıcının seçtiği korunur)
+            if (savedInstanceState == null) {
+                bul<TextInputEditText>(R.id.etTakilmaTarihi).setText(LocalDate.now().format(tarihBicimi))
+            }
+            // Takıldığı km'nin aracın km'sini geçmediğini kontrol etmek için aracın km'si
+            viewLifecycleOwner.lifecycleScope.launch {
+                aracKm = guvenliOku("Araç bilgisi yüklenemedi") {
+                    db.araclar().kayit(requireArguments().getLong(ARG_ARAC_ID))?.km
+                }
+            }
         }
     }
 
@@ -108,7 +121,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         bul<MaterialAutoCompleteTextView>(R.id.actKategori).setText(parca.kategori, false)
         bul<MaterialAutoCompleteTextView>(R.id.actTur).setText(parca.tur.etiket, false)
         bul<TextInputEditText>(R.id.etParcaMarka).setText(parca.markaModel)
-        bul<MaterialCheckBox>(R.id.cbAraclaGeldi).isChecked = parca.araclaGeldi
+        bul<MaterialCheckBox>(R.id.cbAraclaGeldi).isChecked = parca.araclaGeldi // dinleyici uyarıyı da gösterir
         bul<TextInputEditText>(R.id.etTakilmaTarihi).setText(parca.takilmaTarihi?.format(tarihBicimi).orEmpty())
         bul<TextInputEditText>(R.id.etTakildigiKm).setText(parca.takildigiKm?.toString().orEmpty())
         bul<TextInputEditText>(R.id.etFiyat).setText(parca.fiyat?.toString().orEmpty())
@@ -139,9 +152,27 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         kontrol(R.id.tilParcaAdi, ad.isNotEmpty(), "Parça adını yazın")
         kontrol(R.id.tilKategori, kategori.isNotEmpty(), "Kategori seçin")
         kontrol(R.id.tilTur, tur != null, "Tür seçin")
-        // Araçla gelmediyse ne zaman ve kaç km'de takıldığı zorunlu
-        kontrol(R.id.tilTakilmaTarihi, araclaGeldi || tarih != null, "Takılma tarihini seçin")
-        kontrol(R.id.tilTakildigiKm, araclaGeldi || takildigiKm != null, "Takıldığı km'yi yazın")
+        // Araçla gelmediyse ne zaman ve kaç km'de takıldığı zorunlu; tarih ileride, km aracınkinden büyük olamaz
+        val tarihHatasi = when {
+            araclaGeldi -> null
+            tarih == null -> "Takılma tarihini seçin"
+            tarih.isAfter(LocalDate.now()) -> "İleri bir tarih olamaz"
+            else -> null
+        }
+        kontrol(R.id.tilTakilmaTarihi, tarihHatasi == null, tarihHatasi.orEmpty())
+        val mevcutKm = aracKm // Alan (var) olduğu için yerel kopya: null kontrolünden sonra güvenle kullanılır
+        val kmHatasi = when {
+            araclaGeldi -> null
+            takildigiKm == null -> "Takıldığı km'yi yazın"
+            mevcutKm != null && takildigiKm > mevcutKm -> "Aracın km'sinden (${mevcutKm.binlikNokta()}) büyük olamaz"
+            else -> null
+        }
+        kontrol(R.id.tilTakildigiKm, kmHatasi == null, kmHatasi.orEmpty())
+        // Ömür 0 olursa değişim hemen "zamanı geldi" görünür; boş bırakılabilir ama 0 olamaz
+        val omurKm = metin(R.id.etOmurKm).noktasizSayi()
+        val omurAy = metin(R.id.etOmurAy).toIntOrNull()
+        kontrol(R.id.tilOmurKm, omurKm == null || omurKm > 0, "0'dan büyük olmalı")
+        kontrol(R.id.tilOmurAy, omurAy == null || omurAy > 0, "0'dan büyük olmalı")
         if (!gecerli || tur == null) return
 
         val eski = guncellenen
@@ -158,8 +189,8 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             takildigiKm = if (araclaGeldi) null else takildigiKm,
             fiyat = metin(R.id.etFiyat).noktasizSayi(),
             servisYeri = metin(R.id.etServisYeri),
-            omurKm = metin(R.id.etOmurKm).noktasizSayi(),
-            omurAy = metin(R.id.etOmurAy).toIntOrNull(),
+            omurKm = omurKm,
+            omurAy = omurAy,
             not = metin(R.id.etParcaNot),
             sokulmeTarihi = eski?.sokulmeTarihi, // Sökülme bilgisi sadece "Söküldü" butonuyla değişir
             sokulduguKm = eski?.sokulduguKm
@@ -222,32 +253,35 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
 
         buton.setOnClickListener {
             // Kaç km'de söküldüğünü sor; aracın şu anki km'si hazır yazılı gelir
-            val etKm = TextInputEditText(requireContext()).apply {
-                hint = "Söküldüğü km"
-                inputType = InputType.TYPE_CLASS_NUMBER
-                keyListener = android.text.method.DigitsKeyListener.getInstance("0123456789.")
-                addTextChangedListener(BinlikNoktaIzleyici(this))
-                aracKm?.let { setText(it.toString()) }
-            }
-            val bosluk = (20 * resources.displayMetrics.density).toInt()
-            val kutu = FrameLayout(requireContext()).apply {
-                setPadding(bosluk, bosluk / 2, bosluk, 0)
-                addView(etKm)
-            }
+            val kutu = layoutInflater.inflate(R.layout.pencere_sokuldu, null)
+            val tilKm = kutu.findViewById<TextInputLayout>(R.id.tilSokulduKm)
+            val etKm = kutu.findViewById<TextInputEditText>(R.id.etSokulduKm)
+            etKm.addTextChangedListener(BinlikNoktaIzleyici(etKm))
+            aracKm?.let { etKm.setText(it.toString()) }
 
-            MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
+            val pencere = MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
                 .setBackground(androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
                 .setTitle("${parca.ad} söküldü mü?")
                 .setMessage("Parça silinmez, \"Sökülen Parçalar\" bölümünde geçmiş olarak kalır.")
                 .setView(kutu)
                 .setNegativeButton("Vazgeç", null)
-                .setPositiveButton("Söküldü") { _, _ ->
-                    parcayiKaydetVeDon(
-                        parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = etKm.text.toString().noktasizSayi()),
-                        "Parça söküldü olarak işaretlendi"
-                    )
-                }
+                .setPositiveButton("Söküldü", null) // Tıklama aşağıda: km hatalıysa pencere kapanmasın
                 .show()
+
+            pencere.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                // Söküldüğü km, takıldığı km'den küçük olamaz (araçla gelen parçada takıldığı km bilinmez)
+                val sokulduguKm = etKm.text.toString().noktasizSayi()
+                val takildigiKm = parca.takildigiKm
+                if (sokulduguKm != null && takildigiKm != null && sokulduguKm < takildigiKm) {
+                    tilKm.error = "Takıldığı km'den (${takildigiKm.binlikNokta()}) küçük olamaz"
+                    return@setOnClickListener
+                }
+                pencere.dismiss()
+                parcayiKaydetVeDon(
+                    parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = sokulduguKm),
+                    "Parça söküldü olarak işaretlendi"
+                )
+            }
         }
     }
 
@@ -258,6 +292,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         val takvim = MaterialDatePicker.Builder.datePicker()
             .setTitleText("Takılma tarihi")
             .setSelection(secili.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+            .setCalendarConstraints(gecmisTarihSiniri()) // Bugünden sonraki günler seçilemez
             .build()
         takvim.addOnPositiveButtonClickListener { milisaniye ->
             val tarih = Instant.ofEpochMilli(milisaniye).atZone(ZoneOffset.UTC).toLocalDate()

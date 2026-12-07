@@ -18,4 +18,8 @@ interface ParcaIslemleri {
     // Önce takılı olanlar (sokulme_tarihi boş), sonra sökülenler; kategori sırası ekranda ayarlanır
     @Query("SELECT * FROM parcalar WHERE arac_id = :aracId ORDER BY sokulme_tarihi IS NOT NULL, kategori, ad")
     suspend fun aracinParcalari(aracId: Long): List<Parca>
+
+    // Yaklaşan Bakımlar ekranında parça kartlarına tür / marka etiketi koymak için (bütün araçların)
+    @Query("SELECT * FROM parcalar")
+    suspend fun hepsi(): List<Parca>
 }

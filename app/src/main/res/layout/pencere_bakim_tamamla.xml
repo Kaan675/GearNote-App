@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Tamamlandı" penceresinin içi: tarih, km, tutar, servis yeri, not -->
+<!-- "Tamamlandı" penceresinin içi: tarih, km, tutar, servis yeri, not.
+     Araç detayındaki "Bakım Ekle / Düzenle" penceresi de bunu kullanır; orada en üstteki İşlem kutusu görünür. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -13,7 +14,24 @@
         android:paddingEnd="24dp"
         android:paddingBottom="8dp">
 
-        <!-- Sadece genel kontrollerde görünür: sadece kontrol mü edildi, yoksa parça değişti mi? -->
+        <!-- Sadece Bakım Ekle / Düzenle'de görünür: ne yapıldı (listeden seçilir ya da yazılır) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilIslem"
+            style="@style/GearNote.YaziKutusu"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/actIslem"
+                style="@style/GearNote.YaziAlani"
+                android:completionThreshold="1"
+                android:hint="İşlem (örn. Akü, Fren balatası)"
+                android:inputType="textCapSentences"
+                android:popupBackground="@color/gn_kutu_arkaplan" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Genel kontrollerde ve Bakım Ekle'de görünür: sadece kontrol mü edildi, yoksa parça değişti mi? -->
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/tgTamamSonuc"
             android:layout_width="match_parent"

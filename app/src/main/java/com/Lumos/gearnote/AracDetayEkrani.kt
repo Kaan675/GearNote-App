@@ -38,7 +38,7 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        for (id in listOf(R.id.rvAracParcalari, R.id.rvAracBakimlari, R.id.rvBakimGecmisi)) {
+        for (id in listOf(R.id.rvAracParcalari, R.id.rvAracBakimlari, R.id.rvAracParcaBakimlari, R.id.rvBakimGecmisi)) {
             view.findViewById<RecyclerView>(id).layoutManager = LinearLayoutManager(requireContext())
         }
         view.findViewById<MaterialButton>(R.id.btnGuncelle).setOnClickListener {
@@ -94,7 +94,7 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
     }
 
     private fun doldur() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch { guvenliOku("Araç bilgileri yüklenemedi") {
             val arac = db.araclar().bilgileriyle(aracId) ?: run {
                 parentFragmentManager.popBackStack() // Araç bulunamazsa geri dön
                 return@launch
@@ -146,25 +146,39 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             view.findViewById<MaterialButton>(R.id.btnTumParcalar).text =
                 if (takiliParcalar.size > 3) "Tüm Parçalar (${takiliParcalar.size})" else "Tüm Parçalar"
 
-            // 3. Bu araca ait yaklaşan bakımlar
-            view.findViewById<RecyclerView>(R.id.rvAracBakimlari).apply {
-                adapter = BakimKartlari(bakimlar, mapOf(arac.id to arac)) { bakim ->
-                    // Tamamlanınca ekranı yeniden doldur: bakım geçmişe geçer, km değişmiş olabilir
-                    BakimTamamlaPenceresi.goster(this@AracDetayEkrani, bakim, arac.gorunenAd, arac.km) { doldur() }
-                }
-                visibility = if (bakimlar.isEmpty()) View.GONE else View.VISIBLE
+            // 3. Bu araca ait yaklaşan bakımlar: önce aracın kendi bakımları, sonra eklenen parçaların değişimleri
+            val (parcaBakimlari, aracBakimlari) = bakimlar.partition { it.parcaId != null }
+            val parcaHaritasi = parcalar.associateBy { it.id }
+            val tamamla: (Bakim) -> Unit = { bakim ->
+                // Tamamlanınca ekranı yeniden doldur: bakım geçmişe geçer, km değişmiş olabilir
+                BakimTamamlaPenceresi.goster(this@AracDetayEkrani, bakim, arac.gorunenAd, arac.km) { doldur() }
             }
+            view.findViewById<RecyclerView>(R.id.rvAracBakimlari).apply {
+                adapter = BakimKartlari(aracBakimlari, mapOf(arac.id to arac), parcaHaritasi, tamamla)
+                visibility = if (aracBakimlari.isEmpty()) View.GONE else View.VISIBLE
+            }
+            view.findViewById<RecyclerView>(R.id.rvAracParcaBakimlari).apply {
+                adapter = BakimKartlari(parcaBakimlari, mapOf(arac.id to arac), parcaHaritasi, tamamla)
+                visibility = if (parcaBakimlari.isEmpty()) View.GONE else View.VISIBLE
+            }
+            view.findViewById<TextView>(R.id.tvAracParcaBakimBaslik).visibility =
+                if (parcaBakimlari.isEmpty()) View.GONE else View.VISIBLE
             view.findViewById<TextView>(R.id.tvAracBakimYok).visibility =
                 if (bakimlar.isEmpty()) View.VISIBLE else View.GONE
 
-            // 4. Bakım geçmişi (en yeni en üstte)
+            // 4. Bakım geçmişi (en yeni en üstte). Karta dokununca düzenle / sil; altta "Bakım Ekle"
+            view.findViewById<MaterialButton>(R.id.btnBakimEkle).setOnClickListener {
+                GecmisBakimPenceresi.goster(this@AracDetayEkrani, arac.id, arac.gorunenAd, arac.km, bakimlar, null) { doldur() }
+            }
             view.findViewById<RecyclerView>(R.id.rvBakimGecmisi).apply {
-                adapter = GecmisBakimKartlari(gecmis)
+                adapter = GecmisBakimKartlari(gecmis) { kayit ->
+                    GecmisBakimPenceresi.goster(this@AracDetayEkrani, arac.id, arac.gorunenAd, arac.km, bakimlar, kayit) { doldur() }
+                }
                 visibility = if (gecmis.isEmpty()) View.GONE else View.VISIBLE
             }
             view.findViewById<TextView>(R.id.tvGecmisYok).visibility =
                 if (gecmis.isEmpty()) View.VISIBLE else View.GONE
-        }
+        } }
     }
 
     // Motor yağı, sıvılar, lastik.

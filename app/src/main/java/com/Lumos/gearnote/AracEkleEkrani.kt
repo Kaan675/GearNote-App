@@ -16,6 +16,7 @@ import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.room.withTransaction
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.checkbox.MaterialCheckBox
@@ -723,19 +724,25 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         btnKaydet.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             try {
+                // Araç ve yaklaşan bakımları tek işlem (transaction): planlar yazılırken hata çıkarsa
+                // araç da kaydedilmez; garajda bakımsız araç kalmaz, tekrar denemede çift araç oluşmaz.
                 if (guncellemeModu) {
-                    val eski = db.araclar().kayit(kayit.id)
-                    db.araclar().guncelle(kayit)
-                    // Kasa ya da motor değiştiyse (örn. "Bilmiyorum" -> "320d") kitapçık bakımları yeniden hesaplanır
-                    if (eski == null || eski.kasaId != kayit.kasaId || eski.motorId != kayit.motorId ||
-                        eski.sanzimanTipi != kayit.sanzimanTipi || eski.yil != kayit.yil) {
-                        BakimHesaplayici.aracinPlanlariniKur(db, kayit.id)
+                    db.withTransaction {
+                        val eski = db.araclar().kayit(kayit.id)
+                        db.araclar().guncelle(kayit)
+                        // Kasa ya da motor değiştiyse (örn. "Bilmiyorum" -> "320d") kitapçık bakımları yeniden hesaplanır
+                        if (eski == null || eski.kasaId != kayit.kasaId || eski.motorId != kayit.motorId ||
+                            eski.sanzimanTipi != kayit.sanzimanTipi || eski.yil != kayit.yil) {
+                            BakimHesaplayici.aracinPlanlariniKur(db, kayit.id)
+                        }
                     }
                     Toast.makeText(aktivite, "Araç güncellendi", Toast.LENGTH_SHORT).show()
                     parentFragmentManager.popBackStack()
                 } else {
-                    val yeniId = db.araclar().ekle(kayit)
-                    BakimHesaplayici.aracinPlanlariniKur(db, yeniId) // Kitapçıktaki planlardan yaklaşan bakımlar
+                    db.withTransaction {
+                        val yeniId = db.araclar().ekle(kayit)
+                        BakimHesaplayici.aracinPlanlariniKur(db, yeniId) // Kitapçıktaki planlardan yaklaşan bakımlar
+                    }
                     Toast.makeText(aktivite, "Araç kaydedildi", Toast.LENGTH_SHORT).show()
                     aktivite.anaEkraniDegistir(GarajEkrani())
                 }

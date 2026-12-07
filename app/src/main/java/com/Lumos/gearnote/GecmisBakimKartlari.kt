@@ -7,9 +7,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import java.time.format.DateTimeFormatter
 
-// Araç detayındaki Bakım Geçmişi listesi
-class GecmisBakimKartlari(private val kayitlar: List<GecmisBakim>) :
-    RecyclerView.Adapter<GecmisBakimKartlari.GecmisKarti>() {
+// Araç detayındaki Bakım Geçmişi listesi. Karta dokununca kayıt düzenlenebilir / silinebilir.
+class GecmisBakimKartlari(
+    private val kayitlar: List<GecmisBakim>,
+    private val tiklaninca: (GecmisBakim) -> Unit
+) : RecyclerView.Adapter<GecmisBakimKartlari.GecmisKarti>() {
 
     private val tarihBicimi = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
@@ -43,6 +45,8 @@ class GecmisBakimKartlari(private val kayitlar: List<GecmisBakim>) :
 
         holder.tvNot.text = kayit.not
         holder.tvNot.visibility = if (kayit.not.isBlank()) View.GONE else View.VISIBLE
+
+        holder.itemView.setOnClickListener { tiklaninca(kayit) }
     }
 
     override fun getItemCount() = kayitlar.size

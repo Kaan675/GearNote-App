@@ -37,8 +37,9 @@ class ParcalarEkrani : Fragment(R.layout.ekran_parcalar) {
         super.onResume()
         viewLifecycleOwner.lifecycleScope.launch {
             val db = Veritabani.getir(requireContext())
-            val arac = db.araclar().bilgileriyle(aracId)
-            val parcalar = db.parcalar().aracinParcalari(aracId).ekranSirasi()
+            val (arac, parcalar) = guvenliOku("Parçalar yüklenemedi") {
+                db.araclar().bilgileriyle(aracId) to db.parcalar().aracinParcalari(aracId).ekranSirasi()
+            } ?: return@launch
             val view = view ?: return@launch
 
             view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.gorunenAd.orEmpty()} – Parçalar"

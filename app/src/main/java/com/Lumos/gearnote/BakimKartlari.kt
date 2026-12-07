@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import java.time.format.DateTimeFormatter
@@ -12,6 +13,7 @@ import java.time.format.DateTimeFormatter
 class BakimKartlari(
     private val bakimlar: List<Bakim>,
     private val araclar: Map<Long, AracBilgisi>, // arac_id -> araç (ad ve km için)
+    private val parcalar: Map<Long, Parca> = emptyMap(), // parca_id -> parça (eklenen parça kartında tür etiketi için)
     private val tamamlandiTiklaninca: (Bakim) -> Unit
 ) : RecyclerView.Adapter<BakimKartlari.BakimKarti>() {
 
@@ -20,6 +22,7 @@ class BakimKartlari(
     class BakimKarti(view: View) : RecyclerView.ViewHolder(view) {
         val tvArac: TextView = view.findViewById(R.id.tvBakimArac)
         val tvIslem: TextView = view.findViewById(R.id.tvBakimIslem)
+        val tvParca: TextView = view.findViewById(R.id.tvBakimParca)
         val tvTarih: TextView = view.findViewById(R.id.tvBakimTarih)
         val tvGenel: TextView = view.findViewById(R.id.tvBakimGenel)
         val tvAralik: TextView = view.findViewById(R.id.tvBakimAralik)
@@ -37,6 +40,14 @@ class BakimKartlari(
         val arac = araclar[bakim.aracId]
         holder.tvArac.text = arac?.gorunenAd.orEmpty()
         holder.tvIslem.text = bakim.islem
+        // Eklenen parçanın değişimiyse: "Performans parça · Bilstein B6" (türün renginde)
+        val parca = bakim.parcaId?.let { parcalar[it] }
+        holder.tvParca.visibility = if (parca != null) View.VISIBLE else View.GONE
+        if (parca != null) {
+            holder.tvParca.text = listOfNotNull("${parca.tur.etiket} parça", parca.markaModel.ifBlank { null })
+                .joinToString(" · ")
+            holder.tvParca.setTextColor(ContextCompat.getColor(holder.itemView.context, parca.tur.renk))
+        }
         // Genel kontrol: aralık, gerekiyorsa servis uyarısı ve "Genel öneri" etiketi
         val genel = bakim.genelId?.let { GenelBakimlar.bul(it) }
         holder.tvGenel.text = GenelBakimlar.ETIKET

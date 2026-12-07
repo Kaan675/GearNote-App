@@ -26,7 +26,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -43,8 +46,13 @@ class KitapciklarEkrani : Fragment(R.layout.ekran_kitapciklar) {
     companion object {
         private const val KLASOR = "kitapciklar"
         private const val ARAC_YOK = "Araç seçilmedi"
+        private const val PARCA_YOK = "Parça seçilmedi"
 
         fun klasor(context: Context) = File(context.filesDir, KLASOR)
+
+        // Listede ve kartta parçanın adı: "Turbo (Garrett GT2860)", markası yoksa sadece "Turbo"
+        fun parcaAdi(parca: Parca) =
+            if (parca.markaModel.isBlank()) parca.ad else "${parca.ad} (${parca.markaModel})"
     }
 
     // Telefonun dosya seçicisi: sadece PDF ve resimler
@@ -72,12 +80,17 @@ class KitapciklarEkrani : Fragment(R.layout.ekran_kitapciklar) {
     private fun listeyiYenile() {
         viewLifecycleOwner.lifecycleScope.launch {
             val db = Veritabani.getir(requireContext())
-            val kitapciklar = db.kitapciklar().hepsi()
-            val araclar = db.araclar().hepsiBilgileriyle().associateBy { it.id }
+            val (kitapciklar, araclar, parcalar) = guvenliOku("Kitapçıklar yüklenemedi") {
+                Triple(
+                    db.kitapciklar().hepsi(),
+                    db.araclar().hepsiBilgileriyle().associateBy { it.id },
+                    db.parcalar().hepsi().associateBy { it.id }
+                )
+            } ?: return@launch
             val view = view ?: return@launch
 
             val liste = view.findViewById<RecyclerView>(R.id.rvKitapciklar)
-            liste.adapter = KitapcikKartlari(kitapciklar, araclar, ::ac, ::silPenceresi)
+            liste.adapter = KitapcikKartlari(kitapciklar, araclar, parcalar, ::ac, ::silPenceresi)
             liste.visibility = if (kitapciklar.isEmpty()) View.GONE else View.VISIBLE
             view.findViewById<TextView>(R.id.tvKitapcikYok).visibility =
                 if (kitapciklar.isEmpty()) View.VISIBLE else View.GONE
@@ -86,26 +99,46 @@ class KitapciklarEkrani : Fragment(R.layout.ekran_kitapciklar) {
 
     // ---------------- Ekle ----------------
 
-    // Dosya seçildikten sonra ad ve (isteğe bağlı) araç sorulur. Dosya "Kaydet"e basılınca kopyalanır.
+    // Dosya seçildikten sonra ad, (isteğe bağlı) araç ve o aracın (isteğe bağlı) parçası sorulur.
+    // Dosya "Kaydet"e basılınca kopyalanır.
     private fun eklePenceresi(uri: Uri) {
         val context = requireContext()
         val tur = context.contentResolver.getType(uri) ?: "application/pdf"
         val dosyaAdi = goruneAd(context, uri)
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val araclar = Veritabani.getir(context).araclar().hepsiBilgileriyle()
+            val db = Veritabani.getir(context)
+            val (araclar, aracParcalari) = guvenliOku("Araçlar yüklenemedi") {
+                // Parça listesinde sadece takılı parçalar çıkar (sökülen parçaya belge bağlanmaz)
+                db.araclar().hepsiBilgileriyle() to db.parcalar().hepsi().filter { it.takili }.groupBy { it.aracId }
+            } ?: return@launch
             val gorunum = LayoutInflater.from(context).inflate(R.layout.pencere_kitapcik_ekle, null)
             val etAd = gorunum.findViewById<TextInputEditText>(R.id.etKitapcikAdi)
             val tilAd = gorunum.findViewById<TextInputLayout>(R.id.tilKitapcikAdi)
             val actArac = gorunum.findViewById<MaterialAutoCompleteTextView>(R.id.actKitapcikArac)
+            val tilParca = gorunum.findViewById<TextInputLayout>(R.id.tilKitapcikParca)
+            val actParca = gorunum.findViewById<MaterialAutoCompleteTextView>(R.id.actKitapcikParca)
 
             etAd.setText(dosyaAdi.substringBeforeLast('.'))
             // 0: araç seçilmedi, 1..n: garajdaki araçlar
             val secenekler = listOf(ARAC_YOK) + araclar.map { it.gorunenAd }
             var secilen = 0
+            // Seçilen aracın takılı parçaları; 0: parça seçilmedi, 1..n: parçalar
+            var parcalar = emptyList<Parca>()
+            var secilenParca = 0
             actArac.setAdapter(ArrayAdapter(context, R.layout.satir_acilir_liste, secenekler))
             actArac.setText(ARAC_YOK, false)
-            actArac.setOnItemClickListener { _, _, konum, _ -> secilen = konum }
+            actArac.setOnItemClickListener { _, _, konum, _ ->
+                secilen = konum
+                // Araç değişince parça seçimi sıfırlanır; aracın takılı parçası yoksa parça kutusu gizlenir
+                parcalar = if (konum > 0) aracParcalari[araclar[konum - 1].id].orEmpty() else emptyList()
+                secilenParca = 0
+                tilParca.visibility = if (parcalar.isEmpty()) View.GONE else View.VISIBLE
+                actParca.setAdapter(ArrayAdapter(context, R.layout.satir_acilir_liste,
+                    listOf(PARCA_YOK) + parcalar.map { parcaAdi(it) }))
+                actParca.setText(PARCA_YOK, false)
+            }
+            actParca.setOnItemClickListener { _, _, konum, _ -> secilenParca = konum }
 
             val pencere = MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
                 .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
@@ -121,22 +154,31 @@ class KitapciklarEkrani : Fragment(R.layout.ekran_kitapciklar) {
                 if (ad.isEmpty()) return@setOnClickListener
                 pencere.dismiss()
                 val aracId = if (secilen > 0) araclar[secilen - 1].id else null
-                kaydet(context.applicationContext, uri, tur, ad, aracId)
+                val parcaId = if (secilenParca > 0) parcalar[secilenParca - 1].id else null
+                kaydet(context.applicationContext, uri, tur, ad, aracId, parcaId)
             }
         }
     }
 
-    private fun kaydet(context: Context, uri: Uri, tur: String, ad: String, aracId: Long?) {
+    private fun kaydet(context: Context, uri: Uri, tur: String, ad: String, aracId: Long?, parcaId: Long?) {
         viewLifecycleOwner.lifecycleScope.launch {
-            val dosya = withContext(Dispatchers.IO) { kopyala(context, uri, tur) }
-            if (dosya == null) {
-                Toast.makeText(context, "Dosya okunamadı", Toast.LENGTH_SHORT).show()
-                return@launch
+            // Kopyalama + veritabanı kaydı yarıda kesilmesin (NonCancellable): kullanıcı ekrandan çıksa bile
+            // ya ikisi de tamamlanır ya da kopyalanan dosya silinir; telefonda sahipsiz dosya kalmaz.
+            val sonuc = withContext(NonCancellable + Dispatchers.IO) {
+                val dosya = kopyala(context, uri, tur) ?: return@withContext "Dosya okunamadı"
+                try {
+                    Veritabani.getir(context).kitapciklar()
+                        .ekle(Kitapcik(id = 0, aracId = aracId, parcaId = parcaId, ad = ad, dosyaAdi = dosya,
+                            tur = tur, eklenmeTarihi = LocalDate.now()))
+                    null
+                } catch (e: Exception) {
+                    Log.e("GearNote", "Kitapçık kaydedilemedi", e)
+                    File(klasor(context), dosya).delete()
+                    "Kitapçık eklenemedi, tekrar deneyin"
+                }
             }
-            Veritabani.getir(context).kitapciklar()
-                .ekle(Kitapcik(0, aracId, ad, dosya, tur, LocalDate.now()))
-            Toast.makeText(context, "Kitapçık eklendi", Toast.LENGTH_SHORT).show()
-            listeyiYenile()
+            Toast.makeText(context, sonuc ?: "Kitapçık eklendi", Toast.LENGTH_SHORT).show()
+            if (sonuc == null && view != null) listeyiYenile()
         }
     }
 
@@ -190,9 +232,17 @@ class KitapciklarEkrani : Fragment(R.layout.ekran_kitapciklar) {
             .setPositiveButton("Sil") { _, _ ->
                 val uygulama = context.applicationContext
                 viewLifecycleOwner.lifecycleScope.launch {
-                    Veritabani.getir(uygulama).kitapciklar().sil(kitapcik)
-                    withContext(Dispatchers.IO) { File(klasor(uygulama), kitapcik.dosyaAdi).delete() }
-                    listeyiYenile()
+                    try {
+                        Veritabani.getir(uygulama).kitapciklar().sil(kitapcik)
+                        withContext(Dispatchers.IO) { File(klasor(uygulama), kitapcik.dosyaAdi).delete() }
+                        Toast.makeText(uygulama, "Kitapçık silindi", Toast.LENGTH_SHORT).show()
+                        listeyiYenile()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.e("GearNote", "Kitapçık silinemedi", e)
+                        Toast.makeText(uygulama, "Kitapçık silinemedi, tekrar deneyin", Toast.LENGTH_LONG).show()
+                    }
                 }
             }
             .show()
@@ -203,6 +253,7 @@ class KitapciklarEkrani : Fragment(R.layout.ekran_kitapciklar) {
 class KitapcikKartlari(
     private val kitapciklar: List<Kitapcik>,
     private val araclar: Map<Long, AracBilgisi>,
+    private val parcalar: Map<Long, Parca>,
     private val tiklaninca: (Kitapcik) -> Unit,
     private val silinince: (Kitapcik) -> Unit
 ) : RecyclerView.Adapter<KitapcikKartlari.KitapcikKarti>() {
@@ -221,14 +272,15 @@ class KitapcikKartlari(
     override fun onBindViewHolder(holder: KitapcikKarti, position: Int) {
         val k = kitapciklar[position]
         holder.tvAd.text = k.ad
-        // "PDF • Volkswagen Golf • 01.12.2026"
+        // "PDF • Volkswagen Golf • 01.12.2026", parçaya bağlıysa "PDF • Volkswagen Golf • Turbo • 01.12.2026"
         val tur = when {
             k.tur == "application/pdf" -> "PDF"
             k.tur.startsWith("image/") -> "Fotoğraf"
             else -> "Dosya"
         }
         val arac = k.aracId?.let { araclar[it]?.gorunenAd } ?: "Araç seçilmedi"
-        holder.tvBilgi.text = "$tur • $arac • ${k.eklenmeTarihi.format(tarihBicimi)}"
+        val parca = k.parcaId?.let { parcalar[it] }?.let { KitapciklarEkrani.parcaAdi(it) }
+        holder.tvBilgi.text = listOfNotNull(tur, arac, parca, k.eklenmeTarihi.format(tarihBicimi)).joinToString(" • ")
         holder.itemView.setOnClickListener { tiklaninca(k) }
         holder.tvSil.setOnClickListener { silinince(k) }
     }

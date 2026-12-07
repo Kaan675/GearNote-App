@@ -58,6 +58,7 @@ object BakimTamamlaPenceresi {
             val takvim = MaterialDatePicker.Builder.datePicker()
                 .setTitleText("Yapıldığı tarih")
                 .setSelection(secili.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+                .setCalendarConstraints(gecmisTarihSiniri()) // Bugünden sonraki günler seçilemez
                 .build()
             takvim.addOnPositiveButtonClickListener { ms ->
                 etTarih.setText(Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate().format(tarihBicimi))
@@ -78,9 +79,13 @@ object BakimTamamlaPenceresi {
         pencere.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
             val tarih = tarihiCoz(etTarih.text.toString())
             val km = etKm.text.toString().noktasizSayi()
-            tilTarih.error = if (tarih == null) "Tarih seçin" else null
+            tilTarih.error = when {
+                tarih == null -> "Tarih seçin"
+                tarih.isAfter(LocalDate.now()) -> "İleri bir tarih olamaz" // Elle yazılırsa diye
+                else -> null
+            }
             tilKm.error = if (km == null) "Km'yi yazın" else null
-            if (tarih == null || km == null) return@setOnClickListener
+            if (tarih == null || tarih.isAfter(LocalDate.now()) || km == null) return@setOnClickListener
 
             val degistirildi = genel != null && tgSonuc.checkedButtonId == R.id.btnDegistirildi
             val kayit = GecmisBakim(
@@ -127,7 +132,8 @@ object BakimTamamlaPenceresi {
 
     // "Akü değişimi kaydedildi. Sonraki: 06.12.2027" / "... Sonraki: 06.12.2027 ya da 75.000 km"
     // Bir sonraki yoksa (elle girilmiş tek seferlik bakım) sadece kaydedildiği söylenir.
-    private fun tamamlamaMesaji(islem: String, sonraki: Bakim?): String {
+    // GecmisBakimPenceresi de kullanır (elle eklenen kayıt bir kartı güncellediyse).
+    fun tamamlamaMesaji(islem: String, sonraki: Bakim?): String {
         val ne = listOfNotNull(
             sonraki?.sonTarih?.format(tarihBicimi),
             sonraki?.sonKm?.let { "${it.binlikNokta()} km" }

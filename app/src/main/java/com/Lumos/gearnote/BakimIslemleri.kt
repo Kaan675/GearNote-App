@@ -36,6 +36,8 @@ interface BakimIslemleri {
     // ---------- Bakım geçmişi ----------
 
     @Insert suspend fun gecmiseEkle(kayit: GecmisBakim): Long
+    @Update suspend fun gecmisGuncelle(kayit: GecmisBakim) // Araç detayında kayda dokunup düzeltince
+    @Delete suspend fun gecmisSil(kayit: GecmisBakim)       // Yanlış girilen kaydı silmek için
 
     @Query("SELECT * FROM gecmis_bakimlar WHERE arac_id = :aracId ORDER BY tarih DESC, id DESC")
     suspend fun aracinGecmisi(aracId: Long): List<GecmisBakim>

@@ -44,6 +44,18 @@
                 android:textColor="@color/gn_yazi"
                 android:textSize="18sp" />
 
+            <!-- Eklenen parçanın değişiminde: parçanın türü ve markası ("Performans parça · Bilstein B6"),
+                 türün rengiyle (Orijinal gri, OEM mavi, Yan sanayi sarı, Performans kırmızı) -->
+            <TextView
+                android:id="@+id/tvBakimParca"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="2dp"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
             <!-- Genel kontrollerde: kalemin genel aralığı -->
             <TextView
                 android:id="@+id/tvBakimAralik"

@@ -1,40 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 5. ekran: Yaklaşan Bakımlar -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 5. ekran: Yaklaşan Bakımlar. İki bölüm: aracın kendi bakımları ve sonradan eklenen parçaların değişimleri -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:fillViewport="true"
     tools:background="@color/gn_arkaplan"
     tools:context=".YaklasanBakimlarEkrani">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="16dp"
-        android:text="Yaklaşan Bakımlar"
-        android:textColor="@color/gn_yazi"
-        android:textSize="24sp" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvBakimlar"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        tools:itemCount="2"
-        tools:listitem="@layout/kart_bakim" />
-
-    <!-- Hiç yaklaşan bakım yoksa -->
-    <TextView
-        android:id="@+id/tvBakimYok"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
-        android:gravity="center"
-        android:text="Yaklaşan bakım yok"
-        android:textColor="@color/gn_ipucu"
-        android:textSize="16sp"
-        android:visibility="gone" />
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
 
-</LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Yaklaşan Bakımlar"
+            android:textColor="@color/gn_yazi"
+            android:textSize="24sp" />
+
+        <!-- 1. Aracın bakımları: üretici planı, genel öneriler, şanzıman yağı -->
+        <TextView
+            android:id="@+id/tvBolumArac"
+            style="@style/GearNote.BolumBasligi"
+            android:layout_marginTop="16dp"
+            android:text="Aracın Bakımları" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBakimlar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="2"
+            tools:listitem="@layout/kart_bakim" />
+
+        <!-- 2. Sonradan eklenen parçaların değişimleri (Parça Ekle'de ömrü girilenler) -->
+        <TextView
+            android:id="@+id/tvBolumParca"
+            style="@style/GearNote.BolumBasligi"
+            android:text="Eklenen Parçaların Bakımları" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvParcaBakimlari"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="1"
+            tools:listitem="@layout/kart_bakim" />
+
+        <!-- Hiç yaklaşan bakım yoksa -->
+        <TextView
+            android:id="@+id/tvBakimYok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center"
+            android:text="Yaklaşan bakım yok"
+            android:textColor="@color/gn_ipucu"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
