@@ -1,0 +1,1160 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 10,
+    "identityHash": "05c708aa3639b86c7ce5014e2a9ff56a",
+    "entities": [
+      {
+        "tableName": "markalar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `ad` TEXT NOT NULL, `tip` TEXT NOT NULL, `rozet_adi` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tip",
+            "columnName": "tip",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rozetAdi",
+            "columnName": "rozet_adi",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "modeller",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `marka_id` INTEGER NOT NULL, `ad` TEXT NOT NULL, `tip` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`marka_id`) REFERENCES `markalar`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "markaId",
+            "columnName": "marka_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tip",
+            "columnName": "tip",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_modeller_marka_id",
+            "unique": false,
+            "columnNames": [
+              "marka_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_modeller_marka_id` ON `${TABLE_NAME}` (`marka_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "markalar",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "marka_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "kasalar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `model_id` INTEGER NOT NULL, `ad` TEXT NOT NULL, `baslangic_yili` INTEGER NOT NULL, `bitis_yili` INTEGER, `gorsel` TEXT, `fren_hidroligi` TEXT, `bijon_duzeni` TEXT, `merkez_delik_mm` REAL, `fabrika_janti` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`model_id`) REFERENCES `modeller`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelId",
+            "columnName": "model_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baslangicYili",
+            "columnName": "baslangic_yili",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bitisYili",
+            "columnName": "bitis_yili",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "gorsel",
+            "columnName": "gorsel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "frenHidroligi",
+            "columnName": "fren_hidroligi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bijonDuzeni",
+            "columnName": "bijon_duzeni",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "merkezDelikMm",
+            "columnName": "merkez_delik_mm",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "fabrikaJanti",
+            "columnName": "fabrika_janti",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_kasalar_model_id",
+            "unique": false,
+            "columnNames": [
+              "model_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_kasalar_model_id` ON `${TABLE_NAME}` (`model_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "modeller",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "model_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "motorlar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `kasa_id` INTEGER NOT NULL, `ad` TEXT NOT NULL, `hacim_cc` INTEGER, `guc_hp` INTEGER, `yakit` TEXT NOT NULL, `motor_yagi_lt` REAL, `motor_yagi_tipi` TEXT, `antifriz_lt` REAL, `batarya_kwh` REAL, PRIMARY KEY(`id`), FOREIGN KEY(`kasa_id`) REFERENCES `kasalar`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kasaId",
+            "columnName": "kasa_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hacimCc",
+            "columnName": "hacim_cc",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "gucHp",
+            "columnName": "guc_hp",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "yakit",
+            "columnName": "yakit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "motorYagiLt",
+            "columnName": "motor_yagi_lt",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "motorYagiTipi",
+            "columnName": "motor_yagi_tipi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "antifrizLt",
+            "columnName": "antifriz_lt",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "bataryaKwh",
+            "columnName": "batarya_kwh",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_motorlar_kasa_id",
+            "unique": false,
+            "columnNames": [
+              "kasa_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_motorlar_kasa_id` ON `${TABLE_NAME}` (`kasa_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "kasalar",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "kasa_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "sanzimanlar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `kasa_id` INTEGER NOT NULL, `motor_id` INTEGER, `tip` TEXT NOT NULL, `ad` TEXT NOT NULL, `baslangic_yili` INTEGER, `bitis_yili` INTEGER, `yag_tipi` TEXT, `yag_lt` REAL, `degisim_km` INTEGER, `degisim_ay` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`kasa_id`) REFERENCES `kasalar`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kasaId",
+            "columnName": "kasa_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "motorId",
+            "columnName": "motor_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tip",
+            "columnName": "tip",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baslangicYili",
+            "columnName": "baslangic_yili",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bitisYili",
+            "columnName": "bitis_yili",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "yagTipi",
+            "columnName": "yag_tipi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "yagLt",
+            "columnName": "yag_lt",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "degisimKm",
+            "columnName": "degisim_km",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "degisimAy",
+            "columnName": "degisim_ay",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_sanzimanlar_kasa_id",
+            "unique": false,
+            "columnNames": [
+              "kasa_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sanzimanlar_kasa_id` ON `${TABLE_NAME}` (`kasa_id`)"
+          },
+          {
+            "name": "index_sanzimanlar_motor_id",
+            "unique": false,
+            "columnNames": [
+              "motor_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sanzimanlar_motor_id` ON `${TABLE_NAME}` (`motor_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "kasalar",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "kasa_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "paketler",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `kasa_id` INTEGER NOT NULL, `ad` TEXT NOT NULL, `lastik_olcusu` TEXT, `lastik_basinci` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`kasa_id`) REFERENCES `kasalar`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kasaId",
+            "columnName": "kasa_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastikOlcusu",
+            "columnName": "lastik_olcusu",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastikBasinci",
+            "columnName": "lastik_basinci",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_paketler_kasa_id",
+            "unique": false,
+            "columnNames": [
+              "kasa_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_paketler_kasa_id` ON `${TABLE_NAME}` (`kasa_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "kasalar",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "kasa_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "cekisler",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `kasa_id` INTEGER NOT NULL, `ad` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`kasa_id`) REFERENCES `kasalar`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kasaId",
+            "columnName": "kasa_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cekisler_kasa_id",
+            "unique": false,
+            "columnNames": [
+              "kasa_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cekisler_kasa_id` ON `${TABLE_NAME}` (`kasa_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "kasalar",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "kasa_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "bakim_planlari",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `kasa_id` INTEGER NOT NULL, `motor_id` INTEGER, `islem` TEXT NOT NULL, `her_km` INTEGER, `her_ay` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`kasa_id`) REFERENCES `kasalar`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kasaId",
+            "columnName": "kasa_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "motorId",
+            "columnName": "motor_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "islem",
+            "columnName": "islem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "herKm",
+            "columnName": "her_km",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "herAy",
+            "columnName": "her_ay",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_bakim_planlari_kasa_id",
+            "unique": false,
+            "columnNames": [
+              "kasa_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bakim_planlari_kasa_id` ON `${TABLE_NAME}` (`kasa_id`)"
+          },
+          {
+            "name": "index_bakim_planlari_motor_id",
+            "unique": false,
+            "columnNames": [
+              "motor_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_bakim_planlari_motor_id` ON `${TABLE_NAME}` (`motor_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "kasalar",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "kasa_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "araclarim",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `model_id` INTEGER, `elle_marka` TEXT, `elle_model` TEXT, `elle_tip` TEXT, `yil` INTEGER NOT NULL, `km` INTEGER NOT NULL, `kasa_id` INTEGER, `motor_id` INTEGER, `elle_motor` TEXT, `paket_id` INTEGER, `cekis` TEXT NOT NULL, `sanziman_tipi` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelId",
+            "columnName": "model_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "elleMarka",
+            "columnName": "elle_marka",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "elleModel",
+            "columnName": "elle_model",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "elleTip",
+            "columnName": "elle_tip",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "yil",
+            "columnName": "yil",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "km",
+            "columnName": "km",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kasaId",
+            "columnName": "kasa_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "motorId",
+            "columnName": "motor_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "elleMotor",
+            "columnName": "elle_motor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "paketId",
+            "columnName": "paket_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "cekis",
+            "columnName": "cekis",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sanzimanTipi",
+            "columnName": "sanziman_tipi",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_araclarim_model_id",
+            "unique": false,
+            "columnNames": [
+              "model_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_araclarim_model_id` ON `${TABLE_NAME}` (`model_id`)"
+          },
+          {
+            "name": "index_araclarim_kasa_id",
+            "unique": false,
+            "columnNames": [
+              "kasa_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_araclarim_kasa_id` ON `${TABLE_NAME}` (`kasa_id`)"
+          },
+          {
+            "name": "index_araclarim_motor_id",
+            "unique": false,
+            "columnNames": [
+              "motor_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_araclarim_motor_id` ON `${TABLE_NAME}` (`motor_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "yaklasan_bakimlar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `arac_id` INTEGER NOT NULL, `islem` TEXT NOT NULL, `son_tarih` INTEGER, `son_km` INTEGER, `plan_id` INTEGER, `parca_id` INTEGER, `sanziman_id` INTEGER, `genel_id` INTEGER, `takip_km` INTEGER, `takip_tarihi` INTEGER, `kontrol_sayisi` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`arac_id`) REFERENCES `araclarim`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aracId",
+            "columnName": "arac_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "islem",
+            "columnName": "islem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sonTarih",
+            "columnName": "son_tarih",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sonKm",
+            "columnName": "son_km",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "planId",
+            "columnName": "plan_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "parcaId",
+            "columnName": "parca_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sanzimanId",
+            "columnName": "sanziman_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "genelId",
+            "columnName": "genel_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "takipKm",
+            "columnName": "takip_km",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "takipTarihi",
+            "columnName": "takip_tarihi",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kontrolSayisi",
+            "columnName": "kontrol_sayisi",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_yaklasan_bakimlar_arac_id",
+            "unique": false,
+            "columnNames": [
+              "arac_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_yaklasan_bakimlar_arac_id` ON `${TABLE_NAME}` (`arac_id`)"
+          },
+          {
+            "name": "index_yaklasan_bakimlar_plan_id",
+            "unique": false,
+            "columnNames": [
+              "plan_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_yaklasan_bakimlar_plan_id` ON `${TABLE_NAME}` (`plan_id`)"
+          },
+          {
+            "name": "index_yaklasan_bakimlar_parca_id",
+            "unique": false,
+            "columnNames": [
+              "parca_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_yaklasan_bakimlar_parca_id` ON `${TABLE_NAME}` (`parca_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "araclarim",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "arac_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "gecmis_bakimlar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `arac_id` INTEGER NOT NULL, `islem` TEXT NOT NULL, `tarih` INTEGER NOT NULL, `km` INTEGER NOT NULL, `tutar` INTEGER, `servis_yeri` TEXT NOT NULL, `notlar` TEXT NOT NULL, FOREIGN KEY(`arac_id`) REFERENCES `araclarim`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aracId",
+            "columnName": "arac_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "islem",
+            "columnName": "islem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tarih",
+            "columnName": "tarih",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "km",
+            "columnName": "km",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tutar",
+            "columnName": "tutar",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "servisYeri",
+            "columnName": "servis_yeri",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "not",
+            "columnName": "notlar",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_gecmis_bakimlar_arac_id",
+            "unique": false,
+            "columnNames": [
+              "arac_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_gecmis_bakimlar_arac_id` ON `${TABLE_NAME}` (`arac_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "araclarim",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "arac_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "parcalar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `arac_id` INTEGER NOT NULL, `ad` TEXT NOT NULL, `kategori` TEXT NOT NULL, `tur` TEXT NOT NULL, `marka_model` TEXT NOT NULL, `parca_no` TEXT, `aracla_geldi` INTEGER NOT NULL, `takilma_tarihi` INTEGER, `takildigi_km` INTEGER, `fiyat` INTEGER, `servis_yeri` TEXT NOT NULL, `omur_km` INTEGER, `omur_ay` INTEGER, `notlar` TEXT NOT NULL, `sokulme_tarihi` INTEGER, `sokuldugu_km` INTEGER, FOREIGN KEY(`arac_id`) REFERENCES `araclarim`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aracId",
+            "columnName": "arac_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategori",
+            "columnName": "kategori",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tur",
+            "columnName": "tur",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "markaModel",
+            "columnName": "marka_model",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parcaNo",
+            "columnName": "parca_no",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "araclaGeldi",
+            "columnName": "aracla_geldi",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "takilmaTarihi",
+            "columnName": "takilma_tarihi",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "takildigiKm",
+            "columnName": "takildigi_km",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fiyat",
+            "columnName": "fiyat",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "servisYeri",
+            "columnName": "servis_yeri",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "omurKm",
+            "columnName": "omur_km",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "omurAy",
+            "columnName": "omur_ay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "not",
+            "columnName": "notlar",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sokulmeTarihi",
+            "columnName": "sokulme_tarihi",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sokulduguKm",
+            "columnName": "sokuldugu_km",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_parcalar_arac_id",
+            "unique": false,
+            "columnNames": [
+              "arac_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parcalar_arac_id` ON `${TABLE_NAME}` (`arac_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "araclarim",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "arac_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "kitapciklar",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `arac_id` INTEGER, `parca_id` INTEGER, `gecmis_id` INTEGER, `belge_turu` TEXT NOT NULL DEFAULT 'KITAPCIK', `ad` TEXT NOT NULL, `dosya_adi` TEXT NOT NULL, `tur` TEXT NOT NULL, `eklenme_tarihi` INTEGER NOT NULL, FOREIGN KEY(`arac_id`) REFERENCES `araclarim`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`parca_id`) REFERENCES `parcalar`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`gecmis_id`) REFERENCES `gecmis_bakimlar`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aracId",
+            "columnName": "arac_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "parcaId",
+            "columnName": "parca_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "gecmisId",
+            "columnName": "gecmis_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "belgeTuru",
+            "columnName": "belge_turu",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'KITAPCIK'"
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dosyaAdi",
+            "columnName": "dosya_adi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tur",
+            "columnName": "tur",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eklenmeTarihi",
+            "columnName": "eklenme_tarihi",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_kitapciklar_arac_id",
+            "unique": false,
+            "columnNames": [
+              "arac_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_kitapciklar_arac_id` ON `${TABLE_NAME}` (`arac_id`)"
+          },
+          {
+            "name": "index_kitapciklar_parca_id",
+            "unique": false,
+            "columnNames": [
+              "parca_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_kitapciklar_parca_id` ON `${TABLE_NAME}` (`parca_id`)"
+          },
+          {
+            "name": "index_kitapciklar_gecmis_id",
+            "unique": false,
+            "columnNames": [
+              "gecmis_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_kitapciklar_gecmis_id` ON `${TABLE_NAME}` (`gecmis_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "araclarim",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "arac_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "parcalar",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "parca_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "gecmis_bakimlar",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "gecmis_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '05c708aa3639b86c7ce5014e2a9ff56a')"
+    ]
+  }
+}

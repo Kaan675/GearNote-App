@@ -129,7 +129,7 @@
         <TextView
             android:id="@+id/menuKitapciklar"
             style="@style/GearNote.MenuMaddesi"
-            android:text="Kitapçıklar" />
+            android:text="Belgeler" />
 
         <View style="@style/GearNote.MenuCizgisi" />
 

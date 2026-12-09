@@ -56,5 +56,19 @@
                 android:textSize="14sp"
                 tools:text="OEM • 120.000 km'de takıldı" />
         </LinearLayout>
+
+        <!-- Parçanın belgeleri (fatura, fotoğraf) varsa görünür; dokununca belge açılır -->
+        <TextView
+            android:id="@+id/tvParcaBelge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:background="?attr/selectableItemBackground"
+            android:padding="16dp"
+            android:textColor="@color/gn_menu_secili_yazi"
+            android:textSize="16sp"
+            android:visibility="gone"
+            tools:text="📎 1"
+            tools:visibility="visible" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

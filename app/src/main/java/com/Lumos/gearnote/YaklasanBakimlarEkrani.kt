@@ -14,6 +14,9 @@ import kotlinx.coroutines.launch
 //  - Eklenen Parçaların Bakımları: Parça Ekle'de ömrü girilen parçaların değişimleri (parca_id dolu olanlar)
 class YaklasanBakimlarEkrani : Fragment(R.layout.ekran_yaklasan_bakimlar) {
 
+    // Tamamlandı penceresindeki "Fiş Ekle" için kamera / galeri
+    private val belgeEkleyici = BelgeEkleyici(this)
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         for (id in listOf(R.id.rvBakimlar, R.id.rvParcaBakimlari)) {
@@ -60,7 +63,7 @@ class YaklasanBakimlarEkrani : Fragment(R.layout.ekran_yaklasan_bakimlar) {
             adapter = BakimKartlari(bakimlar, araclar, parcalar) { bakim ->
                 // Tamamlanınca bakım listeden çıkar, aracın geçmişine geçer
                 val arac = araclar[bakim.aracId]
-                BakimTamamlaPenceresi.goster(this@YaklasanBakimlarEkrani, bakim,
+                BakimTamamlaPenceresi.goster(this@YaklasanBakimlarEkrani, belgeEkleyici, bakim,
                     arac?.gorunenAd.orEmpty(), arac?.km ?: 0) { listeyiDoldur() }
             }
         }

@@ -37,10 +37,31 @@ object GecmisBakimPenceresi {
     // kayit == null -> yeni kayıt (Bakım Ekle), dolu -> düzenleme (Kaydet + Sil)
     // yaklasanlar: aracın yaklaşan bakımları; adları öneri listesinin başına konur, böylece seçilen işlem
     // kartın adıyla birebir eşleşir ve yeni kayıt o kartı günceller.
-    fun goster(fragment: Fragment, aracId: Long, aracAdi: String, aracKm: Int, yaklasanlar: List<Bakim>,
-               kayit: GecmisBakim?, bitince: () -> Unit) {
+    // belgeEkleyici: "Fiş Ekle" için ekranın kamera / galeri yardımcısı (BelgeEkleyici ekran oluşurken kurulmalı)
+    fun goster(fragment: Fragment, belgeEkleyici: BelgeEkleyici, aracId: Long, aracAdi: String, aracKm: Int,
+               yaklasanlar: List<Bakim>, kayit: GecmisBakim?, bitince: () -> Unit) {
         val context = fragment.requireContext()
         val gorunum = LayoutInflater.from(context).inflate(R.layout.pencere_bakim_tamamla, null)
+
+        // Fişler: düzenlemede kayıtlı olanlar listelenir; yeni eklenenler Kaydet'le birlikte kaydedilir,
+        // pencere kaydedilmeden kapanırsa dosyaları silinir
+        val fisler = BelgeListesi(gorunum.findViewById(R.id.llFisler))
+        if (kayit != null) {
+            fragment.viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    fisler.kayitlilariGoster(Veritabani.getir(context).kitapciklar().gecmisinBelgeleri(kayit.id))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e("GearNote", "Fişler yüklenemedi", e) // Pencere fişsiz de kullanılabilir
+                }
+            }
+        }
+        gorunum.findViewById<View>(R.id.btnFisEkle).setOnClickListener {
+            belgeEkleyici.sor("Fiş Ekle") { secilen ->
+                fragment.viewLifecycleOwner.lifecycleScope.launch { fisler.ekle(secilen, BelgeTuru.BAKIM_FISI) }
+            }
+        }
 
         val tilIslem = gorunum.findViewById<TextInputLayout>(R.id.tilIslem)
         val actIslem = gorunum.findViewById<MaterialAutoCompleteTextView>(R.id.actIslem)
@@ -100,6 +121,8 @@ object GecmisBakimPenceresi {
             .setPositiveButton("Kaydet", null) // Tıklamayı aşağıda ayarlıyoruz: hata varsa pencere kapanmasın
         if (kayit != null) yapici.setNeutralButton("Sil") { _, _ -> silmeyiSor(fragment, kayit, bitince) }
         val pencere = yapici.show()
+        var kaydediliyor = false
+        pencere.setOnDismissListener { if (!kaydediliyor) fisler.vazgec(context.applicationContext) }
 
         pencere.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
             // "Akü değişimi" yazılmışsa da kalem "Akü" olarak alınır; ek, seçilen duruma göre konur
@@ -126,25 +149,31 @@ object GecmisBakimPenceresi {
                 servisYeri = etServis.text.toString().trim(),
                 not = etNot.text.toString().trim()
             )
+            kaydediliyor = true
             pencere.dismiss()
-            kaydet(fragment, yeni, yeniKayit = kayit == null, bitince)
+            kaydet(fragment, yeni, yeniKayit = kayit == null, fisler, bitince)
         }
     }
 
     // Yeni kayıt eklenir ya da var olan güncellenir; km aracınkinden büyükse aracın km'si de artar.
     // Yeni kayıt aracın yaklaşan bir kartıyla eşleşirse kart da "Tamamlandı" denmiş gibi yeniden hesaplanır.
     // Hepsi tek işlem: biri başarısız olursa hiçbiri yapılmaz.
-    private fun kaydet(fragment: Fragment, kayit: GecmisBakim, yeniKayit: Boolean, bitince: () -> Unit) {
+    // Eklenen fişler de aynı işlemde kayda bağlanır.
+    private fun kaydet(fragment: Fragment, kayit: GecmisBakim, yeniKayit: Boolean, fisler: BelgeListesi,
+                       bitince: () -> Unit) {
         val context = fragment.requireContext().applicationContext
         val db = Veritabani.getir(context)
         fragment.viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val sonraki = db.withTransaction {
                     val yeniKart = if (yeniKayit) yaklasaniGuncelle(db, kayit) else null
-                    if (yeniKayit) db.bakimlar().gecmiseEkle(kayit) else db.bakimlar().gecmisGuncelle(kayit)
+                    val gecmisId = if (yeniKayit) db.bakimlar().gecmiseEkle(kayit)
+                                   else { db.bakimlar().gecmisGuncelle(kayit); kayit.id }
                     db.araclar().kmArtir(kayit.aracId, kayit.km)
+                    fisler.veritabaninaYaz(db, kayit.aracId, gecmisId = gecmisId)
                     yeniKart
                 }
+                fisler.kaydedildi()
                 val mesaj = when {
                     sonraki != null -> BakimTamamlaPenceresi.tamamlamaMesaji(kayit.islem, sonraki)
                     yeniKayit -> "Bakım geçmişine eklendi"
@@ -156,6 +185,7 @@ object GecmisBakimPenceresi {
                 throw e
             } catch (e: Exception) {
                 Log.e("GearNote", "Bakım kaydı kaydedilemedi", e)
+                fisler.vazgec(context)
                 Toast.makeText(context, "Bakım kaydı kaydedilemedi, tekrar deneyin.", Toast.LENGTH_LONG).show()
             }
         }

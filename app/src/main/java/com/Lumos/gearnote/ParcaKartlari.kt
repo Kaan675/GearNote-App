@@ -9,9 +9,13 @@ import androidx.recyclerview.widget.RecyclerView
 
 // Parça listesi. kategoriBasliklari = true ise parçalar kategori başlıklarıyla gruplanır
 // (Parçalar ekranı); false ise düz liste olur (araç detayındaki özet).
+// belgeler: parça id -> o parçanın belgeleri. Belgesi olan kartta "📎 n" çıkar; dokununca belgeAc çağrılır,
+// kartın geri kalanına dokununca tiklaninca (parça düzenle).
 class ParcaKartlari(
     parcalar: List<Parca>,
     kategoriBasliklari: Boolean,
+    private val belgeler: Map<Long, List<Kitapcik>> = emptyMap(),
+    private val belgeAc: (List<Kitapcik>) -> Unit = {},
     private val tiklaninca: (Parca) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -45,6 +49,7 @@ class ParcaKartlari(
         val tvAd: TextView = view.findViewById(R.id.tvParcaAdi)
         val tvMarka: TextView = view.findViewById(R.id.tvParcaMarka)
         val tvBilgi: TextView = view.findViewById(R.id.tvParcaBilgi)
+        val tvBelge: TextView = view.findViewById(R.id.tvParcaBelge)
     }
 
     override fun getItemViewType(position: Int) = if (satirlar[position] is Satir.Baslik) 0 else 1
@@ -66,11 +71,18 @@ class ParcaKartlari(
                 val parca = satir.parca
                 h.vSerit.setBackgroundColor(ContextCompat.getColor(h.itemView.context, parca.tur.renk))
                 h.tvAd.text = parca.ad
-                h.tvMarka.text = parca.markaModel
-                h.tvMarka.visibility = if (parca.markaModel.isBlank()) View.GONE else View.VISIBLE
+                // "Garrett GT2860 • No: 06H115562" (ikisi de boşsa satır gizlenir)
+                val markaNo = listOfNotNull(parca.markaModel.ifBlank { null }, parca.parcaNo?.let { "No: $it" })
+                    .joinToString(" • ")
+                h.tvMarka.text = markaNo
+                h.tvMarka.visibility = if (markaNo.isEmpty()) View.GONE else View.VISIBLE
                 h.tvBilgi.text = bilgiYazisi(parca)
                 h.itemView.alpha = if (parca.takili) 1f else 0.5f // Sökülen parçalar soluk
                 h.itemView.setOnClickListener { tiklaninca(parca) }
+                val parcaBelgeleri = belgeler[parca.id].orEmpty()
+                h.tvBelge.visibility = if (parcaBelgeleri.isEmpty()) View.GONE else View.VISIBLE
+                h.tvBelge.text = "📎 ${parcaBelgeleri.size}"
+                h.tvBelge.setOnClickListener { belgeAc(parcaBelgeleri) }
             }
         }
     }

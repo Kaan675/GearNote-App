@@ -8,8 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import java.time.format.DateTimeFormatter
 
 // Araç detayındaki Bakım Geçmişi listesi. Karta dokununca kayıt düzenlenebilir / silinebilir.
+// belgeler: kayıt id -> o kayda bağlı fişler. Fişi olan kartta "📎 n" çıkar; dokununca belgeAc çağrılır.
 class GecmisBakimKartlari(
     private val kayitlar: List<GecmisBakim>,
+    private val belgeler: Map<Long, List<Kitapcik>> = emptyMap(),
+    private val belgeAc: (List<Kitapcik>) -> Unit = {},
     private val tiklaninca: (GecmisBakim) -> Unit
 ) : RecyclerView.Adapter<GecmisBakimKartlari.GecmisKarti>() {
 
@@ -20,6 +23,7 @@ class GecmisBakimKartlari(
         val tvTarihKm: TextView = view.findViewById(R.id.tvGecmisTarihKm)
         val tvServisTutar: TextView = view.findViewById(R.id.tvGecmisServisTutar)
         val tvNot: TextView = view.findViewById(R.id.tvGecmisNot)
+        val tvBelge: TextView = view.findViewById(R.id.tvGecmisBelge)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GecmisKarti {
@@ -47,6 +51,10 @@ class GecmisBakimKartlari(
         holder.tvNot.visibility = if (kayit.not.isBlank()) View.GONE else View.VISIBLE
 
         holder.itemView.setOnClickListener { tiklaninca(kayit) }
+        val fisler = belgeler[kayit.id].orEmpty()
+        holder.tvBelge.visibility = if (fisler.isEmpty()) View.GONE else View.VISIBLE
+        holder.tvBelge.text = "📎 ${fisler.size}"
+        holder.tvBelge.setOnClickListener { belgeAc(fisler) }
     }
 
     override fun getItemCount() = kayitlar.size

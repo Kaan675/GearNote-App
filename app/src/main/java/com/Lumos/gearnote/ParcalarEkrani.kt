@@ -37,14 +37,20 @@ class ParcalarEkrani : Fragment(R.layout.ekran_parcalar) {
         super.onResume()
         viewLifecycleOwner.lifecycleScope.launch {
             val db = Veritabani.getir(requireContext())
-            val (arac, parcalar) = guvenliOku("Parçalar yüklenemedi") {
-                db.araclar().bilgileriyle(aracId) to db.parcalar().aracinParcalari(aracId).ekranSirasi()
+            val (arac, parcalar, belgeler) = guvenliOku("Parçalar yüklenemedi") {
+                Triple(
+                    db.araclar().bilgileriyle(aracId),
+                    db.parcalar().aracinParcalari(aracId).ekranSirasi(),
+                    // Kartlardaki 📎 için: parça id -> belgeleri
+                    db.kitapciklar().aracinBelgeleri(aracId).filter { it.parcaId != null }.groupBy { it.parcaId!! }
+                )
             } ?: return@launch
             val view = view ?: return@launch
 
             view.findViewById<TextView>(R.id.tvParcalarBaslik).text = "${arac?.gorunenAd.orEmpty()} – Parçalar"
             val liste = view.findViewById<RecyclerView>(R.id.rvParcalar)
-            liste.adapter = ParcaKartlari(parcalar, kategoriBasliklari = true) { parca ->
+            liste.adapter = ParcaKartlari(parcalar, kategoriBasliklari = true, belgeler,
+                { BelgeEkleyici.belgeleriAc(requireContext(), it) }) { parca ->
                 (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.guncelle(parca.id))
             }
             liste.visibility = if (parcalar.isEmpty()) View.GONE else View.VISIBLE

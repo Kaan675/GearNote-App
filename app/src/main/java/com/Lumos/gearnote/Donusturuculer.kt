@@ -19,4 +19,11 @@ class Donusturuculer {
 
     @TypeConverter
     fun yazidanTure(yazi: String): ParcaTuru = ParcaTuru.valueOf(yazi)
+
+    // Belge türü <-> "KITAPCIK", "BAKIM_FISI" ...
+    @TypeConverter
+    fun belgeTurundenYaziya(tur: BelgeTuru): String = tur.name
+
+    @TypeConverter
+    fun yazidanBelgeTurune(yazi: String): BelgeTuru = BelgeTuru.valueOf(yazi)
 }

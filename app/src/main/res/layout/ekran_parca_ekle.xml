@@ -74,6 +74,18 @@
                 android:inputType="textCapWords" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Parçanın üzerindeki numara (elle yazılır; fotoğrafı aşağıdan eklenebilir) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilParcaNo"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etParcaNo"
+                style="@style/GearNote.YaziAlani"
+                android:hint="Parça numarası (isteğe bağlı)"
+                android:inputType="textCapCharacters|textNoSuggestions" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- Araçla birlikte geldi: işaretlenince tarih ve km gizlenir -->
         <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/cbAraclaGeldi"
@@ -208,6 +220,53 @@
                 android:maxLines="5"
                 android:minLines="2" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Fatura ve fotoğraflar: kamerayla çekilir ya da galeriden / dosyadan seçilir; Kaydet'le birlikte kaydedilir -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Fatura ve Fotoğraflar"
+            android:textColor="@color/gn_yazi"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:id="@+id/llParcaBelgeleri"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnParcaFatura"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="Fatura Ekle"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnParcaFoto"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="Fotoğraf Ekle"
+                android:textAllCaps="false"
+                android:textColor="@color/gn_yazi"
+                app:strokeColor="@color/gn_kutu_cerceve" />
+        </LinearLayout>
 
         <!-- Kaydet -->
         <com.google.android.material.button.MaterialButton

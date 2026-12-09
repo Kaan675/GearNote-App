@@ -131,5 +131,24 @@
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLines="4" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Bakım fişleri: kamerayla çekilir ya da galeriden / dosyadan seçilir; Kaydet'le birlikte kaydedilir -->
+        <LinearLayout
+            android:id="@+id/llFisler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFisEkle"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Fiş Ekle"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi"
+            app:strokeColor="@color/gn_kutu_cerceve" />
     </LinearLayout>
 </ScrollView>

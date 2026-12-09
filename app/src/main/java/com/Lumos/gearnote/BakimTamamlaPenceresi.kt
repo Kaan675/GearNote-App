@@ -29,9 +29,19 @@ object BakimTamamlaPenceresi {
 
     private val tarihBicimi = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
-    fun goster(fragment: Fragment, bakim: Bakim, aracAdi: String, aracKm: Int, tamamlaninca: () -> Unit) {
+    // belgeEkleyici: "Fiş Ekle" için ekranın kamera / galeri yardımcısı (BelgeEkleyici ekran oluşurken kurulmalı)
+    fun goster(fragment: Fragment, belgeEkleyici: BelgeEkleyici, bakim: Bakim, aracAdi: String, aracKm: Int,
+               tamamlaninca: () -> Unit) {
         val context = fragment.requireContext()
         val gorunum = LayoutInflater.from(context).inflate(R.layout.pencere_bakim_tamamla, null)
+
+        // Fişler kayıtla birlikte kaydedilir; pencere kaydedilmeden kapanırsa çekilen / kopyalanan dosyalar silinir
+        val fisler = BelgeListesi(gorunum.findViewById(R.id.llFisler))
+        gorunum.findViewById<View>(R.id.btnFisEkle).setOnClickListener {
+            belgeEkleyici.sor("Fiş Ekle") { secilen ->
+                fragment.viewLifecycleOwner.lifecycleScope.launch { fisler.ekle(secilen, BelgeTuru.BAKIM_FISI) }
+            }
+        }
 
         val etTarih = gorunum.findViewById<TextInputEditText>(R.id.etTamamTarih)
         val etKm = gorunum.findViewById<TextInputEditText>(R.id.etTamamKm)
@@ -75,6 +85,8 @@ object BakimTamamlaPenceresi {
             .setNegativeButton("Vazgeç", null)
             .setPositiveButton("Kaydet", null) // Tıklamayı aşağıda ayarlıyoruz: hata varsa pencere kapanmasın
             .show()
+        var kaydediliyor = false
+        pencere.setOnDismissListener { if (!kaydediliyor) fisler.vazgec(context.applicationContext) }
 
         pencere.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
             val tarih = tarihiCoz(etTarih.text.toString())
@@ -103,19 +115,22 @@ object BakimTamamlaPenceresi {
                 servisYeri = etServis.text.toString().trim(),
                 not = etNot.text.toString().trim()
             )
+            kaydediliyor = true
             pencere.dismiss()
 
-            // Tek işlem: yaklaşanlardan sil + geçmişe ekle + sonrakini ekle + (yeni km büyükse) aracın km'sini güncelle.
-            // Biri başarısız olursa hiçbiri yapılmaz.
+            // Tek işlem: yaklaşanlardan sil + geçmişe ekle + sonrakini ekle + (yeni km büyükse) aracın km'sini güncelle
+            // + eklenen fişleri kayda bağla. Biri başarısız olursa hiçbiri yapılmaz (fiş dosyaları da silinir).
             val db = Veritabani.getir(context)
             fragment.viewLifecycleOwner.lifecycleScope.launch {
                 try {
                     // Kitapçık planından ya da parça ömründen geldiyse bir sonrakini hesapla
                     val sonraki = BakimHesaplayici.sonraki(db, bakim, km, tarih, degistirildi)
                     db.withTransaction {
-                        db.bakimlar().tamamla(bakim, kayit, sonraki)
+                        val gecmisId = db.bakimlar().tamamla(bakim, kayit, sonraki)
                         db.araclar().kmArtir(bakim.aracId, km)
+                        fisler.veritabaninaYaz(db, bakim.aracId, gecmisId = gecmisId)
                     }
+                    fisler.kaydedildi()
                     // Eski kart silinip yerine bir sonraki geldiği için kullanıcı yeni tarihi görsün:
                     // "Akü değişimi kaydedildi. Sonraki: 06.12.2027"
                     Toast.makeText(context, tamamlamaMesaji(kayit.islem, sonraki), Toast.LENGTH_LONG).show()
@@ -124,6 +139,7 @@ object BakimTamamlaPenceresi {
                     throw e
                 } catch (e: Exception) {
                     Log.e("GearNote", "Bakım kaydedilemedi", e)
+                    fisler.vazgec(context.applicationContext)
                     Toast.makeText(context, "Bakım kaydedilemedi, tekrar deneyin.", Toast.LENGTH_LONG).show()
                 }
             }

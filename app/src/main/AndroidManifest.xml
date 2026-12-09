@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Belgeleri (kitapçık, fiş, fatura, parça fotoğrafı) kamerayla çekmek için. Reddedilirse galeri önerilir. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Kamerası olmayan cihazlarda da Play'de görünsün: kamera zorunlu değil -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"

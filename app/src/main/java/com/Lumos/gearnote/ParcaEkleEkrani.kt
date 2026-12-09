@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.room.withTransaction
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import com.google.android.material.button.MaterialButton
@@ -60,12 +61,24 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
     private var aracKm: Int? = null
     private var kaydediliyor = false // Kaydet'e basıldı, kayıt sürüyor (çift kaydı önler)
 
+    // Fatura / fotoğraf: kamera, galeri ya da dosya. Eklenenler Kaydet'e basılınca parçayla birlikte kaydedilir.
+    private val belgeEkleyici = BelgeEkleyici(this)
+    private var belgeListesi: BelgeListesi? = null
+
     private lateinit var kok: View
     private fun <T : View> bul(id: Int): T = kok.findViewById(id)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         kok = view
+
+        val belgeler = BelgeListesi(bul(R.id.llParcaBelgeleri))
+        belgeListesi = belgeler
+        fun belgeEkle(baslik: String, tur: BelgeTuru) = belgeEkleyici.sor(baslik) { secilen ->
+            viewLifecycleOwner.lifecycleScope.launch { belgeler.ekle(secilen, tur) }
+        }
+        bul<MaterialButton>(R.id.btnParcaFatura).setOnClickListener { belgeEkle("Fatura Ekle", BelgeTuru.FATURA) }
+        bul<MaterialButton>(R.id.btnParcaFoto).setOnClickListener { belgeEkle("Fotoğraf Ekle", BelgeTuru.PARCA_FOTO) }
 
         bul<MaterialAutoCompleteTextView>(R.id.actKategori)
             .setAdapter(ArrayAdapter(requireContext(), R.layout.satir_acilir_liste, PARCA_KATEGORILERI))
@@ -101,6 +114,8 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                 aracKm = db.araclar().kayit(parca.aracId)?.km
                 if (savedInstanceState == null) formuDoldur(parca)
                 sokulduButonunuKur(parca)
+                guvenliOku("Belgeler yüklenemedi") { db.kitapciklar().parcaninBelgeleri(id) }
+                    ?.let { belgeler.kayitlilariGoster(it) }
             }
         } else {
             // Yeni parça: takılma tarihi bugün olarak hazır gelir (ekran döndürülünce kullanıcının seçtiği korunur)
@@ -121,6 +136,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         bul<MaterialAutoCompleteTextView>(R.id.actKategori).setText(parca.kategori, false)
         bul<MaterialAutoCompleteTextView>(R.id.actTur).setText(parca.tur.etiket, false)
         bul<TextInputEditText>(R.id.etParcaMarka).setText(parca.markaModel)
+        bul<TextInputEditText>(R.id.etParcaNo).setText(parca.parcaNo.orEmpty())
         bul<MaterialCheckBox>(R.id.cbAraclaGeldi).isChecked = parca.araclaGeldi // dinleyici uyarıyı da gösterir
         bul<TextInputEditText>(R.id.etTakilmaTarihi).setText(parca.takilmaTarihi?.format(tarihBicimi).orEmpty())
         bul<TextInputEditText>(R.id.etTakildigiKm).setText(parca.takildigiKm?.toString().orEmpty())
@@ -184,6 +200,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             kategori = kategori,
             tur = tur,
             markaModel = metin(R.id.etParcaMarka),
+            parcaNo = metin(R.id.etParcaNo).ifEmpty { null },
             araclaGeldi = araclaGeldi,
             takilmaTarihi = if (araclaGeldi) null else tarih,
             takildigiKm = if (araclaGeldi) null else takildigiKm,
@@ -204,13 +221,18 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         btnKaydet.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val kaydedilen = if (eski != null) {
-                    db.parcalar().guncelle(parca); parca
-                } else {
-                    parca.copy(id = db.parcalar().ekle(parca))
+                // Parça, yaklaşan değişimi ve eklenen belgeler tek işlem: biri başarısız olursa hiçbiri kaydedilmez
+                db.withTransaction {
+                    val kaydedilen = if (eski != null) {
+                        db.parcalar().guncelle(parca); parca
+                    } else {
+                        parca.copy(id = db.parcalar().ekle(parca))
+                    }
+                    // Ömür girildiyse bir sonraki değişim Yaklaşan Bakımlar'a düşer
+                    BakimHesaplayici.parcaninBakiminiKur(db, kaydedilen)
+                    belgeListesi?.veritabaninaYaz(db, kaydedilen.aracId, parcaId = kaydedilen.id)
                 }
-                // Ömür girildiyse bir sonraki değişim Yaklaşan Bakımlar'a düşer
-                BakimHesaplayici.parcaninBakiminiKur(db, kaydedilen)
+                belgeListesi?.kaydedildi()
                 Toast.makeText(context, if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
                 parentFragmentManager.popBackStack()
             } catch (e: CancellationException) {
@@ -283,6 +305,13 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                 )
             }
         }
+    }
+
+    // Ekran kaydedilmeden kapanırsa (geri tuşu) eklenen ama kaydedilmeyen belge dosyaları silinir
+    override fun onDestroyView() {
+        belgeListesi?.vazgec(requireContext().applicationContext)
+        belgeListesi = null
+        super.onDestroyView()
     }
 
     // ---------------- Yardımcılar ----------------

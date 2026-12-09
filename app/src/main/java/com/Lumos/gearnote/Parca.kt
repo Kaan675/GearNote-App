@@ -33,6 +33,7 @@ data class Parca(
     val kategori: String,           // PARCA_KATEGORILERI'nden biri
     val tur: ParcaTuru,
     @ColumnInfo(name = "marka_model") val markaModel: String = "",    // Garrett GT2860
+    @ColumnInfo(name = "parca_no") val parcaNo: String? = null,       // Parçanın üzerindeki numara, örn. 06H115562
     @ColumnInfo(name = "aracla_geldi") val araclaGeldi: Boolean = false, // Araç alındığında zaten takılıydı
     @ColumnInfo(name = "takilma_tarihi") val takilmaTarihi: LocalDate? = null,
     @ColumnInfo(name = "takildigi_km") val takildigiKm: Int? = null,

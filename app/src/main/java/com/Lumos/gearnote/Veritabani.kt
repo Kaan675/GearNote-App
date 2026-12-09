@@ -25,6 +25,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     // 7: yaklasan_bakimlar.takip_km / takip_tarihi / kontrol_sayisi (genel kontrol takibi)
     // 8: kitapciklar tablosu (kullanıcının eklediği servis kitapçıkları)
     // 9: kitapciklar.parca_id (kitapçık bir parçaya bağlanabilir)
+    // 10: kitapciklar.belge_turu / gecmis_id (fiş, fatura, parça fotoğrafı; fişin bakım kaydı), parcalar.parca_no
     version = Veritabani.SURUM,
     // Her sürümün tablo yapısı app/schemas/ klasörüne JSON olarak yazılır (Git'e eklenmeli);
     // böylece migration'lar önceki sürümün şemasıyla karşılaştırılıp test edilebilir.
@@ -42,7 +43,7 @@ abstract class Veritabani : RoomDatabase() {
     companion object {
         // Veritabanı sürümü ve dosya adı. Yedekleme de kullanır: daha yeni sürümden alınmış yedek geri yüklenmez.
         // Tablo yapısı değişince 1 artırılır ve bir migration (GOC_x_y) yazılır.
-        const val SURUM = 9
+        const val SURUM = 10
         const val DOSYA_ADI = "gearnote.db"
 
         @Volatile private var ornek: Veritabani? = null
@@ -154,11 +155,38 @@ abstract class Veritabani : RoomDatabase() {
             }
         }
 
+        // 9 -> 10: belgelere tür ve bakım kaydı bağı (yine FOREIGN KEY'li sütun: tablo yeniden kurulur),
+        // parçalara parça numarası (basit sütun). Mevcut belgeler "Servis kitapçığı" olur; hiçbir kayıt silinmez.
+        private val GOC_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `kitapciklar_yeni` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `arac_id` INTEGER, `parca_id` INTEGER,
+                        `gecmis_id` INTEGER, `belge_turu` TEXT NOT NULL DEFAULT 'KITAPCIK',
+                        `ad` TEXT NOT NULL, `dosya_adi` TEXT NOT NULL, `tur` TEXT NOT NULL, `eklenme_tarihi` INTEGER NOT NULL,
+                        FOREIGN KEY(`arac_id`) REFERENCES `araclarim`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL,
+                        FOREIGN KEY(`parca_id`) REFERENCES `parcalar`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL,
+                        FOREIGN KEY(`gecmis_id`) REFERENCES `gecmis_bakimlar`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL)
+                """.trimIndent())
+                db.execSQL("""
+                    INSERT INTO `kitapciklar_yeni` (`id`, `arac_id`, `parca_id`, `ad`, `dosya_adi`, `tur`, `eklenme_tarihi`)
+                    SELECT `id`, `arac_id`, `parca_id`, `ad`, `dosya_adi`, `tur`, `eklenme_tarihi` FROM `kitapciklar`
+                """.trimIndent())
+                db.execSQL("DROP TABLE `kitapciklar`")
+                db.execSQL("ALTER TABLE `kitapciklar_yeni` RENAME TO `kitapciklar`")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_kitapciklar_arac_id` ON `kitapciklar` (`arac_id`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_kitapciklar_parca_id` ON `kitapciklar` (`parca_id`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_kitapciklar_gecmis_id` ON `kitapciklar` (`gecmis_id`)")
+
+                db.execSQL("ALTER TABLE parcalar ADD COLUMN parca_no TEXT")
+            }
+        }
+
         fun getir(context: Context): Veritabani =
             ornek ?: synchronized(this) {
                 ornek ?: Room.databaseBuilder(context.applicationContext, Veritabani::class.java, DOSYA_ADI)
                     // Kayıtları koruyarak tablo yapısını günceller
-                    .addMigrations(GOC_2_3, GOC_3_4, GOC_4_5, GOC_5_6, GOC_6_7, GOC_7_8, GOC_8_9)
+                    .addMigrations(GOC_2_3, GOC_3_4, GOC_4_5, GOC_5_6, GOC_6_7, GOC_7_8, GOC_8_9, GOC_9_10)
                     .build()
                     .also { ornek = it }
             }

@@ -36,6 +36,9 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
     private val aracId: Long get() = requireArguments().getLong(ARG_ARAC_ID)
     private val db by lazy { Veritabani.getir(requireContext()) }
 
+    // Bakım Ekle / Tamamlandı pencerelerindeki "Fiş Ekle" için kamera / galeri (pencere açıkken hedef verilir)
+    private val belgeEkleyici = BelgeEkleyici(this)
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         for (id in listOf(R.id.rvAracParcalari, R.id.rvAracBakimlari, R.id.rvAracParcaBakimlari, R.id.rvBakimGecmisi)) {
@@ -110,6 +113,11 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             val parcalar = db.parcalar().aracinParcalari(arac.id)
             val bakimlar = db.bakimlar().aracinYaklasanlari(arac.id)
             val gecmis = db.bakimlar().aracinGecmisi(arac.id)
+            // Parça ve bakım kartlarındaki 📎 için aracın belgeleri: parçaya / bakım kaydına göre
+            val belgeler = db.kitapciklar().aracinBelgeleri(arac.id)
+            val parcaBelgeleri = belgeler.filter { it.parcaId != null }.groupBy { it.parcaId!! }
+            val gecmisBelgeleri = belgeler.filter { it.gecmisId != null }.groupBy { it.gecmisId!! }
+            val belgeAc: (List<Kitapcik>) -> Unit = { BelgeEkleyici.belgeleriAc(requireContext(), it) }
             val view = view ?: return@launch
 
             // 1. Başlık ve araç bilgileri
@@ -136,7 +144,7 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             val takiliParcalar = parcalar.filter { it.takili }
                 .sortedWith(compareBy({ PARCA_KATEGORILERI.indexOf(it.kategori) }, { it.ad }))
             view.findViewById<RecyclerView>(R.id.rvAracParcalari).apply {
-                adapter = ParcaKartlari(takiliParcalar.take(3), kategoriBasliklari = false) { parca ->
+                adapter = ParcaKartlari(takiliParcalar.take(3), kategoriBasliklari = false, parcaBelgeleri, belgeAc) { parca ->
                     (requireActivity() as AnaAktivite).ekranAc(ParcaEkleEkrani.guncelle(parca.id))
                 }
                 visibility = if (takiliParcalar.isEmpty()) View.GONE else View.VISIBLE
@@ -151,7 +159,7 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             val parcaHaritasi = parcalar.associateBy { it.id }
             val tamamla: (Bakim) -> Unit = { bakim ->
                 // Tamamlanınca ekranı yeniden doldur: bakım geçmişe geçer, km değişmiş olabilir
-                BakimTamamlaPenceresi.goster(this@AracDetayEkrani, bakim, arac.gorunenAd, arac.km) { doldur() }
+                BakimTamamlaPenceresi.goster(this@AracDetayEkrani, belgeEkleyici, bakim, arac.gorunenAd, arac.km) { doldur() }
             }
             view.findViewById<RecyclerView>(R.id.rvAracBakimlari).apply {
                 adapter = BakimKartlari(aracBakimlari, mapOf(arac.id to arac), parcaHaritasi, tamamla)
@@ -168,11 +176,13 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
 
             // 4. Bakım geçmişi (en yeni en üstte). Karta dokununca düzenle / sil; altta "Bakım Ekle"
             view.findViewById<MaterialButton>(R.id.btnBakimEkle).setOnClickListener {
-                GecmisBakimPenceresi.goster(this@AracDetayEkrani, arac.id, arac.gorunenAd, arac.km, bakimlar, null) { doldur() }
+                GecmisBakimPenceresi.goster(this@AracDetayEkrani, belgeEkleyici, arac.id, arac.gorunenAd, arac.km,
+                    bakimlar, null) { doldur() }
             }
             view.findViewById<RecyclerView>(R.id.rvBakimGecmisi).apply {
-                adapter = GecmisBakimKartlari(gecmis) { kayit ->
-                    GecmisBakimPenceresi.goster(this@AracDetayEkrani, arac.id, arac.gorunenAd, arac.km, bakimlar, kayit) { doldur() }
+                adapter = GecmisBakimKartlari(gecmis, gecmisBelgeleri, belgeAc) { kayit ->
+                    GecmisBakimPenceresi.goster(this@AracDetayEkrani, belgeEkleyici, arac.id, arac.gorunenAd, arac.km,
+                        bakimlar, kayit) { doldur() }
                 }
                 visibility = if (gecmis.isEmpty()) View.GONE else View.VISIBLE
             }

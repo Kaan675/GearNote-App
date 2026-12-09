@@ -42,11 +42,13 @@ interface BakimIslemleri {
     @Query("SELECT * FROM gecmis_bakimlar WHERE arac_id = :aracId ORDER BY tarih DESC, id DESC")
     suspend fun aracinGecmisi(aracId: Long): List<GecmisBakim>
 
-    // "Tamamlandı": yaklaşanlardan çıkar, geçmişe ekle, varsa bir sonrakini ekle — hepsi ya da hiçbiri
+    // "Tamamlandı": yaklaşanlardan çıkar, geçmişe ekle, varsa bir sonrakini ekle — hepsi ya da hiçbiri.
+    // Geçmiş kaydının id'sini döner (pencerede eklenen fişler bu kayda bağlanır).
     @Transaction
-    suspend fun tamamla(bakim: Bakim, kayit: GecmisBakim, sonraki: Bakim?) {
+    suspend fun tamamla(bakim: Bakim, kayit: GecmisBakim, sonraki: Bakim?): Long {
         yaklasanSil(bakim)
-        gecmiseEkle(kayit)
+        val id = gecmiseEkle(kayit)
         if (sonraki != null) yaklasanEkle(sonraki)
+        return id
     }
 }

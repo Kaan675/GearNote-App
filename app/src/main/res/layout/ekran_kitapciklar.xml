@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="8dp"
-        android:text="Kitapçıklar"
+        android:text="Belgeler"
         android:textColor="@color/gn_yazi"
         android:textSize="24sp" />
 
@@ -32,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="12dp"
-            android:text="Servis ve bakım kitapçıkları, araç üreticilerinin telif hakkıyla korunan belgeleridir. İzinsiz dağıtamadığımız için uygulamaya ekleyemiyoruz.\n\nAracınızın kitapçığını (PDF ya da fotoğraf) buraya kendiniz ekleyebilirsiniz. Dosyalar internete gönderilmez, sadece telefonunuzda saklanır."
+            android:text="Servis ve bakım kitapçıkları, araç üreticilerinin telif hakkıyla korunan belgeleridir. İzinsiz dağıtamadığımız için uygulamaya ekleyemiyoruz.\n\nAracınızın kitapçığını, bakım fişlerini ve parça faturalarını buraya ekleyebilirsiniz: PDF ya da fotoğraf seçin veya kamerayla çekin. Dosyalar internete gönderilmez, sadece telefonunuzda saklanır."
             android:textColor="@color/gn_yazi_soluk"
             android:textSize="14sp" />
     </com.google.android.material.card.MaterialCardView>
@@ -52,7 +52,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="center"
-        android:text="Henüz kitapçık eklenmedi"
+        android:text="Henüz belge eklenmedi"
         android:textColor="@color/gn_ipucu"
         android:textSize="16sp"
         android:visibility="gone" />
@@ -64,7 +64,7 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="12dp"
         android:backgroundTint="@color/gn_kirmizi"
-        android:text="Kitapçık Ekle"
+        android:text="Belge Ekle"
         android:textAllCaps="false"
         android:textColor="@color/gn_dugme_yazi"
         android:textSize="18sp"
