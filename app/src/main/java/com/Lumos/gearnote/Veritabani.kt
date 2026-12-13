@@ -26,6 +26,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
     // 8: kitapciklar tablosu (kullanıcının eklediği servis kitapçıkları)
     // 9: kitapciklar.parca_id (kitapçık bir parçaya bağlanabilir)
     // 10: kitapciklar.belge_turu / gecmis_id (fiş, fatura, parça fotoğrafı; fişin bakım kaydı), parcalar.parca_no
+    // 11: araclarim.km_tarihi (km'nin en son girildiği gün; haftalık km hatırlatması)
     version = Veritabani.SURUM,
     // Her sürümün tablo yapısı app/schemas/ klasörüne JSON olarak yazılır (Git'e eklenmeli);
     // böylece migration'lar önceki sürümün şemasıyla karşılaştırılıp test edilebilir.
@@ -43,7 +44,7 @@ abstract class Veritabani : RoomDatabase() {
     companion object {
         // Veritabanı sürümü ve dosya adı. Yedekleme de kullanır: daha yeni sürümden alınmış yedek geri yüklenmez.
         // Tablo yapısı değişince 1 artırılır ve bir migration (GOC_x_y) yazılır.
-        const val SURUM = 10
+        const val SURUM = 11
         const val DOSYA_ADI = "gearnote.db"
 
         @Volatile private var ornek: Veritabani? = null
@@ -182,11 +183,19 @@ abstract class Veritabani : RoomDatabase() {
             }
         }
 
+        // 10 -> 11: araçlara km'nin girildiği gün. Mevcut araçlarda bugün sayılır; ilk hatırlatma 7 gün sonra gelir.
+        private val GOC_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE araclarim ADD COLUMN km_tarihi INTEGER")
+                db.execSQL("UPDATE araclarim SET km_tarihi = ${AracIslemleri.BUGUN}")
+            }
+        }
+
         fun getir(context: Context): Veritabani =
             ornek ?: synchronized(this) {
                 ornek ?: Room.databaseBuilder(context.applicationContext, Veritabani::class.java, DOSYA_ADI)
                     // Kayıtları koruyarak tablo yapısını günceller
-                    .addMigrations(GOC_2_3, GOC_3_4, GOC_4_5, GOC_5_6, GOC_6_7, GOC_7_8, GOC_8_9, GOC_9_10)
+                    .addMigrations(GOC_2_3, GOC_3_4, GOC_4_5, GOC_5_6, GOC_6_7, GOC_7_8, GOC_8_9, GOC_9_10, GOC_10_11)
                     .build()
                     .also { ornek = it }
             }

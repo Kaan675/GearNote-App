@@ -13,13 +13,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.google.android.material.materialswitch.MaterialSwitch
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-// Menü > Ayarlar: görünüm (Koyu / Açık / Sistem) ve yedekleme (Yedek Al / Yedekten Geri Yükle).
+// Menü > Ayarlar: görünüm (Koyu / Açık / Sistem), bildirimler (bakım hatırlatmaları) ve yedekleme (Yedek Al / Yedekten Geri Yükle).
 class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
     // Yedek dosyasını kaydetmek için telefonun "farklı kaydet" ekranı (yer: İndirilenler, Drive, USB...)
@@ -32,8 +33,31 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
         uri?.let { yedegiHazirla(it) }
     }
 
+    // Anahtar açılınca bildirim izni istenir; verilmezse anahtar kapanır
+    private val bildirimIzni = BildirimIzni(this) { verildi ->
+        context?.let { BakimHatirlatici.ayarla(it, verildi) }
+        view?.findViewById<MaterialSwitch>(R.id.swHatirlatma)?.isChecked = verildi
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Telefonun ayarlarından dönünce anahtar gerçek durumu göstersin
+        val context = requireContext()
+        view?.findViewById<MaterialSwitch>(R.id.swHatirlatma)?.isChecked =
+            BakimHatirlatici.acikMi(context) && BakimHatirlatici.izinVar(context)
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // Kullanıcı dokununca (koddan isChecked değişince değil) çalışır
+        view.findViewById<MaterialSwitch>(R.id.swHatirlatma).setOnClickListener { anahtar ->
+            if ((anahtar as MaterialSwitch).isChecked) {
+                anahtar.isChecked = false // İzin gelirse bildirimIzni açar
+                bildirimIzni.iste()
+            } else {
+                BakimHatirlatici.ayarla(requireContext(), false)
+            }
+        }
         view.findViewById<MaterialButton>(R.id.btnYedekAl).setOnClickListener {
             try { yedekKaydet.launch(Yedekleme.dosyaAdi()) } catch (e: ActivityNotFoundException) { dosyaEkraniYok() }
         }

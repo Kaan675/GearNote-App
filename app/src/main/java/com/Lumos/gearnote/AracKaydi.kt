@@ -4,6 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import java.time.LocalDate
 
 // ================= KULLANICININ ARAÇLARI =================
 // Garajdaki her araç bir satır. Marka/model adı burada yazmaz; model_id ile katalogdan bulunur.
@@ -32,7 +33,9 @@ data class AracKaydi(
     @ColumnInfo(name = "elle_motor") val elleMotor: String?,  // Motor katalogda yoksa, örn. "1.6 Multijet"
     @ColumnInfo(name = "paket_id") val paketId: Int?,         // Boşsa kullanıcı paketini bilmiyor
     val cekis: String,
-    @ColumnInfo(name = "sanziman_tipi") val sanzimanTipi: String? // SanzimanTipleri; boşsa bilinmiyor (eski kayıtlar)
+    @ColumnInfo(name = "sanziman_tipi") val sanzimanTipi: String?, // SanzimanTipleri; boşsa bilinmiyor (eski kayıtlar)
+    // Km'nin en son girildiği gün. Haftalık "Km'nizi güncelleyin" hatırlatması buna bakar.
+    @ColumnInfo(name = "km_tarihi") val kmTarihi: LocalDate? = null
 )
 // Not: motor_id ve elle_motor ikisi de boşsa kullanıcı motoru "Bilmiyorum" olarak seçmiştir.
 
@@ -52,7 +55,8 @@ data class AracBilgisi(
     val cekis: String,
     @ColumnInfo(name = "rozet_adi") val rozetAdi: Boolean,               // Markası rozetle adlandırılıyor mu (BMW, Mercedes)
     @ColumnInfo(name = "katalog_motor_adi") val katalogMotorAdi: String?, // Katalogdan seçilen motorun adı ("330d")
-    @ColumnInfo(name = "sanziman_tipi") val sanzimanTipi: String?
+    @ColumnInfo(name = "sanziman_tipi") val sanzimanTipi: String?,
+    @ColumnInfo(name = "km_tarihi") val kmTarihi: LocalDate?
 ) {
     // Ekranlarda görünen ad:
     //  - Rozetle adlandırılan markada motor biliniyorsa: "BMW 330d", "Mercedes-Benz C 200"

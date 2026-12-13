@@ -713,7 +713,8 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             elleMotor = elleMotor, // "1.6 Dizel" / "650 cc Benzin" / "Elektrik"; motor_id ile ikisi de boş = "Bilmiyorum"
             paketId = secilenPaket?.id,
             cekis = cekis,
-            sanzimanTipi = sanzimanTipi
+            sanzimanTipi = sanzimanTipi,
+            kmTarihi = java.time.LocalDate.now() // Form kaydedilince km girilmiş / onaylanmış sayılır
         )
 
         klavyeyiKapat()

@@ -17,10 +17,22 @@ class YaklasanBakimlarEkrani : Fragment(R.layout.ekran_yaklasan_bakimlar) {
     // Tamamlandı penceresindeki "Fiş Ekle" için kamera / galeri
     private val belgeEkleyici = BelgeEkleyici(this)
 
+    // Bakım hatırlatmaları için bildirim izni: bu ekran ilk açıldığında bir kez sorulur.
+    // Reddedilirse hatırlatmalar kapanır; Ayarlar > Bildirimler'den yeniden açılabilir.
+    private val bildirimIzni = BildirimIzni(this) { verildi ->
+        context?.let { BakimHatirlatici.ayarla(it, verildi) }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         for (id in listOf(R.id.rvBakimlar, R.id.rvParcaBakimlari)) {
             view.findViewById<RecyclerView>(id).layoutManager = LinearLayoutManager(requireContext())
+        }
+        val context = requireContext()
+        if (savedInstanceState == null && BakimHatirlatici.acikMi(context) &&
+            !BakimHatirlatici.izinVar(context) && !BakimHatirlatici.izinSorulduMu(context)) {
+            BakimHatirlatici.izinSoruldu(context)
+            bildirimIzni.iste()
         }
     }
 

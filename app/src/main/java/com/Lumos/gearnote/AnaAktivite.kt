@@ -1,5 +1,6 @@
 package com.Lumos.gearnote
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.util.TypedValue
@@ -110,6 +111,53 @@ class AnaAktivite : AppCompatActivity() {
         supportFragmentManager.registerFragmentLifecycleCallbacks(object : FragmentManager.FragmentLifecycleCallbacks() {
             override fun onFragmentResumed(fm: FragmentManager, f: Fragment) = seciliMaddeyiGuncelle()
         }, false)
+
+        // Günlük bakım / km kontrolü (zaten kuruluysa dokunulmaz)
+        BakimHatirlatici.kur(applicationContext)
+        // Bildirime dokunularak açıldıysa ilgili ekran; değilse km'si eskiyen araç varsa km penceresi
+        if (savedInstanceState == null) bildirimdenAc(intent, acilis = true)
+    }
+
+    // Uygulama zaten açıkken bildirime dokunulursa yeni pencere açılmaz, niyet buraya gelir
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        bildirimdenAc(intent, acilis = false)
+    }
+
+    // ---------------- Bildirimden açılış / km hatırlatması ----------------
+
+    private fun bildirimdenAc(intent: Intent, acilis: Boolean) {
+        val ekran = intent.getStringExtra(BakimHatirlatici.ACILIS_EKRANI)
+        intent.removeExtra(BakimHatirlatici.ACILIS_EKRANI) // Döndürmede / geri gelişte tekrar açılmasın
+        when (ekran) {
+            BakimHatirlatici.EKRAN_YAKLASAN -> anaEkraniDegistir(YaklasanBakimlarEkrani())
+            BakimHatirlatici.EKRAN_KM -> kmSor(bildirimden = true)
+            else -> if (acilis) kmSor(bildirimden = false)
+        }
+    }
+
+    // Açılışta: km'si 7 günden uzun süredir girilmemiş araçlar sorulur ("Sonra" denince 7 gün sorulmaz).
+    // Bildirimden gelince erteleme dikkate alınmaz; hepsi güncelse bütün araçlar gösterilir.
+    private fun kmSor(bildirimden: Boolean) {
+        if (!bildirimden && !BakimHatirlatici.kmSorulabilir(this)) return
+        lifecycleScope.launch {
+            val araclar = try {
+                Veritabani.getir(applicationContext).araclar().hepsiBilgileriyle()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("GearNote", "Km hatırlatması için araçlar okunamadı", e)
+                return@launch
+            }
+            val sorulacaklar = BakimHatirlatici.kmEskiAraclar(araclar).ifEmpty { if (bildirimden) araclar else emptyList() }
+            KmGuncellePenceresi.goster(this@AnaAktivite, lifecycleScope, sorulacaklar, ertelenebilir = !bildirimden) {
+                // Açık ekran km'yi gösteriyorsa (Garajım, Araç Detayı) yenilensin
+                supportFragmentManager.findFragmentById(R.id.fragmentContainer)?.let { ekran ->
+                    supportFragmentManager.beginTransaction().detach(ekran).attach(ekran).commit()
+                }
+            }
+        }
     }
 
     // ---------------- 4. ekran: Yan menü ----------------
@@ -164,7 +212,7 @@ class AnaAktivite : AppCompatActivity() {
             if (supportFragmentManager.backStackEntryCount > 0) View.VISIBLE else View.GONE
 
         val seciliMadde = when (val ekran = supportFragmentManager.findFragmentById(R.id.fragmentContainer)) {
-            is GarajEkrani, is AracDetayEkrani, is ParcalarEkrani, is ParcaEkleEkrani -> menuGarajim
+            is GarajEkrani, is AracDetayEkrani, is ParcalarEkrani, is ParcaEkleEkrani, is MasraflarEkrani -> menuGarajim
             is YaklasanBakimlarEkrani -> menuYaklasanBakimlar
             is AracEkleEkrani -> if (ekran.guncellemeModu) menuGarajim else menuAracEkle
             is VeriKaynaklariEkrani -> menuVeriKaynaklari

@@ -225,6 +225,33 @@
             app:cornerRadius="30dp"
             app:strokeColor="@color/gn_kirmizi" />
 
+        <!-- Masraflar: bakım tutarları + parça fiyatları; dokununca Masraflar ekranı -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Masraflar" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMasraflar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:id="@+id/llMasraflar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp" />
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- 5. Bilgileri Güncelle -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGuncelle"

@@ -82,6 +82,40 @@
             android:textColor="@color/gn_ipucu"
             android:textSize="14sp" />
 
+        <!-- Bildirimler: yaklaşan bakım ve haftalık km hatırlatmaları (internetsiz, telefonda hesaplanır) -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Bildirimler" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/gn_kutu_arkaplan"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swHatirlatma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:text="Bakım hatırlatmaları"
+                android:textColor="@color/gn_yazi"
+                android:textSize="16sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Bakımın son tarihine 7 gün ya da son km'sine 1.000 km kala bildirim gelir. Km'niz bir haftadan uzun süredir güncellenmediyse güncellemeniz hatırlatılır."
+            android:textColor="@color/gn_ipucu"
+            android:textSize="14sp" />
+
         <!-- Yedekleme: telefon değişince araçlar, bakım geçmişi, parçalar ve kitapçıklar kaybolmasın -->
         <TextView
             style="@style/GearNote.BolumBasligi"

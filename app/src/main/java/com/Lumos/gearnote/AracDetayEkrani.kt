@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
+import android.util.TypedValue
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -51,6 +52,9 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             (requireActivity() as AnaAktivite).ekranAc(ParcalarEkrani.yeni(aracId))
         }
         view.findViewById<MaterialButton>(R.id.btnAracSil).setOnClickListener { silmeyiSor() }
+        view.findViewById<View>(R.id.cardMasraflar).setOnClickListener {
+            (requireActivity() as AnaAktivite).ekranAc(MasraflarEkrani.yeni(aracId))
+        }
     }
 
     // ---------------- Aracı Sil ----------------
@@ -129,7 +133,16 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             val bilgiler = view.findViewById<LinearLayout>(R.id.llAracBilgileri)
             bilgiler.removeAllViews()
             satirEkle(bilgiler, "Üretim Yılı", arac.yil.toString())
-            satirEkle(bilgiler, "Km", arac.km.binlikNokta())
+            // Km satırına dokununca km güncellenir (haftalık km hatırlatmasıyla aynı pencere)
+            satirEkle(bilgiler, "Km", "${arac.km.binlikNokta()}  ✎").apply {
+                setBackgroundResource(TypedValue().also {
+                    requireContext().theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true)
+                }.resourceId)
+                setOnClickListener {
+                    KmGuncellePenceresi.goster(requireContext(), viewLifecycleOwner.lifecycleScope, listOf(arac),
+                        ertelenebilir = false) { doldur() }
+                }
+            }
             satirEkle(bilgiler, "Motor", motor?.let { AracEkleEkrani.motorEtiketi(it) } ?: arac.motorAdi.ifEmpty { "Bilinmiyor" })
             if (kasaPaketleri.isNotEmpty()) {
                 satirEkle(bilgiler, "Paket", kasaPaketleri.find { it.id == arac.paketId }?.ad ?: "Bilinmiyor")
@@ -188,6 +201,20 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
             }
             view.findViewById<TextView>(R.id.tvGecmisYok).visibility =
                 if (gecmis.isEmpty()) View.VISIBLE else View.GONE
+
+            // 5. Masraflar özeti (ayrıntısı Masraflar ekranında)
+            val masraf = Masraflar.hesapla(gecmis, parcalar)
+            val masrafKutusu = view.findViewById<LinearLayout>(R.id.llMasraflar)
+            masrafKutusu.removeAllViews()
+            if (masraf.kalemler.isEmpty()) {
+                satirEkle(masrafKutusu, "Henüz tutar girilmedi", "")
+            } else {
+                satirEkle(masrafKutusu, "Toplam", masraf.toplam.tl())
+                satirEkle(masrafKutusu, "Bakım", masraf.bakimToplami.tl())
+                satirEkle(masrafKutusu, "Parça", masraf.parcaToplami.tl())
+            }
+            satirEkle(masrafKutusu, "Ayrıntılar", "→").findViewById<TextView>(R.id.tvDeger)
+                .setTextColor(ContextCompat.getColor(requireContext(), R.color.gn_menu_secili_yazi))
         } }
     }
 

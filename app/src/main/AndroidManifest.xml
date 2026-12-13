@@ -6,6 +6,11 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Kamerası olmayan cihazlarda da Play'de görünsün: kamera zorunlu değil -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Bakım ve km hatırlatma bildirimleri (Android 13+ kullanıcıya sorulur; reddedilirse uygulama çalışmaya devam eder) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- WorkManager bu izni kendiliğinden ekler (ağa bağlı işler için). GearNote'un işleri ağa bağlı değil,
+         uygulama ağla hiç ilgilenmiyor: izin birleşik manifest'ten çıkarılır. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 
     <application
         android:allowBackup="true"
