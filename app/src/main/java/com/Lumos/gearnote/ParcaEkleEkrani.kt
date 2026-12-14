@@ -9,6 +9,7 @@ import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -79,6 +80,13 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         }
         bul<MaterialButton>(R.id.btnParcaFatura).setOnClickListener { belgeEkle("Fatura Ekle", BelgeTuru.FATURA) }
         bul<MaterialButton>(R.id.btnParcaFoto).setOnClickListener { belgeEkle("Fotoğraf Ekle", BelgeTuru.PARCA_FOTO) }
+
+        // Parça numarası kutusundaki kamera: etiketin fotoğrafından numarayı okur
+        bul<TextInputLayout>(R.id.tilParcaNo).setEndIconOnClickListener {
+            belgeEkleyici.sor("Parça Numarasını Oku", sadeceResim = true) { secilen ->
+                viewLifecycleOwner.lifecycleScope.launch { numarayiOku(secilen, belgeler) }
+            }
+        }
 
         bul<MaterialAutoCompleteTextView>(R.id.actKategori)
             .setAdapter(ArrayAdapter(requireContext(), R.layout.satir_acilir_liste, PARCA_KATEGORILERI))
@@ -168,7 +176,8 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         kontrol(R.id.tilParcaAdi, ad.isNotEmpty(), "Parça adını yazın")
         kontrol(R.id.tilKategori, kategori.isNotEmpty(), "Kategori seçin")
         kontrol(R.id.tilTur, tur != null, "Tür seçin")
-        // Araçla gelmediyse ne zaman ve kaç km'de takıldığı zorunlu; tarih ileride, km aracınkinden büyük olamaz
+        // Araçla gelmediyse ne zaman ve kaç km'de takıldığı zorunlu; tarih ileride olamaz.
+        // Km aracınkinden büyükse hata değil: araç o km'ye gelmiş ama km'si güncellenmemiş olabilir (aşağıda sorulur).
         val tarihHatasi = when {
             araclaGeldi -> null
             tarih == null -> "Takılma tarihini seçin"
@@ -180,7 +189,6 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         val kmHatasi = when {
             araclaGeldi -> null
             takildigiKm == null -> "Takıldığı km'yi yazın"
-            mevcutKm != null && takildigiKm > mevcutKm -> "Aracın km'sinden (${mevcutKm.binlikNokta()}) büyük olamaz"
             else -> null
         }
         kontrol(R.id.tilTakildigiKm, kmHatasi == null, kmHatasi.orEmpty())
@@ -214,6 +222,30 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         )
 
         klavyeyiKapat()
+        // Takıldığı km aracın km'sinden büyükse önce sorulur; onaylanırsa aracın km'si de aynı işlemde artar
+        val yeniKm = parca.takildigiKm?.takeIf { mevcutKm != null && it > mevcutKm }
+        if (yeniKm != null && mevcutKm != null) {
+            kmGuncellensinMi(yeniKm, mevcutKm, "Takıldığı km") { yaz(parca, eski, yeniKm) }
+        } else {
+            yaz(parca, eski, null)
+        }
+    }
+
+    // Aracın kayıtlı km'sinden büyük bir km girildi: araç km'si güncellensin mi diye sorar.
+    // Yazım hatası (örn. 2.700.000) sessizce aracın km'sini bozmasın diye onay istenir.
+    private fun kmGuncellensinMi(yeniKm: Int, mevcutKm: Int, neKm: String, onay: () -> Unit) {
+        MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
+            .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
+            .setTitle("Aracın km'si güncellensin mi?")
+            .setMessage("$neKm (${yeniKm.binlikNokta()}), aracın kayıtlı km'sinden (${mevcutKm.binlikNokta()}) büyük. " +
+                "Kaydedince aracın km'si ${yeniKm.binlikNokta()} olarak güncellenecek.")
+            .setNegativeButton("Vazgeç", null)
+            .setPositiveButton("Güncelle ve Kaydet") { _, _ -> onay() }
+            .show()
+    }
+
+    // Parçayı, yaklaşan değişimini, belgelerini ve (yeniKm verildiyse) aracın km'sini kaydeder
+    private fun yaz(parca: Parca, eski: Parca?, yeniKm: Int?) {
         val context = requireContext()
         // Kayıt başladı: buton kapanır, ikinci basışta aynı parça bir daha eklenmez
         val btnKaydet = bul<MaterialButton>(R.id.btnParcaKaydet)
@@ -221,8 +253,9 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         btnKaydet.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                // Parça, yaklaşan değişimi ve eklenen belgeler tek işlem: biri başarısız olursa hiçbiri kaydedilmez
+                // Parça, yaklaşan değişimi, eklenen belgeler ve aracın km'si tek işlem: biri başarısız olursa hiçbiri kaydedilmez
                 db.withTransaction {
+                    yeniKm?.let { db.araclar().kmArtir(parca.aracId, it) }
                     val kaydedilen = if (eski != null) {
                         db.parcalar().guncelle(parca); parca
                     } else {
@@ -233,6 +266,8 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                     belgeListesi?.veritabaninaYaz(db, kaydedilen.aracId, parcaId = kaydedilen.id)
                 }
                 belgeListesi?.kaydedildi()
+                // Km arttıysa yaklaşan bakım bildirimi hemen kontrol edilir (km penceresindeki gibi)
+                if (yeniKm != null) runCatching { BakimHatirlatici.kontrolEt(context.applicationContext) } // Bildirim kontrolü kaydı bozmaz
                 Toast.makeText(context, if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
                 parentFragmentManager.popBackStack()
             } catch (e: CancellationException) {
@@ -247,12 +282,17 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         }
     }
 
-    // Parçayı kaydedip bir önceki ekrana döner (Söküldü / Geri Al için)
-    private fun parcayiKaydetVeDon(parca: Parca, mesaj: String) {
+    // Parçayı kaydedip bir önceki ekrana döner (Söküldü / Geri Al için).
+    // yeniKm verildiyse (söküldüğü km aracınkinden büyük) aracın km'si de aynı işlemde artar.
+    private fun parcayiKaydetVeDon(parca: Parca, mesaj: String, yeniKm: Int? = null) {
         val context = requireContext()
         viewLifecycleOwner.lifecycleScope.launch {
-            db.parcalar().guncelle(parca)
-            BakimHesaplayici.parcaninBakiminiKur(db, parca) // Sökülünce yaklaşan değişimi kalkar
+            db.withTransaction {
+                db.parcalar().guncelle(parca)
+                BakimHesaplayici.parcaninBakiminiKur(db, parca) // Sökülünce yaklaşan değişimi kalkar
+                yeniKm?.let { db.araclar().kmArtir(parca.aracId, it) }
+            }
+            if (yeniKm != null) runCatching { BakimHatirlatici.kontrolEt(context.applicationContext) } // Bildirim kontrolü kaydı bozmaz
             Toast.makeText(context, mesaj, Toast.LENGTH_SHORT).show()
             parentFragmentManager.popBackStack()
         }
@@ -282,7 +322,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             aracKm?.let { etKm.setText(it.toString()) }
 
             val pencere = MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
-                .setBackground(androidx.core.content.ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
+                .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
                 .setTitle("${parca.ad} söküldü mü?")
                 .setMessage("Parça silinmez, \"Sökülen Parçalar\" bölümünde geçmiş olarak kalır.")
                 .setView(kutu)
@@ -299,11 +339,65 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                     return@setOnClickListener
                 }
                 pencere.dismiss()
-                parcayiKaydetVeDon(
-                    parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = sokulduguKm),
-                    "Parça söküldü olarak işaretlendi"
-                )
+                val sokulmus = parca.copy(sokulmeTarihi = LocalDate.now(), sokulduguKm = sokulduguKm)
+                val mesaj = "Parça söküldü olarak işaretlendi"
+                // Söküldüğü km aracınkinden büyükse önce sorulur (takıldığı km'deki gibi)
+                val mevcutKm = aracKm
+                if (sokulduguKm != null && mevcutKm != null && sokulduguKm > mevcutKm) {
+                    kmGuncellensinMi(sokulduguKm, mevcutKm, "Söküldüğü km") { parcayiKaydetVeDon(sokulmus, mesaj, sokulduguKm) }
+                } else {
+                    parcayiKaydetVeDon(sokulmus, mesaj)
+                }
             }
+        }
+    }
+
+    // Fotoğraftaki numarayı okur. Tek numara bulunursa kutuya yazılır, birden fazlaysa hangisi olduğu sorulur.
+    // Numara yazılırsa fotoğraf da parçanın fotoğrafı olarak eklenir (Kaydet'e basılınca); yazılmazsa
+    // kameranın çektiği fotoğraf silinir. Okuma başarısız olursa uygulama çökmez, elle yazılması istenir.
+    private suspend fun numarayiOku(secilen: BelgeEkleyici.Secilen, belgeler: BelgeListesi) {
+        val context = requireContext().applicationContext
+        val kutu = bul<TextInputLayout>(R.id.tilParcaNo)
+        kutu.helperText = "Numara okunuyor…"
+        val adaylar = try {
+            ParcaNoOkuyucu.oku(context, BelgeEkleyici.adres(context, secilen))
+        } catch (e: CancellationException) {
+            BelgeEkleyici.vazgec(context, secilen) // Ekrandan çıkıldı: fotoğraf sahipsiz kalmasın
+            throw e
+        } catch (e: Exception) {
+            Log.e("GearNote", "Parça numarası okunamadı", e)
+            null
+        } finally {
+            kutu.helperText = null
+        }
+
+        fun sec(numara: String) {
+            val et = bul<TextInputEditText>(R.id.etParcaNo)
+            et.setText(numara)
+            et.setSelection(numara.length)
+            Toast.makeText(requireContext(), "Numara fotoğraftan okundu, doğruluğunu kontrol edin", Toast.LENGTH_LONG).show()
+            viewLifecycleOwner.lifecycleScope.launch { belgeler.ekle(secilen, BelgeTuru.PARCA_FOTO) }
+        }
+
+        when {
+            adaylar == null -> {
+                BelgeEkleyici.vazgec(context, secilen)
+                Toast.makeText(requireContext(), "Fotoğraf okunamadı. Numarayı elle yazabilirsiniz.", Toast.LENGTH_LONG).show()
+            }
+            adaylar.isEmpty() -> {
+                BelgeEkleyici.vazgec(context, secilen)
+                Toast.makeText(requireContext(),
+                    "Fotoğrafta parça numarası bulunamadı. Etiketi yakından ve net çekip tekrar deneyin ya da elle yazın.",
+                    Toast.LENGTH_LONG).show()
+            }
+            adaylar.size == 1 -> sec(adaylar[0])
+            else -> MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
+                .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
+                .setTitle("Hangisi parça numarası?")
+                .setItems(adaylar.toTypedArray()) { _, i -> sec(adaylar[i]) }
+                .setNegativeButton("Vazgeç") { pencere, _ -> pencere.cancel() }
+                .setOnCancelListener { BelgeEkleyici.vazgec(context, secilen) }
+                .show()
         }
     }
 

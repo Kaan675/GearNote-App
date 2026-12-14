@@ -13,6 +13,7 @@ room = "2.8.5"
 ksp = "2.3.14"
 lifecycle = "2.11.1"
 work = "2.10.1"
+mlkitMetin = "16.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -29,6 +30,7 @@ androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = 
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
+mlkit-metin-tanima = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitMetin" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

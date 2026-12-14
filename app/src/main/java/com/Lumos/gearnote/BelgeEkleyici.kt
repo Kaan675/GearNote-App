@@ -107,13 +107,16 @@ class BelgeEkleyici(
 
     // "Kamerayla Çek / Galeriden Seç / Dosyadan Seç (PDF)" penceresi.
     // hedef verilirse seçilen dosya bu sefer ona gider (örn. Bakım penceresindeki fiş listesi).
-    fun sor(baslik: String = "Belge Ekle", hedef: ((Secilen) -> Unit)? = null) {
+    // sadeceResim: PDF seçeneği gösterilmez (örn. parça numarasını fotoğraftan okurken)
+    fun sor(baslik: String = "Belge Ekle", sadeceResim: Boolean = false, hedef: ((Secilen) -> Unit)? = null) {
         this.hedef = hedef
         val context = fragment.requireContext()
+        val secenekler = if (sadeceResim) arrayOf("Kamerayla Çek", "Galeriden Seç")
+            else arrayOf("Kamerayla Çek", "Galeriden Seç", "Dosyadan Seç (PDF ya da resim)")
         MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
             .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
             .setTitle(baslik)
-            .setItems(arrayOf("Kamerayla Çek", "Galeriden Seç", "Dosyadan Seç (PDF ya da resim)")) { _, secim ->
+            .setItems(secenekler) { _, secim ->
                 when (secim) {
                     0 -> kamerayla()
                     1 -> galeriden()
@@ -220,6 +223,12 @@ class BelgeEkleyici(
                     "Belge eklenemedi, tekrar deneyin"
                 }
             }
+
+        // Dosyayı okumak için adresi: kameradan geldiyse uygulamanın klasöründeki dosya, değilse telefondaki adres
+        fun adres(context: Context, secilen: Secilen): Uri = when (secilen) {
+            is Secilen.KameraFotografi -> Uri.fromFile(File(KitapciklarEkrani.klasor(context), secilen.dosyaAdi))
+            is Secilen.TelefondanDosya -> secilen.uri
+        }
 
         // Kullanıcı Ekle penceresinde vazgeçti: kameranın çektiği fotoğraf silinir (telefondan seçilen dosyaya dokunulmaz)
         fun vazgec(context: Context, secilen: Secilen) {

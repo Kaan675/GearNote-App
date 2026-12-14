@@ -11,6 +11,9 @@
     <!-- WorkManager bu izni kendiliğinden ekler (ağa bağlı işler için). GearNote'un işleri ağa bağlı değil,
          uygulama ağla hiç ilgilenmiyor: izin birleşik manifest'ten çıkarılır. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- ML Kit (metin tanıma) kendi kullanım istatistiklerini Google'a göndermek için INTERNET izni ekler.
+         Metin tanıma telefonun içinde, internetsiz çalışır; GearNote çevrimdışı olduğu için izin çıkarılır. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <application
         android:allowBackup="true"

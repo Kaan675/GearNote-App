@@ -3,8 +3,8 @@ package com.Lumos.gearnote
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
+import android.util.JsonReader
+import android.util.JsonToken
 
 // assets/katalog.json dosyasını veritabanının katalog tablolarına yükler.
 //
@@ -34,67 +34,59 @@ object KatalogYukleyici {
             return@withContext
         }
 
-        // Yükleme gerekiyor: dosyanın tamamı okunur
-        val json = JSONObject(context.assets.open(DOSYA).bufferedReader(Charsets.UTF_8).use { it.readText() })
-        val surum = json.getInt("surum")
-        // Baştan sürüm okunamadıysa (yedek yol) kontrol burada yapılır
-        if (ayarlar.getInt(SURUM_ANAHTARI, -1) == surum && katalog.markaSayisi() > 0) return@withContext
-
+        // Yükleme gerekiyor. Dosya akış olarak (JsonReader) parça parça okunur: 3,4 MB'lık metnin tamamı ve
+        // onun JSONObject ağacı aynı anda belleğe alınmaz; her kayıt okunduğu anda tabloya yazılacak nesneye çevrilir.
+        var surum: Int? = null
         val markalar = mutableListOf<Marka>()
         val modeller = mutableListOf<Model>()
-        json.getJSONArray("markalar").nesneler().forEach { m ->
-            val markaId = m.getInt("id")
-            val markaTipi = tip(m.getString("tip"))
-            markalar += Marka(markaId, m.getString("ad"), markaTipi, rozetAdi = m.optBoolean("rozet", false))
+        val kasalar = mutableListOf<Kasa>()
+        val motorlar = mutableListOf<Motor>()
+        val sanzimanlar = mutableListOf<Sanziman>()
+        val paketler = mutableListOf<Paket>()
+        val cekisler = mutableListOf<Cekis>()
+        val planlar = mutableListOf<BakimPlani>()
 
-            val liste = m.getJSONArray("modeller")
-            for (i in 0 until liste.length()) {
-                val satir = liste.getJSONArray(i)
-                val modelTipi = if (satir.length() > 2) tip(satir.getString(2)) else markaTipi
-                modeller += Model(satir.getInt(0), markaId, satir.getString(1), modelTipi)
+        JsonReader(context.assets.open(DOSYA).bufferedReader(Charsets.UTF_8)).use { okuyucu ->
+            okuyucu.beginObject()
+            while (okuyucu.hasNext()) {
+                when (okuyucu.nextName()) {
+                    "surum" -> surum = okuyucu.nextInt()
+                    "markalar" -> okuyucu.diziOku { markayiOku(it, markalar, modeller) }
+                    "kasalar" -> okuyucu.diziOku { k -> val n = k.nesne(); kasalar += Kasa(
+                        id = n.int("id")!!, modelId = n.int("model")!!, ad = n.yazi("ad")!!,
+                        baslangicYili = n.int("baslangic")!!, bitisYili = n.int("bitis"),
+                        gorsel = n.yazi("gorsel"), frenHidroligi = n.yazi("fren"),
+                        bijonDuzeni = n.yazi("bijon"), merkezDelikMm = n.ondalik("merkezDelik"),
+                        fabrikaJanti = n.yazi("jant")) }
+                    "motorlar" -> okuyucu.diziOku { m -> val n = m.nesne(); motorlar += Motor(
+                        id = n.int("id")!!, kasaId = n.int("kasa")!!, ad = n.yazi("ad")!!,
+                        hacimCc = n.int("cc"), gucHp = n.int("hp"), yakit = n.yazi("yakit")!!,
+                        motorYagiLt = n.ondalik("yagLt"), motorYagiTipi = n.yazi("yagTipi"),
+                        antifrizLt = n.ondalik("antifrizLt"), bataryaKwh = n.ondalik("bataryaKwh")) }
+                    // tip: "O" = otomatik, "M" = manuel
+                    "sanzimanlar" -> okuyucu.diziOku { s -> val n = s.nesne(); sanzimanlar += Sanziman(
+                        id = n.int("id")!!, kasaId = n.int("kasa")!!, motorId = n.int("motor"),
+                        tip = if (n.yazi("tip") == "M") SanzimanTipleri.MANUEL else SanzimanTipleri.OTOMATIK,
+                        ad = n.yazi("ad")!!, baslangicYili = n.int("baslangic"), bitisYili = n.int("bitis"),
+                        yagTipi = n.yazi("yagTipi"), yagLt = n.ondalik("yagLt"),
+                        degisimKm = n.int("km"), degisimAy = n.int("ay")) }
+                    "paketler" -> okuyucu.diziOku { p -> val n = p.nesne(); paketler += Paket(
+                        n.int("id")!!, n.int("kasa")!!, n.yazi("ad")!!, n.yazi("lastik"), n.yazi("basinc")) }
+                    "cekisler" -> okuyucu.diziOku { c -> val n = c.nesne(); cekisler += Cekis(
+                        n.int("id")!!, n.int("kasa")!!, n.yazi("ad")!!) }
+                    "bakimPlanlari" -> okuyucu.diziOku { p -> val n = p.nesne(); planlar += BakimPlani(
+                        n.int("id")!!, n.int("kasa")!!, n.int("motor"), n.yazi("islem")!!, n.int("km"), n.int("ay")) }
+                    else -> okuyucu.skipValue() // "aciklama" gibi kataloğa girmeyen alanlar
+                }
             }
+            okuyucu.endObject()
         }
-
-        val kasalar = json.optJSONArray("kasalar").nesneler().map { k ->
-            Kasa(
-                id = k.getInt("id"), modelId = k.getInt("model"), ad = k.getString("ad"),
-                baslangicYili = k.getInt("baslangic"), bitisYili = k.intYaDaNull("bitis"),
-                gorsel = k.yaziYaDaNull("gorsel"), frenHidroligi = k.yaziYaDaNull("fren"),
-                bijonDuzeni = k.yaziYaDaNull("bijon"), merkezDelikMm = k.ondalikYaDaNull("merkezDelik"),
-                fabrikaJanti = k.yaziYaDaNull("jant")
-            )
-        }
-        val motorlar = json.optJSONArray("motorlar").nesneler().map { m ->
-            Motor(
-                id = m.getInt("id"), kasaId = m.getInt("kasa"), ad = m.getString("ad"),
-                hacimCc = m.intYaDaNull("cc"), gucHp = m.intYaDaNull("hp"), yakit = m.getString("yakit"),
-                motorYagiLt = m.ondalikYaDaNull("yagLt"), motorYagiTipi = m.yaziYaDaNull("yagTipi"),
-                antifrizLt = m.ondalikYaDaNull("antifrizLt"), bataryaKwh = m.ondalikYaDaNull("bataryaKwh")
-            )
-        }
-        // tip: "O" = otomatik, "M" = manuel
-        val sanzimanlar = json.optJSONArray("sanzimanlar").nesneler().map { s ->
-            Sanziman(
-                id = s.getInt("id"), kasaId = s.getInt("kasa"), motorId = s.intYaDaNull("motor"),
-                tip = if (s.getString("tip") == "M") SanzimanTipleri.MANUEL else SanzimanTipleri.OTOMATIK,
-                ad = s.getString("ad"), baslangicYili = s.intYaDaNull("baslangic"), bitisYili = s.intYaDaNull("bitis"),
-                yagTipi = s.yaziYaDaNull("yagTipi"), yagLt = s.ondalikYaDaNull("yagLt"),
-                degisimKm = s.intYaDaNull("km"), degisimAy = s.intYaDaNull("ay")
-            )
-        }
-        val paketler = json.optJSONArray("paketler").nesneler().map { p ->
-            Paket(p.getInt("id"), p.getInt("kasa"), p.getString("ad"), p.yaziYaDaNull("lastik"), p.yaziYaDaNull("basinc"))
-        }
-        val cekisler = json.optJSONArray("cekisler").nesneler().map { c ->
-            Cekis(c.getInt("id"), c.getInt("kasa"), c.getString("ad"))
-        }
-        val planlar = json.optJSONArray("bakimPlanlari").nesneler().map { p ->
-            BakimPlani(p.getInt("id"), p.getInt("kasa"), p.intYaDaNull("motor"), p.getString("islem"),
-                p.intYaDaNull("km"), p.intYaDaNull("ay"))
-        }
+        val okunanSurum = surum ?: error("katalog.json'da \"surum\" yok")
+        // Baştan sürüm okunamadıysa (yedek yol) kontrol burada yapılır
+        if (ayarlar.getInt(SURUM_ANAHTARI, -1) == okunanSurum && katalog.markaSayisi() > 0) return@withContext
 
         katalog.kataloguYenile(markalar, modeller, kasalar, motorlar, sanzimanlar, paketler, cekisler, planlar)
-        ayarlar.edit().putInt(SURUM_ANAHTARI, surum).apply()
+        ayarlar.edit().putInt(SURUM_ANAHTARI, okunanSurum).apply()
     }
 
     private fun tip(kisa: String) = when (kisa) {
@@ -114,11 +106,64 @@ object KatalogYukleyici {
 
     private val SURUM_DESENI = Regex("\"surum\"\\s*:\\s*(\\d+)")
 
-    // ---- json yardımcıları ----
-    private fun JSONArray?.nesneler(): List<JSONObject> =
-        if (this == null) emptyList() else (0 until length()).map { getJSONObject(it) }
+    // Marka: {"id", "ad", "tip", "rozet", "modeller": [[id, "ad"], [id, "ad", "O"/"M"], ...]}
+    private fun markayiOku(okuyucu: JsonReader, markalar: MutableList<Marka>, modeller: MutableList<Model>) {
+        var id = 0; var ad = ""; var tipKisa = "O"; var rozet = false
+        val satirlar = mutableListOf<List<String>>() // Modeller markanın tipi okununca oluşturulur
+        okuyucu.beginObject()
+        while (okuyucu.hasNext()) {
+            when (okuyucu.nextName()) {
+                "id" -> id = okuyucu.nextInt()
+                "ad" -> ad = okuyucu.nextString()
+                "tip" -> tipKisa = okuyucu.nextString()
+                "rozet" -> rozet = okuyucu.nextBoolean()
+                "modeller" -> okuyucu.diziOku { m ->
+                    val satir = mutableListOf<String>()
+                    m.beginArray()
+                    while (m.hasNext()) satir += m.nextString() // sayılar da yazı olarak okunur
+                    m.endArray()
+                    satirlar += satir
+                }
+                else -> okuyucu.skipValue()
+            }
+        }
+        okuyucu.endObject()
+        val markaTipi = tip(tipKisa)
+        markalar += Marka(id, ad, markaTipi, rozetAdi = rozet)
+        for (satir in satirlar) {
+            val modelTipi = if (satir.size > 2) tip(satir[2]) else markaTipi
+            modeller += Model(satir[0].toInt(), id, satir[1], modelTipi)
+        }
+    }
 
-    private fun JSONObject.intYaDaNull(ad: String): Int? = if (isNull(ad)) null else getInt(ad)
-    private fun JSONObject.ondalikYaDaNull(ad: String): Double? = if (isNull(ad)) null else getDouble(ad)
-    private fun JSONObject.yaziYaDaNull(ad: String): String? = if (isNull(ad)) null else getString(ad)
+    // ---- akış (JsonReader) yardımcıları ----
+
+    // [ {...}, {...} ] dizisindeki her eleman için islem çağrılır
+    private inline fun JsonReader.diziOku(islem: (JsonReader) -> Unit) {
+        beginArray()
+        while (hasNext()) islem(this)
+        endArray()
+    }
+
+    // Düz bir nesneyi (iç içe olmayan) ad -> değer haritasına okur. Sayılar yazı olarak tutulur;
+    // null ve olmayan alan aynı sayılır (json'da yer kazanmak için boş alanlar yazılmıyor).
+    private fun JsonReader.nesne(): Map<String, String> {
+        val alanlar = HashMap<String, String>()
+        beginObject()
+        while (hasNext()) {
+            val ad = nextName()
+            when (peek()) {
+                JsonToken.NULL -> nextNull()
+                JsonToken.BOOLEAN -> alanlar[ad] = nextBoolean().toString()
+                JsonToken.NUMBER, JsonToken.STRING -> alanlar[ad] = nextString()
+                else -> skipValue()
+            }
+        }
+        endObject()
+        return alanlar
+    }
+
+    private fun Map<String, String>.int(ad: String): Int? = this[ad]?.toInt()
+    private fun Map<String, String>.ondalik(ad: String): Double? = this[ad]?.toDouble()
+    private fun Map<String, String>.yazi(ad: String): String? = this[ad]
 }

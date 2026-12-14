@@ -21,9 +21,23 @@ android {
 
     buildTypes {
         release {
+            // R8: kullanılmayan kodu siler, kalanını optimize eder ve sınıf adlarını kısaltır.
+            // Google Play, DEX kodu 10 MB'ı aşan uygulamalarda bunu şart koşuyor (GearNote: R8'siz 11,4 MB).
+            // Hata raporlarındaki kısaltılmış adlar için build/outputs/mapping/release/mapping.txt Play'e yüklenir.
             optimization {
-                enable = false
+                enable = true
             }
+            // Kodda kullanılmayan resim / layout dosyaları da pakete girmez
+            isShrinkResources = true
+            // R8'in silmemesi gereken sınıflar (örn. ML Kit'in adıyla aradıkları): app/proguard-rules.pro
+            proguardFiles("proguard-rules.pro")
+        }
+        // R8'li sürümü telefonda denemek için: release ile aynı, ama bilgisayarın debug anahtarıyla imzalı.
+        // Play'e gönderilmez (Play'e giden AAB, Generate Signed Bundle ile GearNote.jks ile imzalanır).
+        create("deneme") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
         }
     }
     compileOptions {
@@ -53,6 +67,9 @@ dependencies {
 
     // Bakım hatırlatması: günde bir kez arka planda kontrol (internet gerektirmez, telefon yeniden başlasa da sürer)
     implementation(libs.androidx.work.runtime.ktx)
+    // ML Kit metin tanıma, modeli uygulamanın içinde (bundled): parça etiketindeki numarayı internetsiz okur.
+    // Google Play Hizmetleri'nden model indiren "play-services-mlkit-text-recognition" sürümü kullanılmadı.
+    implementation(libs.mlkit.metin.tanima)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

@@ -74,10 +74,14 @@
                 android:inputType="textCapWords" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Parçanın üzerindeki numara (elle yazılır; fotoğrafı aşağıdan eklenebilir) -->
+        <!-- Parçanın üzerindeki numara: elle yazılır ya da sağdaki kamera ile etiketin fotoğrafından okunur (ML Kit) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilParcaNo"
-            style="@style/GearNote.YaziKutusu">
+            style="@style/GearNote.YaziKutusu"
+            app:endIconMode="custom"
+            app:endIconDrawable="@drawable/kamera"
+            app:endIconTint="@color/gn_yazi_soluk"
+            app:endIconContentDescription="Numarayı fotoğraftan oku">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etParcaNo"
