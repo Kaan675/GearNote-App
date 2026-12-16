@@ -16,6 +16,7 @@ import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import androidx.room.withTransaction
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
@@ -51,6 +52,8 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         // Motor elle yazılırken: hacim sayı olarak, yakıt listeden. Kayıtta "1.6 Dizel" / "650 cc Benzin" / "Elektrik" olur.
         private const val ELEKTRIK = "Elektrik"
         private val YAKITLAR = listOf("Benzin", "Dizel", "LPG", "Hibrit", ELEKTRIK)
+        // Motosiklette dizel ve LPG sorulmaz (testçi geri bildirimi)
+        private val MOTOSIKLET_YAKITLARI = listOf("Benzin", "Hibrit", ELEKTRIK)
         private val OTOMOBIL_HACIM_LT = 0.6..10.0   // litre
         private val MOTOSIKLET_HACIM_CC = 50..3000  // cc
         // Kayıtlı elle motoru güncelleme ekranında geri bölmek için: "1.6 Dizel", "650 cc Benzin", "Elektrik"
@@ -432,7 +435,9 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         actMotor.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
         actMotor.keyListener = DigitsKeyListener.getInstance("0123456789.,") // "1,6" de yazılabilsin
         til(R.id.tilYakit).visibility = View.VISIBLE
-        actYakit.setAdapter(AramaliListe(requireContext(), YAKITLAR, { it }))
+        actYakit.setAdapter(AramaliListe(requireContext(), yakitlar(), { it }))
+        // Otomobilde "LPG" seçilip motosiklete geçildiyse eski seçim kalmasın
+        if (actYakit.text.toString() !in yakitlar()) actYakit.setText("", false)
         elektrikMi()
     }
 
@@ -450,11 +455,13 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
     private fun motorTipi(): String =
         if (cbListedeYok.isChecked) aktifTip() else secilenModel?.tip ?: AracTipleri.OTOMOBIL
 
+    private fun yakitlar() = if (motorTipi() == AracTipleri.MOTOSIKLET) MOTOSIKLET_YAKITLARI else YAKITLAR
+
     // Hacim + yakıttan kaydedilecek motor yazısı. Geçersizse (0.0, aralık dışı, yakıt seçilmedi) null.
     //   Otomobil: "1,6" + Dizel -> "1.6 Dizel"   Motosiklet: "650" + Benzin -> "650 cc Benzin   Elektrik -> "Elektrik"
     private fun elleMotorYazisi(hacimYazi: String): String? {
         val yakit = actYakit.text.toString()
-        if (yakit !in YAKITLAR) return null
+        if (yakit !in yakitlar()) return null
         if (yakit == ELEKTRIK) return ELEKTRIK
         val hacim = hacimYazi.replace(',', '.').toDoubleOrNull() ?: return null
         return if (motorTipi() == AracTipleri.MOTOSIKLET) {
@@ -681,7 +688,7 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
         val elleMotor = if (motorElle && secilenMotor == null && !motorBilinmiyor) elleMotorYazisi(motorYazi) else null
         if (motorElle && secilenMotor == null && !motorBilinmiyor) {
             val yakit = actYakit.text.toString()
-            kontrol(R.id.tilYakit, yakit in YAKITLAR, "Yakıt seçin")
+            kontrol(R.id.tilYakit, yakit in yakitlar(), "Yakıt seçin")
             if (yakit != ELEKTRIK) {
                 kontrol(R.id.tilMotor, elleMotor != null,
                     if (motorTipi() == AracTipleri.MOTOSIKLET) "50 ile 3000 cc arası bir hacim yazın (örn. 650)"
@@ -738,14 +745,15 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
                         }
                     }
                     Toast.makeText(aktivite, "Araç güncellendi", Toast.LENGTH_SHORT).show()
-                    parentFragmentManager.popBackStack()
+                    // Kayıt sürerken uygulama arka plana alındıysa ekran geçişi geri dönünce yapılır (bkz. AnaAktivite)
+                    viewLifecycleOwner.withStarted { parentFragmentManager.popBackStack() }
                 } else {
                     db.withTransaction {
                         val yeniId = db.araclar().ekle(kayit)
                         BakimHesaplayici.aracinPlanlariniKur(db, yeniId) // Kitapçıktaki planlardan yaklaşan bakımlar
                     }
                     Toast.makeText(aktivite, "Araç kaydedildi", Toast.LENGTH_SHORT).show()
-                    aktivite.anaEkraniDegistir(GarajEkrani())
+                    viewLifecycleOwner.withStarted { aktivite.anaEkraniDegistir(GarajEkrani()) }
                 }
             } catch (e: CancellationException) {
                 throw e

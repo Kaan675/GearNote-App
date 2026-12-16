@@ -155,5 +155,23 @@
             app:cornerRadius="30dp"
             app:strokeColor="@color/gn_kirmizi" />
 
+        <!-- Yardım: ilk açılıştaki kullanım anlatımını yeniden açar -->
+        <TextView
+            style="@style/GearNote.BolumBasligi"
+            android:text="Yardım" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNasilKullanilir"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="240dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:text="Nasıl kullanılır?"
+            android:textAllCaps="false"
+            android:textColor="@color/gn_yazi"
+            android:textSize="17sp"
+            app:cornerRadius="30dp"
+            app:strokeColor="@color/gn_kirmizi" />
+
     </LinearLayout>
 </ScrollView>

@@ -24,8 +24,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GearNote">
+        <!-- configChanges: telefon döndürülünce ekran baştan kurulmaz, sadece yeniden boyutlanır. Yoksa açık pencereler
+             (Bakım Ekle, Tamamlandı, Km güncelleme ...) kapanır ve yazılanlar silinirdi. Yan ekrana özel layout yok. -->
         <activity
             android:name=".AnaAktivite"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

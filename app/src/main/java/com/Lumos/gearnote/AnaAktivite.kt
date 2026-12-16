@@ -19,6 +19,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -91,12 +92,20 @@ class AnaAktivite : AppCompatActivity() {
             }
         }
 
-        // Garajda araç varsa uygulama doğrudan Garajım ile açılsın (sadece ilk açılışta, döndürmede değil)
+        // Garajda araç varsa uygulama doğrudan Garajım ile açılsın (sadece ilk açılışta, döndürmede değil).
+        // Araç yoksa ve daha önce gösterilmediyse kısa kullanım anlatımı açılır.
         if (savedInstanceState == null) {
             lifecycleScope.launch {
                 val aracVar = Veritabani.getir(applicationContext).araclar().sayi() > 0
-                val acikEkran = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
-                if (aracVar && acikEkran is AnaSayfaEkrani) anaEkraniDegistir(GarajEkrani())
+                // Veritabanı okunurken uygulama arka plana alındıysa ekran değiştirilemez (Android hata verir, uygulama
+                // çökerdi). withStarted: uygulama öndeyse hemen çalışır, değilse kullanıcı geri dönünce çalışır.
+                withStarted {
+                    val acikEkran = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+                    if (acikEkran is AnaSayfaEkrani) {
+                        if (aracVar) anaEkraniDegistir(GarajEkrani())
+                        else if (!TanitimEkrani.gosterildiMi(this@AnaAktivite)) ekranAc(TanitimEkrani())
+                    }
+                }
             }
         }
 
@@ -152,9 +161,13 @@ class AnaAktivite : AppCompatActivity() {
             }
             val sorulacaklar = BakimHatirlatici.kmEskiAraclar(araclar).ifEmpty { if (bildirimden) araclar else emptyList() }
             KmGuncellePenceresi.goster(this@AnaAktivite, lifecycleScope, sorulacaklar, ertelenebilir = !bildirimden) {
-                // Açık ekran km'yi gösteriyorsa (Garajım, Araç Detayı) yenilensin
-                supportFragmentManager.findFragmentById(R.id.fragmentContainer)?.let { ekran ->
-                    supportFragmentManager.beginTransaction().detach(ekran).attach(ekran).commit()
+                // Açık ekran km'yi gösteriyorsa (Garajım, Araç Detayı) yenilensin (uygulama arkadaysa geri dönünce)
+                lifecycleScope.launch {
+                    withStarted {
+                        supportFragmentManager.findFragmentById(R.id.fragmentContainer)?.let { ekran ->
+                            supportFragmentManager.beginTransaction().detach(ekran).attach(ekran).commit()
+                        }
+                    }
                 }
             }
         }

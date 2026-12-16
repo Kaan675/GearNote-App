@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import com.google.android.material.button.MaterialButtonToggleGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -36,6 +37,7 @@ object BakimTamamlaPenceresi {
         val gorunum = LayoutInflater.from(context).inflate(R.layout.pencere_bakim_tamamla, null)
 
         // Fişler kayıtla birlikte kaydedilir; pencere kaydedilmeden kapanırsa çekilen / kopyalanan dosyalar silinir
+        gorunum.findViewById<TextView>(R.id.tvPencereArac).text = aracAdi
         val fisler = BelgeListesi(gorunum.findViewById(R.id.llFisler))
         gorunum.findViewById<View>(R.id.btnFisEkle).setOnClickListener {
             belgeEkleyici.sor("Fiş Ekle") { secilen ->
@@ -80,7 +82,6 @@ object BakimTamamlaPenceresi {
         val pencere = MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
             .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
             .setTitle(genel?.kalem ?: "${islemiAyir(bakim.islem).first} değiştirildi")
-            .setMessage(aracAdi)
             .setView(gorunum)
             .setNegativeButton("Vazgeç", null)
             .setPositiveButton("Kaydet", null) // Tıklamayı aşağıda ayarlıyoruz: hata varsa pencere kapanmasın

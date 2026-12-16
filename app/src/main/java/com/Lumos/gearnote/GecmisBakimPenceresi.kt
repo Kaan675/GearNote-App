@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ArrayAdapter
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -45,6 +46,7 @@ object GecmisBakimPenceresi {
 
         // Fişler: düzenlemede kayıtlı olanlar listelenir; yeni eklenenler Kaydet'le birlikte kaydedilir,
         // pencere kaydedilmeden kapanırsa dosyaları silinir
+        gorunum.findViewById<TextView>(R.id.tvPencereArac).text = aracAdi
         val fisler = BelgeListesi(gorunum.findViewById(R.id.llFisler))
         if (kayit != null) {
             fragment.viewLifecycleOwner.lifecycleScope.launch {
@@ -115,7 +117,6 @@ object GecmisBakimPenceresi {
         val yapici = MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
             .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
             .setTitle(if (kayit == null) "Bakım Ekle" else "Bakımı Düzenle")
-            .setMessage(aracAdi)
             .setView(gorunum)
             .setNegativeButton("Vazgeç", null)
             .setPositiveButton("Kaydet", null) // Tıklamayı aşağıda ayarlıyoruz: hata varsa pencere kapanmasın

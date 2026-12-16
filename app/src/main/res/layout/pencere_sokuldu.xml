@@ -1,23 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- "Söküldü mü?" penceresinin içi: söküldüğü km.
      Hata yazısı kutunun altında görünür (eski hata balonu pencerenin düğmelerini kapatıyordu). -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingEnd="24dp">
+    android:layout_height="wrap_content">
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilSokulduKm"
-        style="@style/GearNote.YaziKutusu">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etSokulduKm"
-            style="@style/GearNote.YaziAlani"
-            android:digits="0123456789."
-            android:hint="Söküldüğü km"
-            android:inputType="number"
-            android:maxLength="9" />
-    </com.google.android.material.textfield.TextInputLayout>
-</LinearLayout>
+        <!-- Açıklama pencerenin "mesaj"ı (setMessage) değil formun parçası: mesaj ile uzun form birlikte olunca
+             Android düğmelere yer bırakmıyor, Vazgeç / Kaydet görünmüyordu -->
+        <TextView
+            android:text="Parça silinmez, &quot;Sökülen Parçalar&quot; bölümünde geçmiş olarak kalır."
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="14sp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilSokulduKm"
+            style="@style/GearNote.YaziKutusu">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSokulduKm"
+                style="@style/GearNote.YaziAlani"
+                android:digits="0123456789."
+                android:hint="Söküldüğü km"
+                android:inputType="number"
+                android:maxLength="9" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

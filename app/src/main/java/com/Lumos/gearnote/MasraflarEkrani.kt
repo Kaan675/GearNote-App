@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -34,7 +35,7 @@ class MasraflarEkrani : Fragment(R.layout.ekran_masraflar) {
                 Triple(db.araclar().bilgileriyle(aracId), db.bakimlar().aracinGecmisi(aracId), db.parcalar().aracinParcalari(aracId))
             } ?: return@launch
             val view = view ?: return@launch
-            arac ?: run { parentFragmentManager.popBackStack(); return@launch }
+            arac ?: run { viewLifecycleOwner.withStarted { parentFragmentManager.popBackStack() }; return@launch }
 
             view.findViewById<TextView>(R.id.tvMasrafBaslik).text = "${arac.gorunenAd} – Masraflar"
             val ozet = Masraflar.hesapla(gecmis, parcalar)

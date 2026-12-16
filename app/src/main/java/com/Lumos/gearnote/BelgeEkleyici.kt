@@ -298,12 +298,20 @@ class BelgeEkleyici(
 // Kayıtlı belgeler veritabanından gelir; yeni eklenenler "bekleyen" olarak tutulur ve form kaydedilince
 // aynı işlemde (transaction) veritabanına yazılır. Form kaydedilmeden kapanırsa bekleyen dosyalar silinir.
 // Bekleyenin dosyası kopyalanmış olarak hazırdır: kaydederken sadece veritabanına satır eklenir.
-class BelgeListesi(private val kutu: LinearLayout) {
+//
+// bekleyenler dışarıdan verilebilir: ekran döndürülünce kutu yeniden oluşur ama liste ekranda (Fragment) kalır.
+class BelgeListesi(
+    private val kutu: LinearLayout,
+    private val bekleyenler: MutableList<Bekleyen> = mutableListOf()
+) {
 
     data class Bekleyen(val dosyaAdi: String, val tur: String, val belgeTuru: BelgeTuru, val ad: String)
 
     private var kayitlilar: List<Kitapcik> = emptyList()
-    private val bekleyenler = mutableListOf<Bekleyen>()
+
+    init {
+        ciz() // Döndürmeden önce eklenmiş belgeler varsa hemen görünsün
+    }
 
     fun kayitlilariGoster(belgeler: List<Kitapcik>) {
         kayitlilar = belgeler
@@ -334,9 +342,21 @@ class BelgeListesi(private val kutu: LinearLayout) {
     fun kaydedildi() = bekleyenler.clear()
 
     // Form kaydedilmeden kapandı: bekleyen dosyalar silinir, telefonda sahipsiz dosya kalmaz
-    fun vazgec(context: Context) {
-        bekleyenler.forEach { File(KitapciklarEkrani.klasor(context), it.dosyaAdi).delete() }
-        bekleyenler.clear()
+    fun vazgec(context: Context) = dosyalariSil(context, bekleyenler)
+
+    companion object {
+        // Bekleyen belgelerin dosyalarını siler ve listeyi boşaltır
+        fun dosyalariSil(context: Context, bekleyenler: MutableList<Bekleyen>) {
+            bekleyenler.forEach { File(KitapciklarEkrani.klasor(context), it.dosyaAdi).delete() }
+            bekleyenler.clear()
+        }
+
+        // Bekleyenler ekranın kayıtlı durumuna (Bundle) düz yazı listesi olarak yazılır: her belge art arda 4 yazı
+        fun yaziya(bekleyenler: List<Bekleyen>): ArrayList<String> =
+            bekleyenler.flatMapTo(ArrayList()) { listOf(it.dosyaAdi, it.tur, it.belgeTuru.name, it.ad) }
+
+        fun yazidan(yazilar: List<String>): List<Bekleyen> =
+            yazilar.chunked(4).map { (dosyaAdi, tur, belgeTuru, ad) -> Bekleyen(dosyaAdi, tur, BelgeTuru.valueOf(belgeTuru), ad) }
     }
 
     // "📎 Parça faturası – Fotoğraf 07.12.2026"; bekleyenlerde "(kaydedince eklenir)". Dokununca açılır.

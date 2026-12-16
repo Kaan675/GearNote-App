@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import androidx.room.withTransaction
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -35,6 +36,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
     companion object {
         private const val ARG_ARAC_ID = "aracId"
         private const val ARG_PARCA_ID = "parcaId"
+        private const val BEKLEYEN_ANAHTARI = "bekleyenBelgeler"
         private const val ARACLA_GELDI_UYARISI =
             "Araçla gelen parçada değişim hatırlatması oluşmaz. Hatırlatma için işareti kaldırıp takıldığı km ve tarihi yazın."
 
@@ -66,14 +68,27 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
     private val belgeEkleyici = BelgeEkleyici(this)
     private var belgeListesi: BelgeListesi? = null
 
+    // Eklenen ama henüz kaydedilmemiş belgeler. Görünümde değil burada tutulur; ekran dönünce kaybolmaz.
+    private val bekleyenBelgeler = mutableListOf<BelgeListesi.Bekleyen>()
+
     private lateinit var kok: View
     private fun <T : View> bul(id: Int): T = kok.findViewById(id)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        savedInstanceState?.getStringArrayList(BEKLEYEN_ANAHTARI)?.let { bekleyenBelgeler += BelgeListesi.yazidan(it) }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putStringArrayList(BEKLEYEN_ANAHTARI, BelgeListesi.yaziya(bekleyenBelgeler))
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         kok = view
 
-        val belgeler = BelgeListesi(bul(R.id.llParcaBelgeleri))
+        val belgeler = BelgeListesi(bul(R.id.llParcaBelgeleri), bekleyenBelgeler)
         belgeListesi = belgeler
         fun belgeEkle(baslik: String, tur: BelgeTuru) = belgeEkleyici.sor(baslik) { secilen ->
             viewLifecycleOwner.lifecycleScope.launch { belgeler.ekle(secilen, tur) }
@@ -117,7 +132,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         if (id != null) {
             bul<TextView>(R.id.tvParcaFormBaslik).text = "Parçayı Güncelle"
             viewLifecycleOwner.lifecycleScope.launch {
-                val parca = db.parcalar().parca(id) ?: run { parentFragmentManager.popBackStack(); return@launch }
+                val parca = db.parcalar().parca(id) ?: run { viewLifecycleOwner.withStarted { parentFragmentManager.popBackStack() }; return@launch }
                 guncellenen = parca
                 aracKm = db.araclar().kayit(parca.aracId)?.km
                 if (savedInstanceState == null) formuDoldur(parca)
@@ -269,7 +284,8 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
                 // Km arttıysa yaklaşan bakım bildirimi hemen kontrol edilir (km penceresindeki gibi)
                 if (yeniKm != null) runCatching { BakimHatirlatici.kontrolEt(context.applicationContext) } // Bildirim kontrolü kaydı bozmaz
                 Toast.makeText(context, if (eski != null) "Parça güncellendi" else "Parça eklendi", Toast.LENGTH_SHORT).show()
-                parentFragmentManager.popBackStack()
+                // Kayıt sürerken uygulama arka plana alındıysa ekran geçişi geri dönünce yapılır (bkz. AnaAktivite)
+                viewLifecycleOwner.withStarted { parentFragmentManager.popBackStack() }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -294,7 +310,7 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             }
             if (yeniKm != null) runCatching { BakimHatirlatici.kontrolEt(context.applicationContext) } // Bildirim kontrolü kaydı bozmaz
             Toast.makeText(context, mesaj, Toast.LENGTH_SHORT).show()
-            parentFragmentManager.popBackStack()
+            viewLifecycleOwner.withStarted { parentFragmentManager.popBackStack() }
         }
     }
 
@@ -324,7 +340,6 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
             val pencere = MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
                 .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
                 .setTitle("${parca.ad} söküldü mü?")
-                .setMessage("Parça silinmez, \"Sökülen Parçalar\" bölümünde geçmiş olarak kalır.")
                 .setView(kutu)
                 .setNegativeButton("Vazgeç", null)
                 .setPositiveButton("Söküldü", null) // Tıklama aşağıda: km hatalıysa pencere kapanmasın
@@ -401,11 +416,19 @@ class ParcaEkleEkrani : Fragment(R.layout.ekran_parca_ekle) {
         }
     }
 
-    // Ekran kaydedilmeden kapanırsa (geri tuşu) eklenen ama kaydedilmeyen belge dosyaları silinir
     override fun onDestroyView() {
-        belgeListesi?.vazgec(requireContext().applicationContext)
         belgeListesi = null
         super.onDestroyView()
+    }
+
+    // Formdan kaydetmeden gerçekten çıkıldıysa (geri tuşu, uygulamayı kapatma) bekleyen belge dosyaları silinir.
+    // Ekran döndürülünce de buraya gelinir; o zaman form hemen yeniden açılacağı için dosyalar korunur.
+    override fun onDestroy() {
+        val aktivite = requireActivity()
+        if (!aktivite.isChangingConfigurations && (isRemoving || aktivite.isFinishing)) {
+            BelgeListesi.dosyalariSil(aktivite.applicationContext, bekleyenBelgeler)
+        }
+        super.onDestroy()
     }
 
     // ---------------- Yardımcılar ----------------

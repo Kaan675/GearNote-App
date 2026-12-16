@@ -67,6 +67,10 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
             catch (e: ActivityNotFoundException) { dosyaEkraniYok() }
         }
 
+        view.findViewById<MaterialButton>(R.id.btnNasilKullanilir).setOnClickListener {
+            (requireActivity() as AnaAktivite).ekranAc(TanitimEkrani())
+        }
+
         val grup = view.findViewById<RadioGroup>(R.id.rgGorunum)
         grup.check(
             when (Gorunum.secili(requireContext())) {

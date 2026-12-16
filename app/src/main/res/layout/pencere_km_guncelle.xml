@@ -11,5 +11,17 @@
         android:orientation="vertical"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:paddingBottom="8dp" />
+        android:paddingBottom="8dp">
+
+        <!-- Açıklama pencerenin "mesaj"ı (setMessage) değil formun parçası: mesaj ile uzun form birlikte olunca
+             Android düğmelere yer bırakmıyor, Vazgeç / Kaydet görünmüyordu -->
+        <TextView
+            android:text="Bakımları km'ye göre doğru hatırlatabilmemiz için aracınızın güncel km'sini girin."
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="14sp" />
+    </LinearLayout>
 </ScrollView>

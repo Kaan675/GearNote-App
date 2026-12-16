@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withStarted
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
@@ -84,7 +85,8 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
                 db.araclar().sil(arac)
                 Toast.makeText(aktivite, "Araç silindi", Toast.LENGTH_SHORT).show()
                 // Garajım'a dön; geri tuşu silinmiş aracın detayına götürmesin diye geçmiş temizlenir
-                aktivite.anaEkraniDegistir(GarajEkrani())
+                // Silme sürerken uygulama arka plana alındıysa ekran geçişi geri dönünce yapılır (bkz. AnaAktivite)
+                viewLifecycleOwner.withStarted { aktivite.anaEkraniDegistir(GarajEkrani()) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -103,7 +105,7 @@ class AracDetayEkrani : Fragment(R.layout.ekran_arac_detay) {
     private fun doldur() {
         viewLifecycleOwner.lifecycleScope.launch { guvenliOku("Araç bilgileri yüklenemedi") {
             val arac = db.araclar().bilgileriyle(aracId) ?: run {
-                parentFragmentManager.popBackStack() // Araç bulunamazsa geri dön
+                viewLifecycleOwner.withStarted { parentFragmentManager.popBackStack() } // Araç bulunamazsa geri dön
                 return@launch
             }
             val kasa = arac.kasaId?.let { db.katalog().kasa(it) }

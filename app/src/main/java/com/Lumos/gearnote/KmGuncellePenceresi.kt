@@ -49,7 +49,6 @@ object KmGuncellePenceresi {
         val pencere = MaterialAlertDialogBuilder(context, R.style.GearNote_Pencere)
             .setBackground(ContextCompat.getDrawable(context, R.drawable.pencere))
             .setTitle("Km'nizi güncelleyin")
-            .setMessage("Bakımları km'ye göre doğru hatırlatabilmemiz için aracınızın güncel km'sini girin.")
             .setView(gorunum)
             .setNegativeButton(if (ertelenebilir) "Sonra" else "Vazgeç") { _, _ ->
                 if (ertelenebilir) BakimHatirlatici.kmSormayiErtele(context)

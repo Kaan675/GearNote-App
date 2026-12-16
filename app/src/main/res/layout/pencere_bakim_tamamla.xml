@@ -14,10 +14,21 @@
         android:paddingEnd="24dp"
         android:paddingBottom="8dp">
 
+        <!-- Araç adı pencerenin "mesaj"ı (setMessage) değil formun parçası: mesaj ile uzun form birlikte olunca
+             Android düğmelere yer bırakmıyor, Vazgeç / Kaydet görünmüyordu -->
+        <TextView
+            android:id="@+id/tvPencereArac"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:textColor="@color/gn_yazi_soluk"
+            android:textSize="14sp" />
+
         <!-- Sadece Bakım Ekle / Düzenle'de görünür: ne yapıldı (listeden seçilir ya da yazılır) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilIslem"
-            style="@style/GearNote.YaziKutusu"
+            style="@style/GearNote.AcilirListe"
             android:layout_marginTop="0dp"
             android:layout_marginBottom="12dp"
             android:visibility="gone">
