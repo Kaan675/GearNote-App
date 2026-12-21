@@ -34,6 +34,7 @@ class AnaAktivite : AppCompatActivity() {
     private lateinit var menuAyarlar: TextView
     private lateinit var menuAracEkle: TextView
     private lateinit var menuVeriKaynaklari: TextView
+    private lateinit var menuGucCevirici: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Kayıtlı görünüm (koyu / açık / sistem) ekran çizilmeden önce uygulanır
@@ -123,6 +124,7 @@ class AnaAktivite : AppCompatActivity() {
 
         // Günlük bakım / km kontrolü (zaten kuruluysa dokunulmaz)
         BakimHatirlatici.kur(applicationContext)
+        ParcaAlarmi.izle(applicationContext) // Parça ömrü alarmları (tarihe bağlı)
         // Bildirime dokunularak açıldıysa ilgili ekran; değilse km'si eskiyen araç varsa km penceresi
         if (savedInstanceState == null) bildirimdenAc(intent, acilis = true)
     }
@@ -183,6 +185,7 @@ class AnaAktivite : AppCompatActivity() {
         menuAyarlar = findViewById(R.id.menuAyarlar)
         menuAracEkle = findViewById(R.id.menuAracEkle)
         menuVeriKaynaklari = findViewById(R.id.menuVeriKaynaklari)
+        menuGucCevirici = findViewById(R.id.menuGucCevirici)
 
         findViewById<ImageButton>(R.id.btnMenu).setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.START)
@@ -201,6 +204,7 @@ class AnaAktivite : AppCompatActivity() {
         menuAyarlar.setOnClickListener { menudenAc { ekranAc(AyarlarEkrani()) } }
         menuAracEkle.setOnClickListener { menudenAc { ekranAc(AracEkleEkrani()) } }
         menuVeriKaynaklari.setOnClickListener { menudenAc { ekranAc(VeriKaynaklariEkrani()) } }
+        menuGucCevirici.setOnClickListener { menudenAc { ekranAc(GucCeviriciEkrani()) } }
 
         // Menü açıkken geri tuşu önce menüyü kapatsın
         val menuyuKapatGeri = object : OnBackPressedCallback(false) {
@@ -229,6 +233,7 @@ class AnaAktivite : AppCompatActivity() {
             is YaklasanBakimlarEkrani -> menuYaklasanBakimlar
             is AracEkleEkrani -> if (ekran.guncellemeModu) menuGarajim else menuAracEkle
             is VeriKaynaklariEkrani -> menuVeriKaynaklari
+            is GucCeviriciEkrani -> menuGucCevirici
             is KitapciklarEkrani -> menuKitapciklar
             is AyarlarEkrani -> menuAyarlar
             else -> null
@@ -240,7 +245,7 @@ class AnaAktivite : AppCompatActivity() {
             theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true)
         }.resourceId
 
-        for (madde in listOf(menuGarajim, menuYaklasanBakimlar, menuKitapciklar, menuAyarlar, menuAracEkle, menuVeriKaynaklari)) {
+        for (madde in listOf(menuGarajim, menuYaklasanBakimlar, menuKitapciklar, menuAyarlar, menuAracEkle, menuVeriKaynaklari, menuGucCevirici)) {
             if (madde == seciliMadde) {
                 madde.setBackgroundResource(R.drawable.menu_secili)
                 madde.setTextColor(seciliYazi)

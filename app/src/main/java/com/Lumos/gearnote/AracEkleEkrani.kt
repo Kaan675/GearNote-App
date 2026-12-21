@@ -232,6 +232,11 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
                 else -> {} // Başlık / geri satırları motor listesinde yok
             }
         }
+        // "Ruhsatta kW mı yazıyor?": çevirici penceresi. Motor listesi varsa o güce yakın motorlar seçilebilir.
+        kok.findViewById<TextView>(R.id.tvGucCevir).setOnClickListener {
+            val liste = if (motorElle) emptyList() else motorlar
+            GucCevirici.pencereGoster(requireContext(), liste) { motor -> motoruSec(motor) }
+        }
         actMotor.yaziDegisince {
             val motor = secilenMotor
             if (motor != null && it != motorEtiketi(motor)) secilenMotor = null
@@ -243,6 +248,14 @@ class AracEkleEkrani : Fragment(R.layout.ekran_arac_ekle) {
             @Suppress("UNCHECKED_CAST")
             secilenPaket = (parent.getItemAtPosition(pos) as Secenek<Paket>).deger
         }
+    }
+
+    // Çevirici penceresinden seçilen motor: listeden seçilmiş gibi kutuya yazılır
+    private fun motoruSec(motor: Motor) {
+        secilenMotor = motor
+        motorBilinmiyor = false
+        programatikOlarak { actMotor.setText(motorEtiketi(motor), false) }
+        til(R.id.tilMotor).error = null
     }
 
     // Kutunun yazısı kullanıcı tarafından değişince çalışır (kodun yazdıkları sayılmaz)

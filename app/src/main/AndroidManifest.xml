@@ -8,6 +8,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Bakım ve km hatırlatma bildirimleri (Android 13+ kullanıcıya sorulur; reddedilirse uygulama çalışmaya devam eder) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Telefon yeniden başlayınca parça ömrü alarmlarını yeniden kurmak için (alarmlar kapanınca silinir) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- WorkManager bu izni kendiliğinden ekler (ağa bağlı işler için). GearNote'un işleri ağa bağlı değil,
          uygulama ağla hiç ilgilenmiyor: izin birleşik manifest'ten çıkarılır. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
@@ -37,6 +39,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Parça ömrü alarmı (ParcaAlarmi.kt). exported=false: alarmı yalnızca bu uygulama kurar;
+             açılış ve güncelleme yayınlarını sistem yine de iletir. -->
+        <receiver
+            android:name=".ParcaAlarmAlici"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Kitapçıkları telefondaki PDF / resim uygulamasında açmak için (izin değildir, internet gerektirmez) -->
         <provider

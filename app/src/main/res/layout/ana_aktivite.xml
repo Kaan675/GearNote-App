@@ -140,6 +140,13 @@
 
         <View style="@style/GearNote.MenuCizgisi" />
 
+        <TextView
+            android:id="@+id/menuGucCevirici"
+            style="@style/GearNote.MenuMaddesi"
+            android:text="Güç Çevirici (kW ⇄ Beygir)" />
+
+        <View style="@style/GearNote.MenuCizgisi" />
+
         <!-- Boşluk: Ayarlar'ı panelin en altına iter -->
         <Space
             android:layout_width="match_parent"

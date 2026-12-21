@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Güç çevirici (kW <-> beygir). Hem menüdeki Güç Çevirici ekranında hem Araç Ekle'deki pencerede kullanılır.
+     Hangi kutuya yazılırsa diğeri hesaplanır. Hesaplama ve kutuların bağlanması GucCevirici.kt'de. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ruhsattaki gücü (kW) ya da beygiri yazın, diğeri hesaplanır"
+        android:textColor="@color/gn_yazi_soluk"
+        android:textSize="14sp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilKw"
+        style="@style/GearNote.YaziKutusu"
+        app:hintEnabled="true"
+        android:hint="kW (ruhsattaki güç)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etKw"
+            style="@style/GearNote.YaziAlani"
+            android:digits="0123456789.,"
+            android:inputType="numberDecimal"
+            android:maxLength="7" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPs"
+        style="@style/GearNote.YaziKutusu"
+        app:hintEnabled="true"
+        android:hint="Beygir (PS)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPs"
+            style="@style/GearNote.YaziAlani"
+            android:digits="0123456789.,"
+            android:inputType="numberDecimal"
+            android:maxLength="7" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Mekanik hp: iki kutu da doluyken görünür -->
+    <TextView
+        android:id="@+id/tvHp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/gn_yazi_soluk"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Türkiye'de &quot;beygir&quot; denince PS (metrik beygir gücü) kastedilir; GearNote'taki motor güçleri de PS'dir.\n1 kW = 1,35962 PS = 1,34102 hp (mekanik)"
+        android:textColor="@color/gn_ipucu"
+        android:textSize="12sp" />
+
+    <!-- Sadece Araç Ekle penceresinde: bu güce yakın motorlar (koddan eklenir) -->
+    <LinearLayout
+        android:id="@+id/llYakinMotorlar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+</LinearLayout>

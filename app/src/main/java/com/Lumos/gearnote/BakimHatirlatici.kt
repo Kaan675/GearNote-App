@@ -57,7 +57,10 @@ object BakimHatirlatici {
 
     // Kullanıcının Ayarlar'daki seçimi (varsayılan açık). İzin yoksa açık olsa da bildirim gönderilmez.
     fun acikMi(context: Context) = ayarlar(context).getBoolean(ACIK, true)
-    fun ayarla(context: Context, acik: Boolean) = ayarlar(context).edit().putBoolean(ACIK, acik).apply()
+    fun ayarla(context: Context, acik: Boolean) {
+        ayarlar(context).edit().putBoolean(ACIK, acik).apply()
+        ParcaAlarmi.yenile(context) // Kapatılınca parça alarmları iptal edilir, açılınca kurulur
+    }
 
     // Telefon bildirim göstermeye izin veriyor mu? (Android 13+ izin; eski sürümlerde uygulamanın bildirimleri kapatılmış olabilir)
     fun izinVar(context: Context) = NotificationManagerCompat.from(context).areNotificationsEnabled()
