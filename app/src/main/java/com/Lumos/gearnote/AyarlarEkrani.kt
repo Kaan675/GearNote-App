@@ -24,13 +24,16 @@ import kotlinx.coroutines.launch
 class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
     // Yedek dosyasını kaydetmek için telefonun "farklı kaydet" ekranı (yer: İndirilenler, Drive, USB...)
-    private val yedekKaydet = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
-        uri?.let { yedekAl(it) }
+    // Tür "octet-stream": şifreli dosya zip olarak açılamaz, telefon adın sonuna .zip eklemesin
+    private val yedekKaydet = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        val parola = bekleyenParola
+        bekleyenParola = null
+        if (uri == null) parola?.fill(' ') else yedekAl(uri, parola)
     }
 
     // Geri yüklenecek yedek dosyasını seçmek için
     private val yedekSec = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let { yedegiHazirla(it) }
+        uri?.let { yedegiSec(it) }
     }
 
     // Anahtar açılınca bildirim izni istenir; verilmezse anahtar kapanır
@@ -59,7 +62,16 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
             }
         }
         view.findViewById<MaterialButton>(R.id.btnYedekAl).setOnClickListener {
-            try { yedekKaydet.launch(Yedekleme.dosyaAdi()) } catch (e: ActivityNotFoundException) { dosyaEkraniYok() }
+            // Önce parola, sonra kaydedilecek yer
+            YedekParolaPenceresi.yeniParola(requireContext()) { parola ->
+                bekleyenParola = parola
+                try {
+                    yedekKaydet.launch(Yedekleme.dosyaAdi())
+                } catch (e: ActivityNotFoundException) {
+                    bekleyenParola = null
+                    dosyaEkraniYok()
+                }
+            }
         }
         view.findViewById<MaterialButton>(R.id.btnGeriYukle).setOnClickListener {
             // Bazı dosya yöneticileri zip'i farklı türle gösterir; o yüzden her dosya seçilebilir, içi kontrol edilir
@@ -93,40 +105,68 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
     // ---------------- Yedekleme ----------------
 
-    private fun yedekAl(hedef: Uri) {
+    private fun yedekAl(hedef: Uri, parola: CharArray?) {
         val context = requireContext().applicationContext
+        if (parola == null) {
+            // Dosya ekranı açıkken telefon uygulamayı kapatmış: parola saklanmadığı için baştan alınır
+            Toast.makeText(context, "Yedek alınamadı, lütfen yeniden deneyin", Toast.LENGTH_LONG).show()
+            return
+        }
         butonlar(false)
+        Toast.makeText(context, "Yedek şifreleniyor…", Toast.LENGTH_SHORT).show()
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                Yedekleme.yedekAl(context, hedef)
-                Toast.makeText(context, "Yedek kaydedildi", Toast.LENGTH_LONG).show()
+                Yedekleme.yedekAl(context, hedef, parola)
+                Toast.makeText(context, "Şifreli yedek kaydedildi", Toast.LENGTH_LONG).show()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e("GearNote", "Yedek alınamadı", e)
                 Toast.makeText(context, "Yedek alınamadı: ${e.message ?: "bilinmeyen hata"}", Toast.LENGTH_LONG).show()
             } finally {
+                parola.fill(' ') // Parola bellekte gereğinden uzun kalmasın
                 butonlar(true)
             }
         }
     }
 
+    // Şifreli yedekte önce parola sorulur; eski .zip yedekleri parolasız açılır
+    private fun yedegiSec(kaynak: Uri) {
+        val context = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                if (Yedekleme.sifreliMi(context, kaynak)) parolaSor(kaynak, null) else yedegiHazirla(kaynak, null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("GearNote", "Yedek okunamadı", e)
+                Toast.makeText(context, "Yedek okunamadı", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun parolaSor(kaynak: Uri, hata: String?) =
+        YedekParolaPenceresi.parolaSor(requireContext(), hata) { yedegiHazirla(kaynak, it) }
+
     // Seçilen dosya açılıp kontrol edilir; sorun yoksa onay sorulur. Telefondaki veriler henüz değişmez.
-    private fun yedegiHazirla(kaynak: Uri) {
+    private fun yedegiHazirla(kaynak: Uri, parola: CharArray?) {
         val context = requireContext().applicationContext
         butonlar(false)
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val bilgi = Yedekleme.hazirla(context, kaynak)
+                val bilgi = Yedekleme.hazirla(context, kaynak, parola)
                 onaySor(bilgi)
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: YedekSifreleme.CozmeHatasi) {
+                parolaSor(kaynak, e.message) // Pencere hatayla yeniden açılır
             } catch (e: Yedekleme.YedekHatasi) {
                 Toast.makeText(context, e.message, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 Log.e("GearNote", "Yedek okunamadı", e)
                 Toast.makeText(context, "Yedek okunamadı", Toast.LENGTH_LONG).show()
             } finally {
+                parola?.fill(' ')
                 butonlar(true)
             }
         }
@@ -141,7 +181,8 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
             .setMessage("${bilgi.tarih} tarihli yedek$kitapcik bulundu.\n\n" +
                 "Telefondaki mevcut araç, bakım, parça ve kitapçık bilgileri silinip yedektekilerle değiştirilecek. " +
                 "Uygulama ardından yeniden başlayacak.")
-            .setNegativeButton("Vazgeç", null)
+            .setNegativeButton("Vazgeç") { _, _ -> Yedekleme.temizle(context) }
+            .setOnCancelListener { Yedekleme.temizle(context) }
             .setPositiveButton("Geri Yükle") { _, _ -> geriYukle() }
             .show()
     }
@@ -178,6 +219,12 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
     private fun dosyaEkraniYok() =
         Toast.makeText(requireContext(), "Dosya ekranı açılamadı", Toast.LENGTH_SHORT).show()
+
+    private companion object {
+        // Yer seçme ekranı açıkken telefon döndürülürse Ayarlar yeniden kurulur; parola bu yüzden ekranın dışında durur.
+        // Diske yazılmaz, yedek alınınca silinir.
+        var bekleyenParola: CharArray? = null
+    }
 }
 
 // Uygulamanın görünümü (tema). Seçim telefonda saklanır; AnaAktivite açılırken uygular.

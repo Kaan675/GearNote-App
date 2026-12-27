@@ -125,7 +125,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Araçlarınız, bakım geçmişiniz, parçalarınız ve kitapçıklarınız tek bir dosyaya kaydedilir. Dosyayı İndirilenler, Google Drive ya da USB belleğe kaydedip yeni telefonda &quot;Yedekten Geri Yükle&quot; ile açabilirsiniz."
+            android:text="Araçlarınız, bakım geçmişiniz, parçalarınız ve kitapçıklarınız, belirlediğiniz parolayla şifrelenip tek bir dosyaya kaydedilir. Dosyayı İndirilenler, Google Drive ya da USB belleğe kaydedip yeni telefonda &quot;Yedekten Geri Yükle&quot; ile açabilirsiniz. Parolayı unutursanız yedek açılamaz."
             android:textColor="@color/gn_ipucu"
             android:textSize="14sp" />
 
