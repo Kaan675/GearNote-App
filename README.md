@@ -2,7 +2,7 @@
 
 GearNote, otomobil ve motosikletlerin bakımını takip etmek için geliştirilmiş, **internet bağlantısı olmadan çalışan** bir Android uygulamasıdır. Kullanıcı aracını katalogdan seçer; uygulama yaklaşan bakımları km ve tarihe göre hatırlatır, yapılan bakımları ve takılan parçaları kaydeder.
 
-> BST405 Mobil Uygulama Geliştirme dersi final projesi. Güncel sürüm: **1.8** (versionCode 4).
+> BST405 Mobil Uygulama Geliştirme dersi final projesi. Güncel sürüm: **1.9** (versionCode 5).
 
 **Problem:** Araç sahipleri, aracın bakımlarını ve sonradan takılan parçaların değişim zamanlarını düzenli takip edemiyor. Mevcut uygulamaların çoğu ücretli ya da internete bağımlı.
 
@@ -22,7 +22,7 @@ GearNote, otomobil ve motosikletlerin bakımını takip etmek için geliştirilm
 - **Belgeler:** Servis kitapçığı, bakım fişi, parça faturası ve fotoğrafı; kamerayla, galeriden ya da dosyadan (PDF / resim) eklenir ve uygulamanın kendi klasöründe saklanır. Servis kitapçıkları telifli olduğu için uygulamayla birlikte gelmez.
 - **Masraflar:** Bakım ve parça harcamalarının toplamı, yıllık tutarı ve en pahalı kalemler.
 - **Güç çevirici:** Ruhsattaki kW ile beygir (PS) arasında iki yönlü çevirir. Araç eklerken bu güce yakın motorları listeler.
-- **Yedekleme:** Bütün veriler tek bir `.zip` dosyasına alınır; yeni telefonda geri yüklenir.
+- **Yedekleme:** Bütün veriler, kullanıcının belirlediği PIN ile (en az 6 rakam) şifrelenmiş tek bir `.gearnote` dosyası olarak telefonun İndirilenler klasörüne kaydedilir; dosya yeni telefona taşınıp geri yüklenir.
 - **Ayarlar:** Koyu / açık / sistem teması, bildirimler, yedekleme ve kullanım anlatımı.
 - **Veri Kaynakları:** Katalogda kullanılan açık verilerin atıfları ve lisansları.
 
@@ -34,6 +34,7 @@ Bilinmeyen değerler (yağ miktarı, lastik basıncı vb.) tahmin edilmez, boş 
 - Uygulamanın `INTERNET` izni yoktur. Kütüphanelerin eklediği `INTERNET` ve `ACCESS_NETWORK_STATE` izinleri `AndroidManifest.xml` içinde `tools:node="remove"` ile çıkarılır.
 - Araç kataloğu uygulamanın içinde gelir (`assets/katalog.json`), ilk açılışta Room veritabanına yüklenir.
 - Bütün kayıtlar telefonda tutulur. Metin tanıma (ML Kit) da modeli uygulamanın içinde olduğu için internetsiz çalışır.
+- Yedek dosyası yalnızca telefonun İndirilenler klasörüne kaydedilir (MediaStore); Drive ya da başka bir bulut hizmetine kaydetme seçeneği yoktur.
 
 **2. Kamerayla belge ekleme.** Kitapçık, fiş ve fatura kamerayla çekilip uygulamanın klasörüne kaydedilir.
 - Kamera izni yalnızca "Kamerayla Çek" seçilince istenir.
@@ -46,6 +47,8 @@ Bilinmeyen değerler (yağ miktarı, lastik basıncı vb.) tahmin edilmez, boş 
 | Dil | Kotlin |
 | Arayüz | XML layout, Fragment, Material Components |
 | Veritabanı | Room (KSP), sürüm 11, 13 tablo, yazılı migration'lar (2→11) |
+| Veritabanı şifreleme | SQLCipher (AES-256); rastgele üretilen anahtar Android Keystore ile korunur |
+| Yedek şifreleme | AES-256-GCM; anahtar PIN'den PBKDF2-HMAC-SHA256 (600.000 tur) ile üretilir |
 | Arka plan | WorkManager (günlük kontrol), AlarmManager (tarihli parça alarmı) |
 | Metin tanıma | ML Kit Text Recognition (model uygulamanın içinde) |
 | Küçültme | R8 ve kaynak küçültme açık |
@@ -62,7 +65,9 @@ flowchart TD
     HAT["Hatırlatma: ParcaAlarmi (AlarmManager), BakimHatirlatici (WorkManager)"]
     BIL["Android bildirimi"]
     DAO["DAO arayüzleri (Room)"]
-    DB[("SQLite: gearnote.db")]
+    DB[("SQLCipher ile şifreli SQLite: gearnote.db")]
+    KEY["Android Keystore: veritabanı anahtarı"]
+    YED["Şifreli yedek (.gearnote): telefonun İndirilenler klasörü"]
     AST["assets/katalog.json"]
     DOS["Uygulamanın klasörü: files/kitapciklar"]
     UI <--> IS
@@ -72,6 +77,8 @@ flowchart TD
     HAT <--> DAO
     HAT --> BIL
     DAO <--> DB
+    KEY --> DB
+    IS <--> YED
     AST --> IS
     KAM --> DOS
 ```
@@ -96,7 +103,9 @@ app/src/main/
 │   ├── BelgeEkleyici.kt        Kamera / galeri / dosyadan belge ekleme
 │   ├── ParcaNoOkuyucu.kt       Fotoğraftan parça numarası okuma (ML Kit)
 │   ├── GucCevirici.kt          kW ⇄ beygir çevirici
-│   └── Yedekleme.kt            .zip yedek alma ve geri yükleme
+│   ├── VeritabaniSifresi.kt    Veritabanı şifrelemesi (SQLCipher + Android Keystore)
+│   ├── YedekSifreleme.kt       Yedek dosyasının şifrelenmesi (AES-256-GCM)
+│   └── Yedekleme.kt            Şifreli yedek alma ve geri yükleme (eski .zip yedekleri de açılır)
 └── res/                        Layout, renkler (values / values-night), simgeler
 app/schemas/                    Veritabanının sürüm sürüm tablo yapısı (JSON)
 katalog_kontrol/                Katalog verisini üreten betikler ve kontrol dosyaları
@@ -149,7 +158,7 @@ Bakım aralıkları üretici kullanım kılavuzları ve resmi kaynaklardan derle
 
 ## Gizlilik
 
-Uygulama kişisel veri toplamaz veya paylaşmaz. Kayıtlar cihazda saklanır; geliştiriciye ya da bir sunucuya gönderilmez. Telefonda Google yedeklemesi açıksa Android, kayıtları kullanıcının kendi hesabına yalnızca uçtan uca şifreli olarak yedekleyebilir. Ayrıntılar: [Gizlilik politikası](https://sites.google.com/view/gearnote-gizlilik/ana-sayfa).
+Uygulama kişisel veri toplamaz veya paylaşmaz. Kayıtlar cihazda saklanır; geliştiriciye ya da bir sunucuya gönderilmez. Veritabanı telefonda şifreli tutulur; eklenen belge ve fotoğraflar uygulamanın diğer uygulamalara kapalı klasöründedir. Yedek dosyası kullanıcının PIN'iyle şifrelenir; kısa PIN'ler denenerek bulunabileceği için uzun PIN önerilir. Google'ın otomatik yedeğine kayıtlar ve belgeler girmez, yalnızca uygulama ayarları girebilir. Ayrıntılar: [Gizlilik politikası](https://sites.google.com/view/gearnote-gizlilik/ana-sayfa).
 
 ## Yapay zeka kullanımı
 

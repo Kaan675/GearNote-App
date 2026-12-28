@@ -13,7 +13,7 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
-// Yedek dosyasını kullanıcının parolasıyla şifreler ve çözer. Ek kütüphane yok, hepsi Android'in kendi şifreleme sınıfları.
+// Yedek dosyasını kullanıcının belirlediği parolayla (ekranda: PIN) şifreler ve çözer. Ek kütüphane yok, hepsi Android'in kendi şifreleme sınıfları.
 //  - PBKDF2 (HMAC-SHA256): paroladan 256 bitlik anahtar üretir. Bilerek yavaştır (600.000 tur): parola deneyen de yavaşlar.
 //  - AES-256-GCM: hem gizler hem korur; dosyanın tek biti değişse ya da parola yanlış olsa çözme hata verir.
 //
@@ -26,12 +26,12 @@ import javax.crypto.spec.SecretKeySpec
 object YedekSifreleme {
 
     // Parola yanlış ya da dosya değişmiş / yarım. GCM ikisini ayırt edemez.
-    class CozmeHatasi : IOException("Parola yanlış ya da dosya bozuk")
+    class CozmeHatasi : IOException("PIN yanlış ya da dosya bozuk")
 
     // Dosya, bu sürümün tanımadığı daha yeni bir biçimde
     class YeniBicimHatasi : IOException("Bilinmeyen yedek biçimi")
 
-    const val EN_AZ_PAROLA = 8
+    const val EN_AZ_PIN = 6 // Ekranda yalnızca rakam yazılır; daha uzunu da olur
 
     private val IMZA = "GEARNOTE".toByteArray(Charsets.US_ASCII)
     private const val BICIM: Byte = 1

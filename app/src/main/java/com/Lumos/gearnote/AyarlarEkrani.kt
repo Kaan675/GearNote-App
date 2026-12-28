@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.DocumentsContract
 import android.util.Log
 import android.view.View
 import android.widget.RadioGroup
@@ -19,20 +20,14 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 // Menü > Ayarlar: görünüm (Koyu / Açık / Sistem), bildirimler (bakım hatırlatmaları) ve yedekleme (Yedek Al / Yedekten Geri Yükle).
 class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
-    // Yedek dosyasını kaydetmek için telefonun "farklı kaydet" ekranı (yer: İndirilenler, Drive, USB...)
-    // Tür "octet-stream": şifreli dosya zip olarak açılamaz, telefon adın sonuna .zip eklemesin
-    private val yedekKaydet = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        val parola = bekleyenParola
-        bekleyenParola = null
-        if (uri == null) parola?.fill(' ') else yedekAl(uri, parola)
-    }
-
     // Geri yüklenecek yedek dosyasını seçmek için
-    private val yedekSec = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    private val yedekSec = registerForActivityResult(IndirilenlerdenSec()) { uri ->
         uri?.let { yedegiSec(it) }
     }
 
@@ -62,22 +57,10 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
             }
         }
         view.findViewById<MaterialButton>(R.id.btnYedekAl).setOnClickListener {
-            // Önce parola, sonra kaydedilecek yer
-            YedekParolaPenceresi.yeniParola(requireContext()) { parola ->
-                bekleyenParola = parola
-                try {
-                    yedekKaydet.launch(Yedekleme.dosyaAdi())
-                } catch (e: ActivityNotFoundException) {
-                    bekleyenParola = null
-                    dosyaEkraniYok()
-                }
-            }
+            // PIN belirlenince yedek doğrudan İndirilenler klasörüne kaydedilir
+            YedekParolaPenceresi.yeniParola(requireContext()) { yedekAl(it) }
         }
-        view.findViewById<MaterialButton>(R.id.btnGeriYukle).setOnClickListener {
-            // Bazı dosya yöneticileri zip'i farklı türle gösterir; o yüzden her dosya seçilebilir, içi kontrol edilir
-            try { yedekSec.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }
-            catch (e: ActivityNotFoundException) { dosyaEkraniYok() }
-        }
+        view.findViewById<MaterialButton>(R.id.btnGeriYukle).setOnClickListener { yedekListesi() }
 
         view.findViewById<MaterialButton>(R.id.btnNasilKullanilir).setOnClickListener {
             (requireActivity() as AnaAktivite).ekranAc(TanitimEkrani())
@@ -105,19 +88,14 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
     // ---------------- Yedekleme ----------------
 
-    private fun yedekAl(hedef: Uri, parola: CharArray?) {
+    private fun yedekAl(parola: CharArray) {
         val context = requireContext().applicationContext
-        if (parola == null) {
-            // Dosya ekranı açıkken telefon uygulamayı kapatmış: parola saklanmadığı için baştan alınır
-            Toast.makeText(context, "Yedek alınamadı, lütfen yeniden deneyin", Toast.LENGTH_LONG).show()
-            return
-        }
         butonlar(false)
         Toast.makeText(context, "Yedek şifreleniyor…", Toast.LENGTH_SHORT).show()
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                Yedekleme.yedekAl(context, hedef, parola)
-                Toast.makeText(context, "Şifreli yedek kaydedildi", Toast.LENGTH_LONG).show()
+                Yedekleme.yedekAl(context, parola)
+                Toast.makeText(context, "Şifreli yedek İndirilenler klasörüne kaydedildi", Toast.LENGTH_LONG).show()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -130,12 +108,50 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
         }
     }
 
+    // Bu telefonda alınan yedekler tarihleriyle listelenir, klasör aramak gerekmez.
+    // Liste boşsa (yeni telefon, yeniden kurulum) doğrudan dosya seçme ekranı açılır.
+    private fun yedekListesi() {
+        val context = requireContext().applicationContext
+        butonlar(false)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val yedekler = try {
+                Yedekleme.kayitliYedekler(context)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("GearNote", "Yedekler listelenemedi", e)
+                emptyList()
+            } finally {
+                butonlar(true)
+            }
+            if (yedekler.isEmpty()) { dosyaSec(); return@launch }
+
+            // Aynı dakikada alınan iki yedek karışmasın diye saniye de yazılır
+            val bicim = DateTimeFormatter.ofPattern("d MMMM yyyy, HH:mm:ss", Locale.forLanguageTag("tr"))
+            MaterialAlertDialogBuilder(requireContext(), R.style.GearNote_Pencere)
+                .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.pencere))
+                .setTitle("Hangi yedek?")
+                .setItems(yedekler.map { it.zaman.format(bicim) }.toTypedArray()) { _, sira -> yedegiSec(yedekler[sira].uri) }
+                .setNeutralButton("Başka dosya seç") { _, _ -> dosyaSec() }
+                .setNegativeButton("Vazgeç", null)
+                .show()
+        }
+    }
+
+    // Başka telefondan taşınan yedekler ve eski .zip'ler için telefonun dosya seçme ekranı.
+    // Bazı dosya yöneticileri zip'i farklı türle gösterir; o yüzden her dosya seçilebilir, içi kontrol edilir
+    private fun dosyaSec() {
+        try { yedekSec.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }
+        catch (e: ActivityNotFoundException) { dosyaEkraniYok() }
+    }
+
     // Şifreli yedekte önce parola sorulur; eski .zip yedekleri parolasız açılır
     private fun yedegiSec(kaynak: Uri) {
         val context = requireContext().applicationContext
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                if (Yedekleme.sifreliMi(context, kaynak)) parolaSor(kaynak, null) else yedegiHazirla(kaynak, null)
+                if (Yedekleme.sifreliMi(context, kaynak)) parolaSor(kaynak, Yedekleme.secilenAd(context, kaynak), null)
+                else yedegiHazirla(kaynak, null, null)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -145,11 +161,11 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
         }
     }
 
-    private fun parolaSor(kaynak: Uri, hata: String?) =
-        YedekParolaPenceresi.parolaSor(requireContext(), hata) { yedegiHazirla(kaynak, it) }
+    private fun parolaSor(kaynak: Uri, dosyaAdi: String?, hata: String?) =
+        YedekParolaPenceresi.parolaSor(requireContext(), dosyaAdi, hata) { yedegiHazirla(kaynak, dosyaAdi, it) }
 
     // Seçilen dosya açılıp kontrol edilir; sorun yoksa onay sorulur. Telefondaki veriler henüz değişmez.
-    private fun yedegiHazirla(kaynak: Uri, parola: CharArray?) {
+    private fun yedegiHazirla(kaynak: Uri, dosyaAdi: String?, parola: CharArray?) {
         val context = requireContext().applicationContext
         butonlar(false)
         viewLifecycleOwner.lifecycleScope.launch {
@@ -159,7 +175,7 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: YedekSifreleme.CozmeHatasi) {
-                parolaSor(kaynak, e.message) // Pencere hatayla yeniden açılır
+                parolaSor(kaynak, dosyaAdi, e.message) // Pencere hatayla yeniden açılır
             } catch (e: Yedekleme.YedekHatasi) {
                 Toast.makeText(context, e.message, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
@@ -219,12 +235,16 @@ class AyarlarEkrani : Fragment(R.layout.ekran_ayarlar) {
 
     private fun dosyaEkraniYok() =
         Toast.makeText(requireContext(), "Dosya ekranı açılamadı", Toast.LENGTH_SHORT).show()
+}
 
-    private companion object {
-        // Yer seçme ekranı açıkken telefon döndürülürse Ayarlar yeniden kurulur; parola bu yüzden ekranın dışında durur.
-        // Diske yazılmaz, yedek alınınca silinir.
-        var bekleyenParola: CharArray? = null
-    }
+// Dosya seçme ekranını "İndirilenler" görünümünde açar; bu olmadan ekran en son kullanılan klasörde açılıyor.
+// Aynı klasöre depolama yolundan ("primary:Download") gidilirse Android içini gizleyip boş gösteriyor.
+private class IndirilenlerdenSec : ActivityResultContracts.OpenDocument() {
+    override fun createIntent(context: Context, input: Array<String>): Intent =
+        super.createIntent(context, input).putExtra(
+            DocumentsContract.EXTRA_INITIAL_URI,
+            DocumentsContract.buildRootUri("com.android.providers.downloads.documents", "downloads")
+        )
 }
 
 // Uygulamanın görünümü (tema). Seçim telefonda saklanır; AnaAktivite açılırken uygular.

@@ -3,13 +3,9 @@
    Yedekleme kuralları (Android 10 ve 11; Android 12+ data_extraction_rules.xml'i kullanır).
    Sadece burada adı geçen dosyalar yedeklenir ve sadece yedek uçtan uca şifreleniyorsa
    (requireFlags="clientSideEncryption", yani telefonda ekran kilidi varsa).
+   Veritabanı ve belgeler neden yok: data_extraction_rules.xml'deki açıklamaya bakın.
 -->
 <full-backup-content>
-    <include domain="database" path="gearnote.db" requireFlags="clientSideEncryption" />
-    <include domain="database" path="gearnote.db-wal" requireFlags="clientSideEncryption" />
-    <include domain="database" path="gearnote.db-shm" requireFlags="clientSideEncryption" />
-    <include domain="file" path="kitapciklar/" requireFlags="clientSideEncryption" />
     <include domain="sharedpref" path="ayarlar.xml" requireFlags="clientSideEncryption" />
     <include domain="sharedpref" path="bakim.xml" requireFlags="clientSideEncryption" />
-    <include domain="sharedpref" path="katalog.xml" requireFlags="clientSideEncryption" />
 </full-backup-content>

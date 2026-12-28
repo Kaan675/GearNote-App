@@ -2,31 +2,23 @@
 <!--
    Yedekleme kuralları (Android 12 ve üzeri).
    Sadece burada adı geçen dosyalar yedeklenir; geri kalan her şey (önbellek, geçici dosyalar) dışarıda kalır.
-   Yedeklenenler: araç/bakım/parça/kitapçık veritabanı, kullanıcının eklediği kitapçık dosyaları ve ayarlar.
+   Yedeklenen: sadece ayarlar (tema, bildirim tercihi).
+   Veritabanı bilerek yok: anahtarı bu telefonun Keystore'unda durur, dosya başka telefonda açılamaz. Belgeler de
+   veritabanındaki kayıtları olmadan görünmez. Kayıtlar yeni telefona Ayarlar > Yedek Al ile (PIN'li) taşınır.
 -->
 <data-extraction-rules>
 
     <!-- Google hesabına bulut yedeği: sadece uçtan uca şifreleme varsa (telefonda ekran kilidi açıksa).
          Şifreleme yoksa veriler buluta hiç gönderilmez. -->
     <cloud-backup disableIfNoEncryptionCapabilities="true">
-        <include domain="database" path="gearnote.db" />
-        <include domain="database" path="gearnote.db-wal" />
-        <include domain="database" path="gearnote.db-shm" />
-        <include domain="file" path="kitapciklar/" />
         <include domain="sharedpref" path="ayarlar.xml" />
         <include domain="sharedpref" path="bakim.xml" />
-        <include domain="sharedpref" path="katalog.xml" />
     </cloud-backup>
 
     <!-- Yeni telefona doğrudan aktarım (kablo / Wi-Fi ile telefondan telefona) -->
     <device-transfer>
-        <include domain="database" path="gearnote.db" />
-        <include domain="database" path="gearnote.db-wal" />
-        <include domain="database" path="gearnote.db-shm" />
-        <include domain="file" path="kitapciklar/" />
         <include domain="sharedpref" path="ayarlar.xml" />
         <include domain="sharedpref" path="bakim.xml" />
-        <include domain="sharedpref" path="katalog.xml" />
     </device-transfer>
 
 </data-extraction-rules>

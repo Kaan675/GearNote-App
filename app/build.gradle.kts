@@ -13,8 +13,8 @@ android {
         applicationId = "com.Lumos.gearnote"
         minSdk = 29
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.8"
+        versionCode = 5
+        versionName = "1.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -70,6 +70,8 @@ dependencies {
     // ML Kit metin tanıma, modeli uygulamanın içinde (bundled): parça etiketindeki numarayı internetsiz okur.
     // Google Play Hizmetleri'nden model indiren "play-services-mlkit-text-recognition" sürümü kullanılmadı.
     implementation(libs.mlkit.metin.tanima)
+    // SQLCipher: telefondaki veritabanı dosyasını AES-256 ile şifreler (VeritabaniSifresi.kt)
+    implementation(libs.sqlcipher)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

@@ -125,7 +125,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Araçlarınız, bakım geçmişiniz, parçalarınız ve kitapçıklarınız, belirlediğiniz parolayla şifrelenip tek bir dosyaya kaydedilir. Dosyayı İndirilenler, Google Drive ya da USB belleğe kaydedip yeni telefonda &quot;Yedekten Geri Yükle&quot; ile açabilirsiniz. Parolayı unutursanız yedek açılamaz."
+            android:text="Araçlarınız, bakım geçmişiniz, parçalarınız ve kitapçıklarınız, belirlediğiniz PIN ile şifrelenip telefonunuzun İndirilenler klasörüne kaydedilir. Dosyayı yeni telefona taşıyıp &quot;Yedekten Geri Yükle&quot; ile açabilirsiniz. PIN'i unutursanız yedek açılamaz.\n\nGearNote'un internet izni yoktur, yedeği hiçbir yere göndermez. Telefonunuz kaybolursa yedek de kaybolur; dosyanın bir kopyasını bilgisayarınızda ya da USB bellekte saklayın."
             android:textColor="@color/gn_ipucu"
             android:textSize="14sp" />
 

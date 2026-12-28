@@ -1,12 +1,22 @@
 package com.Lumos.gearnote
 
+import android.content.ContentUris
+import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
+import android.os.Environment
+import android.provider.MediaStore
+import android.provider.OpenableColumns
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
+import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
@@ -17,7 +27,7 @@ import java.util.zip.ZipOutputStream
 //   bilgi.json      -> {"uygulama": "GearNote", "veritabaniSurumu": 8, "tarih": "2026-12-06"}
 //   gearnote.db     -> araçlar, yaklaşan bakımlar, bakım geçmişi, parçalar, kitapçık kayıtları (ve katalog)
 //   kitapciklar/... -> kullanıcının eklediği kitapçık dosyaları (PDF / fotoğraf)
-// İnternet kullanılmaz: dosyanın nereye kaydedileceğini (İndirilenler, Drive, USB...) telefonun kendi ekranı seçtirir.
+// İnternet kullanılmaz: dosya yalnızca telefonun İndirilenler klasörüne kaydedilir, yer seçtirilmez.
 object Yedekleme {
 
     private const val UYGULAMA = "GearNote"
@@ -32,15 +42,52 @@ object Yedekleme {
     // Geri yüklemeye hazır (açılmış ve kontrol edilmiş) yedeğin bilgileri
     class YedekBilgisi(val tarih: String, val kitapcikSayisi: Int)
 
+    // İndirilenler'deki bir GearNote yedeği (geri yükleme listesinde gösterilir)
+    class KayitliYedek(val uri: Uri, val ad: String, val zaman: LocalDateTime)
+
     // ---------------- Yedek al ----------------
 
-    suspend fun yedekAl(context: Context, hedef: Uri, parola: CharArray) = withContext(Dispatchers.IO) {
-        // Son değişiklikler WAL günlüğünden ana dosyaya işlensin (yoksa son eklenen kayıtlar yedeğe girmeyebilir)
-        Veritabani.getir(context).query("PRAGMA wal_checkpoint(TRUNCATE)", null).use { it.moveToFirst() }
-
-        val dbDosyasi = context.getDatabasePath(Veritabani.DOSYA_ADI)
+    // Şifreli yedeği telefonun İndirilenler klasörüne kaydeder
+    suspend fun yedekAl(context: Context, parola: CharArray) = withContext(Dispatchers.IO) {
+        // Telefondaki veritabanının anahtarı bu telefona özel, başka telefonda açılamaz. Bu yüzden yedeğe çözülmüş
+        // kopyası konur; yedek dosyasının tamamını zaten kullanıcının parolası şifreler. Kopya iş bitince silinir.
+        val anahtar = VeritabaniSifresi.hazirla(context)
+        val dbKopyasi = File(context.cacheDir, "yedek_gecici.db")
         val kitapciklar = KitapciklarEkrani.klasor(context).listFiles().orEmpty().filter { it.isFile }
 
+        try {
+            VeritabaniSifresi.coz(context.getDatabasePath(Veritabani.DOSYA_ADI), dbKopyasi, anahtar)
+            indirilenlereKaydet(context) { hedef -> yaz(context, hedef, parola, dbKopyasi, kitapciklar) }
+        } finally {
+            dbKopyasi.delete()
+        }
+    }
+
+    // İndirilenler'de yeni bir dosya açar (MediaStore; Android 10'dan beri izin gerekmez). Aynı adda dosya varsa
+    // Android yeni dosyanın adına (1) ekler, eskisinin üzerine yazılmaz. Dosya yazılırken IS_PENDING ile gizli kalır;
+    // hata çıkarsa silinir, klasörde yarım yedek kalmaz.
+    private fun indirilenlereKaydet(context: Context, yaz: (Uri) -> Unit) {
+        val cozucu = context.contentResolver
+        val bilgi = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, dosyaAdi())
+            // Şifreli dosya zip olarak açılamaz; bu tür sayesinde telefon adın sonuna .zip eklemez
+            put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }
+        val hedef = cozucu.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, bilgi)
+            ?: throw YedekHatasi("Dosya oluşturulamadı")
+        try {
+            yaz(hedef)
+            val hazir = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+            if (cozucu.update(hedef, hazir, null, null) != 1) throw YedekHatasi("Dosya kaydedilemedi")
+        } catch (e: Exception) {
+            runCatching { cozucu.delete(hedef, null, null) }
+            throw e
+        }
+    }
+
+    private fun yaz(context: Context, hedef: Uri, parola: CharArray, dbKopyasi: File, kitapciklar: List<File>) {
         val cikis = context.contentResolver.openOutputStream(hedef, "wt") ?: throw YedekHatasi("Dosya oluşturulamadı")
         cikis.use {
             val sifreli = YedekSifreleme.sifrele(cikis, parola)
@@ -54,7 +101,7 @@ object Yedekleme {
             zip.closeEntry()
 
             zip.putNextEntry(ZipEntry(Veritabani.DOSYA_ADI))
-            dbDosyasi.inputStream().use { it.copyTo(zip) }
+            dbKopyasi.inputStream().use { it.copyTo(zip) }
             zip.closeEntry()
 
             for (dosya in kitapciklar) {
@@ -139,8 +186,7 @@ object Yedekleme {
 
         // Veritabanı dosyası var mı ve gerçekten SQLite mı? (dosyanın ilk 16 baytı "SQLite format 3")
         val db = File(gecici, Veritabani.DOSYA_ADI)
-        val baslik = if (db.exists()) db.inputStream().use { s -> ByteArray(15).also { s.read(it) } } else ByteArray(0)
-        if (String(baslik, Charsets.US_ASCII) != "SQLite format 3") throw YedekHatasi("Yedekteki veritabanı bozuk")
+        if (!VeritabaniSifresi.acikMi(db)) throw YedekHatasi("Yedekteki veritabanı bozuk")
 
         val kitapcikSayisi = File(gecici, KITAPCIK_KLASORU).listFiles().orEmpty().count { it.isFile }
         return YedekBilgisi(bilgi.optString("tarih"), kitapcikSayisi)
@@ -154,12 +200,14 @@ object Yedekleme {
         val yeniDb = File(gecici, Veritabani.DOSYA_ADI)
         if (!yeniDb.exists()) throw YedekHatasi("Yedek hazır değil, dosyayı yeniden seçin")
 
-        // 1. Açık veritabanı kapatılır, eski dosyalar (ve WAL günlüğü) silinir, yedekteki konur
-        Veritabani.kapat()
+        // 1. Yedekteki veritabanı bu telefonun anahtarıyla şifrelenir; burada hata çıkarsa eski veriler yerinde kalır.
+        //    Sonra açık veritabanı kapatılır, eskisinin (ve WAL günlüğünün) yerine konur.
         val dbDosyasi = context.getDatabasePath(Veritabani.DOSYA_ADI)
-        for (ek in listOf("", "-wal", "-shm", "-journal")) File(dbDosyasi.path + ek).delete()
         dbDosyasi.parentFile?.mkdirs()
-        yeniDb.copyTo(dbDosyasi, overwrite = true)
+        val sifreli = File(dbDosyasi.path + ".sifreli")
+        VeritabaniSifresi.sifrele(yeniDb, sifreli, VeritabaniSifresi.anahtarYaDaYeni(context))
+        Veritabani.kapat()
+        VeritabaniSifresi.yerineKoy(sifreli, dbDosyasi)
 
         // 2. Kitapçık dosyaları: eskiler silinir, yedektekiler konur
         val kitapcikKlasoru = KitapciklarEkrani.klasor(context)
@@ -177,6 +225,33 @@ object Yedekleme {
         temizle(context)
     }
 
-    // Yedek dosyası için önerilen ad: GearNote_Yedek_2026-12-06.gearnote
-    fun dosyaAdi(): String = "GearNote_Yedek_${LocalDate.now()}.gearnote"
+    // Yedek dosyasının adı: GearNote_Yedek_2026-12-06_16-54.gearnote (saat, aynı gün alınan yedekler karışmasın diye)
+    private fun dosyaAdi(): String =
+        "GearNote_Yedek_${LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm", Locale.ROOT))}.gearnote"
+
+    // Bu telefonda alınmış yedekler, en yenisi önce. İzin gerekmez: Android uygulamaya yalnızca kendi oluşturduğu
+    // dosyaları gösterir. Uygulama silinip yeniden kurulursa eski yedekler listede çıkmaz, dosya seçme ekranı kullanılır.
+    suspend fun kayitliYedekler(context: Context): List<KayitliYedek> = withContext(Dispatchers.IO) {
+        val klasor = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+        val sutunlar = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.DATE_ADDED)
+        val yedekler = mutableListOf<KayitliYedek>()
+        context.contentResolver.query(
+            klasor, sutunlar, "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?", arrayOf("%.gearnote"),
+            "${MediaStore.MediaColumns.DATE_ADDED} DESC, ${MediaStore.MediaColumns._ID} DESC"
+        )?.use {
+            while (it.moveToNext()) {
+                val zaman = LocalDateTime.ofInstant(Instant.ofEpochSecond(it.getLong(2)), ZoneId.systemDefault())
+                yedekler += KayitliYedek(ContentUris.withAppendedId(klasor, it.getLong(0)), it.getString(1), zaman)
+            }
+        }
+        yedekler
+    }
+
+    // Kullanıcının seçtiği dosyanın adı (PIN penceresinde gösterilir). Öğrenilemezse null.
+    suspend fun secilenAd(context: Context, kaynak: Uri): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            context.contentResolver.query(kaynak, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        }.getOrNull()
+    }
 }

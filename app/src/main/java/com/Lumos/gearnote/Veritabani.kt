@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-// GearNote veritabanı (telefonda "gearnote.db" dosyası). Uygulama boyunca tek bir tane açılır.
+// GearNote veritabanı (telefonda "gearnote.db" dosyası, SQLCipher ile şifreli: VeritabaniSifresi.kt). Uygulama boyunca tek bir tane açılır.
 @Database(
     entities = [
         // Katalog
@@ -194,6 +194,8 @@ abstract class Veritabani : RoomDatabase() {
         fun getir(context: Context): Veritabani =
             ornek ?: synchronized(this) {
                 ornek ?: Room.databaseBuilder(context.applicationContext, Veritabani::class.java, DOSYA_ADI)
+                    // Dosya SQLCipher ile şifreli açılır; ilk kullanımda eski şifresiz dosya da şifrelenir
+                    .openHelperFactory(SifreliAcici(context.applicationContext))
                     // Kayıtları koruyarak tablo yapısını günceller
                     .addMigrations(GOC_2_3, GOC_3_4, GOC_4_5, GOC_5_6, GOC_6_7, GOC_7_8, GOC_8_9, GOC_9_10, GOC_10_11)
                     .build()

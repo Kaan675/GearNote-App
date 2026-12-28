@@ -12,7 +12,7 @@ import java.util.Random
 // Yedek şifrelemesinin bilgisayarda çalışan testleri (telefon gerekmez)
 class YedekSifrelemeTest {
 
-    private val parola = "Garaj-Şifresi1"
+    private val parola = "482915"
 
     private fun sifrele(veri: ByteArray, tamamla: Boolean = true): ByteArray {
         val hedef = ByteArrayOutputStream()
@@ -48,7 +48,7 @@ class YedekSifrelemeTest {
     fun ayniVeriHerSeferindeFarkliSifrelenir() = assertFalse(sifrele(veri(100)).contentEquals(sifrele(veri(100))))
 
     @Test
-    fun yanlisParolaReddedilir() = hataVermeli(sifrele(veri(5000)), "Garaj-Şifresi2")
+    fun yanlisParolaReddedilir() = hataVermeli(sifrele(veri(5000)), "482916")
 
     @Test
     fun degistirilmisDosyaReddedilir() {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Yedek parolası penceresinin içi. Yedek alırken iki kutu (parola + tekrar), geri yüklerken tek kutu görünür.
+<!-- Yedek PIN'i penceresinin içi. Yedek alırken iki kutu (PIN + tekrar), geri yüklerken tek kutu görünür.
      Açıklama metni YedekParolaPenceresi.kt'de yazılır. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -24,28 +24,28 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilParola"
             style="@style/GearNote.YaziKutusu"
-            android:hint="Parola"
+            android:hint="PIN"
             app:endIconMode="password_toggle"
             app:hintEnabled="true">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etParola"
                 style="@style/GearNote.YaziAlani"
-                android:inputType="textPassword"
+                android:inputType="numberPassword"
                 android:maxLength="128" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilParolaTekrar"
             style="@style/GearNote.YaziKutusu"
-            android:hint="Parola (tekrar)"
+            android:hint="PIN (tekrar)"
             app:endIconMode="password_toggle"
             app:hintEnabled="true">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etParolaTekrar"
                 style="@style/GearNote.YaziAlani"
-                android:inputType="textPassword"
+                android:inputType="numberPassword"
                 android:maxLength="128" />
         </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
